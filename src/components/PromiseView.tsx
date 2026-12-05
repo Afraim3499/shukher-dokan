@@ -39,7 +39,7 @@ export function PromiseView({ lang, settings, onExploreShop }: PromiseViewProps)
       <section className="blush-silk-stage border-b border-[#E8D2C5]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#C9833A] mb-3">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8A4F14] mb-3">
               <ShieldCheck className="w-4 h-4 text-[#B31E43]" />
               <span>{t.storyKicker}</span>
             </p>
@@ -95,7 +95,7 @@ export function PromiseView({ lang, settings, onExploreShop }: PromiseViewProps)
                   <span className="w-10 h-10 rounded-full bg-[#F4E3D7] text-[#B31E43] inline-flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </span>
-                  <span className="font-editorial text-2xl text-[#C9833A]">{item.num}</span>
+                  <span className="font-editorial text-2xl text-[#8A4F14]">{item.num}</span>
                 </div>
                 <h2 className="font-editorial text-2xl font-semibold text-[#4A1826]">
                   {item.title}

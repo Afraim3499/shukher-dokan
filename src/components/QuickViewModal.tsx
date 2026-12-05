@@ -75,7 +75,7 @@ export function QuickViewModal({
         {/* Details Right */}
         <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#B9722A]">
+            <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
               <Flame className="w-3.5 h-3.5 text-[#B31E43]" />
               <span>
                 {getCategoryLabel(product.category, lang)} ·{' '}
@@ -94,7 +94,7 @@ export function QuickViewModal({
             {/* Quick Sensory Strip */}
             <div className="mt-4 rounded-2xl bg-[#FFF9F4] border border-[#E6CFC2] p-3.5 flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#421422]">
-                <Clock className="w-4 h-4 text-[#B9722A]" />
+                <Clock className="w-4 h-4 text-[#8A4F14]" />
                 {lang === 'bn' ? sensory.onsetBn : sensory.onsetEn}
               </span>
               <span className="text-[#683B49] font-medium">

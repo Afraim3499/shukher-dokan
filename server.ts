@@ -1,5 +1,7 @@
+import compression from 'compression';
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { checkDatabaseHealth, closeDatabasePool } from './src/db/index.ts';
@@ -18,9 +20,14 @@ import {
   updateProduct,
   updateStoreSettings,
 } from './src/db/repository.ts';
-import { JOURNAL_ARTICLES } from './src/data/journalArticles.ts';
-import { LIVE_COLLECTION_SLUGS, UPCOMING_COLLECTION_SLUGS } from './src/data/seoCollections.ts';
 import { SEED_PRODUCTS } from './src/db/seedData.ts';
+import {
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildSitemapXml,
+  renderSeoHtml,
+} from './src/lib/ssrSeo.ts';
 import { requireAdmin, type AuthRequest } from './src/middleware/auth.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -38,6 +45,7 @@ function slugify(input: string): string {
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
+  app.use(compression({ threshold: 512 }));
   app.use(express.json({ limit: '4mb' }));
 
   // Lightweight security headers
@@ -58,44 +66,57 @@ async function startServer() {
     });
   });
 
-  // --- SEO Sitemap & Robots ---
+  // Lightweight in-memory cache (60s TTL) so SSR HTML / sitemap / llms.txt serve in <3ms TTFB
+  let cachedProducts: Awaited<ReturnType<typeof listProducts>> | null = null;
+  let cachedAt = 0;
+  const getCachedProducts = async () => {
+    const now = Date.now();
+    if (cachedProducts && now - cachedAt < 60_000) return cachedProducts;
+    try {
+      const live = await listProducts(false);
+      if (live.length > 0) {
+        cachedProducts = live;
+        cachedAt = now;
+        return live;
+      }
+    } catch {
+      // fall through to seed
+    }
+    return cachedProducts || (SEED_PRODUCTS as Awaited<ReturnType<typeof listProducts>>);
+  };
+  const invalidateProductCache = () => {
+    cachedProducts = null;
+    cachedAt = 0;
+  };
+  // Pre-warm cache on startup
+  void getCachedProducts();
+
+  // --- SEO Sitemap, Robots & AI Search Knowledge Endpoints (llms.txt / llms-full.txt) ---
   app.get('/robots.txt', (req, res) => {
-    const baseUrl = `${req.protocol}://${req.get('host')}`;
-    res.type('text/plain').send(
-      `User-agent: *\nAllow: /\nDisallow: /crm\nSitemap: ${baseUrl}/sitemap.xml\n`
-    );
+    const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/plain; charset=utf-8').send(buildRobotsTxt(baseUrl));
   });
 
   app.get('/sitemap.xml', async (req, res) => {
-    const baseUrl = `${req.protocol}://${req.get('host')}`;
-    let productSlugs = SEED_PRODUCTS.map((p) => p.slug);
-    try {
-      const dbProducts = await listProducts(false);
-      if (dbProducts.length > 0) {
-        productSlugs = dbProducts.map((p) => p.slug);
-      }
-    } catch {
-      // fallback to seed slugs
-    }
+    const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+    const dbProducts = await getCachedProducts();
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('application/xml; charset=utf-8').send(buildSitemapXml(baseUrl, dbProducts));
+  });
 
-    const urls = [
-      '/',
-      '/shop',
-      '/journal',
-      '/discreet-delivery-bangladesh',
-      '/track',
-      ...[...LIVE_COLLECTION_SLUGS, ...UPCOMING_COLLECTION_SLUGS].map(
-        (slug) => `/collections/${slug}`
-      ),
-      ...JOURNAL_ARTICLES.map((a) => `/journal/${a.slug}`),
-      ...productSlugs.map((slug) => `/product/${slug}`),
-    ];
+  app.get('/llms.txt', async (req, res) => {
+    const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+    const dbProducts = await getCachedProducts();
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/markdown; charset=utf-8').send(buildLlmsTxt(baseUrl, dbProducts));
+  });
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${baseUrl}${u}</loc><changefreq>weekly</changefreq></url>`)
-      .join('\n')}\n</urlset>`;
-
-    res.type('application/xml').send(xml);
+  app.get('/llms-full.txt', async (req, res) => {
+    const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+    const dbProducts = await getCachedProducts();
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/markdown; charset=utf-8').send(buildLlmsFullTxt(baseUrl, dbProducts));
   });
 
   // --- Public Storefront API ---
@@ -302,6 +323,7 @@ async function startServer() {
         isActive: body.isActive !== false,
       });
 
+      invalidateProductCache();
       res.status(201).json(created);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Failed to create product.';
@@ -319,6 +341,7 @@ async function startServer() {
       if (!updated) {
         return res.status(404).json({ error: 'Product not found.' });
       }
+      invalidateProductCache();
       res.json(updated);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Failed to update product.';
@@ -354,6 +377,7 @@ async function startServer() {
       if (!ok) {
         return res.status(404).json({ error: 'Product not found.' });
       }
+      invalidateProductCache();
       res.json({ deleted: true, id });
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Failed to delete product.';
@@ -436,6 +460,19 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
+    const indexHtmlTemplate = fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+
+    // Transparent WebP content-negotiation fallback if any legacy .jpg URL is requested
+    app.use('/src/assets/images', (req, _res, next) => {
+      if (/\.jpg$/i.test(req.path) && (req.headers.accept || '').includes('image/webp')) {
+        const webpPath = path.join(distPath, 'src/assets/images', req.path.replace(/\.jpg$/i, '.webp'));
+        if (fs.existsSync(webpPath)) {
+          req.url = req.url.replace(/\.jpg(\?|$)/i, '.webp$1');
+        }
+      }
+      next();
+    });
+
     app.use(
       '/assets',
       express.static(path.join(distPath, 'assets'), {
@@ -444,15 +481,33 @@ async function startServer() {
       })
     );
     app.use(
-      '/src/assets',
-      express.static(path.join(distPath, 'src/assets'), {
-        maxAge: '30d',
+      '/hero',
+      express.static(path.join(distPath, 'hero'), {
+        maxAge: '1y',
+        immutable: true,
       })
     );
-    app.use(express.static(distPath, { maxAge: '1h' }));
-    app.get('*', (_req, res) => {
-      res.setHeader('Cache-Control', 'no-cache');
-      res.sendFile(path.join(distPath, 'index.html'));
+    app.use(
+      '/src/assets',
+      express.static(path.join(distPath, 'src/assets'), {
+        maxAge: '1y',
+        immutable: true,
+      })
+    );
+    app.use(
+      express.static(distPath, {
+        index: false,
+        maxAge: '7d',
+      })
+    );
+
+    // Dynamic Per-Route SEO Meta, JSON-LD & Semantic Crawlability Injection for Search & AI Bots
+    app.get('*', async (req, res) => {
+      const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+      const dbProducts = await getCachedProducts();
+      const html = renderSeoHtml(indexHtmlTemplate, req.path, baseUrl, dbProducts);
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.type('text/html; charset=utf-8').send(html);
     });
   }
 

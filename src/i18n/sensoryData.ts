@@ -86,7 +86,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Warm, calm, non-numbing control',
     sensationBn: 'মৃদু উষ্ণ ও স্বাভাবিক অনুভূতিসহ নিয়ন্ত্রণ',
     intensity: 5,
-    secondaryImageUrl: '/src/assets/images/hero_golden_joy.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Apply 2–3 drops gently 15 minutes before you get into bed.',
       'Let the warm clove-saffron botanical blend absorb cleanly—no harsh numbness.',
@@ -128,7 +128,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Flushed warmth, relaxed mind, heightened craving',
     sensationBn: 'মন হালকা করা মৃদু উষ্ণতা ও গভীর আকর্ষণ',
     intensity: 5,
-    secondaryImageUrl: '/src/assets/images/ritual_jasmine_neck_1796469282769.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Stir one ruby-amber spoonful into warm milk or rose tea after dinner.',
       'Let the damiana, shatavari & saffron melt away the stress of the day.',
@@ -170,7 +170,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Rich dark cacao melt, warm blush & magnetic mood',
     sensationBn: 'ডার্ক কোকোর নেশাজাগানো স্বাদ ও উষ্ণ মুড',
     intensity: 4,
-    secondaryImageUrl: '/src/assets/images/ritual_couple_power_duo.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Open the box in dim light after dinner—no screens, just the two of you.',
       'Feed one truffle slowly to your partner’s lips and let it melt completely.',
@@ -202,7 +202,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Sustained masculine energy, deeper drive & endurance',
     sensationBn: 'দীর্ঘস্থায়ী শারীরিক শক্তি, উদ্দীপনা ও ক্লান্তিহীনতা',
     intensity: 5,
-    secondaryImageUrl: '/src/assets/images/ritual_couple_power_duo.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Dip half a teaspoon of pure golden Shilajit honey with the wooden dipper.',
       'Swirl into warm milk or lukewarm water 45 minutes before bed.',
@@ -234,7 +234,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Cool mulberry silk, teasing feather & breathless suspense',
     sensationBn: 'শীতল সিল্ক, কোমল ফেদার ও রোমাঞ্চকর অজানা উত্তেজনা',
     intensity: 5,
-    secondaryImageUrl: '/src/assets/images/hero_golden_joy.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Light the amber candle and place the 42 whisper cards beside the pillow.',
       'Take turns drawing Level 1 → Level 3 cards to unlock hidden fantasies.',
@@ -266,7 +266,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Breath-heated velvet glide, floral-amber arousal',
     sensationBn: 'নিশ্বাস ও স্পর্শে গরম হওয়া রেশমি অনুভূতি',
     intensity: 4,
-    secondaryImageUrl: '/src/assets/images/ritual_jasmine_elixir_silk.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Pour 6–8 drops into your palms and rub gently until warmly glowing.',
       'Start slowly at the neck and spine, breathing warmly along her skin.',
@@ -298,7 +298,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Sweet vanilla-rose nectar with gentle warming tingle',
     sensationBn: 'ভ্যানিলা-গোলাপের মিষ্টি স্বাদ ও মৃদু উষ্ণ শিহরণ',
     intensity: 4,
-    secondaryImageUrl: '/src/assets/images/ritual_cacao_couple_southasian.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Trace a thin golden line across collarbone, neck, or shoulder with the glass wand.',
       'Blow softly across the drizzle to activate a subtle warm tingle.',
@@ -330,7 +330,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Candlelight, taste, stamina, silk blindfold & warming touch',
     sensationBn: 'মোমবাতি, স্বাদ, স্ট্যামিনা, সিল্ক ব্লাইন্ডফোল্ড ও উষ্ণ স্পর্শ',
     intensity: 5,
-    secondaryImageUrl: '/src/assets/images/ritual_discreet_unboxing.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Light the Amber candle 20 minutes early so the room glows warm and inviting.',
       'Share the Craving Cacao & Shilajit Honey together to build synchronized desire.',
@@ -362,7 +362,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Sultry Bengal night-jasmine & creamy sandalwood skin trail',
     sensationBn: 'রাতের বেলি ফুল ও চন্দনের কাছে টানার নেশালো সুবাস',
     intensity: 4,
-    secondaryImageUrl: '/src/assets/images/ritual_jasmine_neck_1796469282769.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Step out of a warm evening shower and pat skin gently damp.',
       'Press 5 drops onto collarbone, neck, shoulders, and inner wrists.',
@@ -394,7 +394,7 @@ export const SENSORY_PROFILES: Record<string, ProductSensoryProfile> = {
     sensationEn: 'Balanced masculine endurance paired with feminine warmth',
     sensationBn: 'পুরুষের দীর্ঘস্থায়ী স্ট্যামিনা ও নারীর গভীর আকাঙ্ক্ষার জুটি',
     intensity: 5,
-    secondaryImageUrl: '/src/assets/images/ritual_shilajit_gold_1796469284227.jpg',
+    secondaryImageUrl: '.webp',
     nightStepsEn: [
       'Stir Himalayan Shilajit Honey into warm milk after dinner for deep staying power.',
       'Thirty minutes later, share Velvet Cacao Craving Truffles in bed.',

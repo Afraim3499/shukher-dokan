@@ -19,7 +19,7 @@ export function SeoFaqSection({
   headingBn = 'সাধারণ জিজ্ঞাসা ও নির্ভরযোগ্য উত্তর',
   kickerEn = 'Honest Answers',
   kickerBn = 'প্রশ্নোত্তর',
-  artMural = '/src/assets/images/art_journal_whisper_cards.jpg',
+  artMural = '.webp',
 }: SeoFaqSectionProps) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
@@ -49,7 +49,7 @@ export function SeoFaqSection({
 
       <div className="relative z-10 max-w-[900px] mx-auto px-5 sm:px-8">
         <div className="text-center mb-10">
-          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2">
+          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2">
             {lang === 'bn' ? kickerBn : kickerEn}
           </p>
           <h2 className="font-editorial text-[30px] sm:text-[40px] font-bold text-[#421422]">

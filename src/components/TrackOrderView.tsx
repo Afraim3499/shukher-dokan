@@ -95,7 +95,7 @@ export function TrackOrderView({ lang, settings, prefill }: TrackOrderViewProps)
         {/* 1-Tap Recent Orders Recall Chips from this Device */}
         {recentOrders.length > 0 && (
           <div className="mb-6 rounded-2xl bg-[#FFF9F4] border border-[#E6CFC2] p-4 space-y-2.5">
-            <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#B9722A]">
+            <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
               <Clock className="w-3.5 h-3.5 text-[#B31E43]" />
               <span>
                 {lang === 'bn'

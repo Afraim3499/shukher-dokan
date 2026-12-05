@@ -176,7 +176,7 @@ export function CollectionHubView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
               <div>
-                <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+                <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
                   {lang === 'bn' ? 'আসন্ন কালেকশন প্রিভিউ' : 'Upcoming Curated Lineup'}
                 </p>
                 <h2 className="font-editorial text-[30px] sm:text-[38px] font-bold text-[#421422] mt-1.5">
@@ -204,7 +204,7 @@ export function CollectionHubView({
                       </p>
                     </div>
                     <div className="shrink-0 text-left sm:text-right">
-                      <p className="text-[15px] font-bold text-[#B9722A] tabular-nums">
+                      <p className="text-[15px] font-bold text-[#8A4F14] tabular-nums">
                         {lang === 'bn' ? up.priceHintBn : up.priceHintEn}
                       </p>
                     </div>
@@ -282,7 +282,7 @@ export function CollectionHubView({
         <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+              <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
                 {config.isComingSoon
                   ? lang === 'bn'
                     ? 'আজই অর্ডার করতে পারেন'
@@ -346,7 +346,7 @@ export function CollectionHubView({
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2">
               {lang === 'bn' ? 'সুখের দোকান এক্সপার্ট গাইড' : 'Shukher Dokan Buyer’s Guide'}
             </p>
             <h2 className="font-editorial text-[30px] sm:text-[42px] font-bold text-[#421422]">
@@ -357,7 +357,7 @@ export function CollectionHubView({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {config.editorialPoints.map((pt) => (
               <div key={pt.num} className="satin-card rounded-[24px] p-6 sm:p-7">
-                <span className="font-editorial text-[28px] font-bold text-[#B9722A]">
+                <span className="font-editorial text-[28px] font-bold text-[#8A4F14]">
                   {pt.num}
                 </span>
                 <h3 className="font-editorial text-[22px] font-bold text-[#421422] mt-2 leading-snug">
@@ -377,7 +377,7 @@ export function CollectionHubView({
         <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
                 <BookOpen className="w-4 h-4" />
                 <span>{lang === 'bn' ? 'পড়ুন আমাদের জার্নাল' : 'From the Intimacy Journal'}</span>
               </p>
@@ -413,7 +413,7 @@ export function CollectionHubView({
                 </div>
                 <div className="sm:col-span-7 p-6 flex flex-col justify-between">
                   <div>
-                    <span className="text-[12.5px] font-bold text-[#B9722A]">
+                    <span className="text-[12.5px] font-bold text-[#8A4F14]">
                       {lang === 'bn' ? guide.tagBn : guide.tagEn} ·{' '}
                       {lang === 'bn' ? guide.readTimeBn : guide.readTimeEn}
                     </span>
@@ -439,7 +439,7 @@ export function CollectionHubView({
       <SeoFaqSection
         faqs={config.faqs}
         lang={lang}
-        artMural="/src/assets/images/art_journal_whisper_cards.jpg"
+        artMural=".webp"
       />
     </div>
   );

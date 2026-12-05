@@ -1,0 +1,17 @@
+{
+  "name": "Shukher Dokan (সুখের দোকান)",
+  "short_name": "Shukher Dokan",
+  "description": "Joyful intimacy, pure Himalayan Shilajit honey, couple mood chocolates, warming foreplay oils & silk fantasy boutique in Bangladesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF2EA",
+  "theme_color": "#FBF2EA",
+  "lang": "bn-BD",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

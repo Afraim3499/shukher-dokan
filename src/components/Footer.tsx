@@ -40,13 +40,13 @@ export function Footer({
             <p className="mt-3 text-[15px] font-medium text-[#5D303E] leading-relaxed max-w-sm">
               {t.footerTagline}
             </p>
-            <p className="mt-4 text-[13.5px] font-bold text-[#B9722A] tabular-nums">
+            <p className="mt-4 text-[13.5px] font-bold text-[#8A4F14] tabular-nums">
               bKash / Nagad: {settings?.bkashNumber || '01711-000000'} · Dhaka, Bangladesh
             </p>
           </div>
 
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[12.5px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+            <h3 className="text-[12.5px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
               {lang === 'bn' ? 'লাইভ কালেকশন' : 'Shop by Desire'}
             </h3>
             <div className="flex flex-col items-start gap-2.5 text-[14.5px] font-medium text-[#5D303E]">
@@ -82,7 +82,7 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-[12.5px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+            <h3 className="text-[12.5px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
               {lang === 'bn' ? 'আসন্ন ও জার্নাল' : 'Upcoming & Guides'}
             </h3>
             <div className="flex flex-col items-start gap-2.5 text-[14.5px] font-medium text-[#5D303E]">
@@ -118,7 +118,7 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[12.5px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+            <h3 className="text-[12.5px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
               {t.footerCareTitle}
             </h3>
             <div className="flex flex-col items-start gap-2 text-[14.5px] font-medium text-[#5D303E]">

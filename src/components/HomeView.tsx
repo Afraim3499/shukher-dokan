@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { JOURNAL_ARTICLES } from '../data/journalArticles';
 import { SEO_COLLECTIONS, UPCOMING_COLLECTION_SLUGS } from '../data/seoCollections';
@@ -19,7 +18,6 @@ import {
   DISCREET_UNBOXING_IMAGE,
   formatBDT,
   getCategoryLabel,
-  HERO_EDITORIAL_IMAGE,
 } from '../i18n/translations';
 import type { Language, Product, ProductCategory, SeoCollectionSlug } from '../types/store';
 import { BrandLogo } from './BrandLogo';
@@ -58,7 +56,7 @@ const DESIRE_PATHWAYS: Array<{
     num: '01',
     category: 'last-longer',
     collectionSlug: 'shilajit-honey-bangladesh',
-    image: '/src/assets/images/ritual_endurance_elixir.jpg',
+    image: '.webp',
     tagEn: 'For Him',
     tagBn: 'পুরুষদের জন্য',
     titleEn: 'Last Longer',
@@ -72,7 +70,7 @@ const DESIRE_PATHWAYS: Array<{
     num: '02',
     category: 'her-craving',
     collectionSlug: 'mood-chocolate-her-craving',
-    image: '/src/assets/images/ritual_her_craving_drops.jpg',
+    image: '.webp',
     tagEn: 'For Her',
     tagBn: 'নারীদের জন্য',
     titleEn: 'Spark Her Craving',
@@ -86,7 +84,7 @@ const DESIRE_PATHWAYS: Array<{
     num: '03',
     category: 'foreplay-touch',
     collectionSlug: 'foreplay-massage-oils',
-    image: '/src/assets/images/ritual_jasmine_elixir_silk.jpg',
+    image: '.webp',
     tagEn: 'Slow Touch',
     tagBn: 'ধীর ফোরপ্লে',
     titleEn: 'Foreplay & Touch',
@@ -100,7 +98,7 @@ const DESIRE_PATHWAYS: Array<{
     num: '04',
     category: 'fantasy-nights',
     collectionSlug: 'couples-fantasy-gift-sets',
-    image: '/src/assets/images/ritual_fantasy_silk_kit.jpg',
+    image: '.webp',
     tagEn: 'Play Together',
     tagBn: 'দুজনের ফ্যান্টাসি',
     titleEn: 'Fantasy Play Kits',
@@ -145,45 +143,34 @@ export function HomeView({
 
   return (
     <div className="golden-silk-canvas">
-      {/* BEAT 1: WIDE GOLDEN-HOUR HERO — PLUSH TYPOGRAPHY + GENEROUS BREATHING SPACE */}
+      {/* BEAT 1: WIDE GOLDEN-HOUR HERO — SINGLE RESPONSIVE LCP IMAGE + INSTANT PAINT */}
       <section className="relative w-full overflow-hidden bg-[#FBF2EA]">
-        {/* Mobile Radiant Couple Stage */}
-        <div className="lg:hidden relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-[#F4E3D7]">
+        {/* Single Responsive Hero Stage (16KB Mobile WebP / 42KB Desktop WebP) */}
+        <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:absolute lg:inset-0 w-full overflow-hidden bg-[#F4E3D7]">
           <ResilientImage
-            src={HERO_EDITORIAL_IMAGE}
+            src="/hero/hero_golden_joy.webp"
+            srcSet="/hero/hero_golden_joy_mobile.webp 720w, /hero/hero_golden_joy.webp 1280w"
+            sizes="100vw"
+            width={1280}
+            height={714}
             alt="Joyful Bangladeshi couple bathed in warm golden-hour silk light"
             fallbackTitle="Shukher Dokan"
             loading="eager"
-            className="sensual-media w-full h-full object-cover object-[72%_20%]"
+            fetchPriority="high"
+            className="sensual-media w-full h-full object-cover object-[72%_20%] lg:object-[68%_22%]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-28 hero-golden-mobile"
+            className="lg:hidden absolute inset-x-0 bottom-0 h-28 hero-golden-mobile"
           />
+          <div aria-hidden="true" className="hidden lg:block absolute inset-0 hero-golden-desktop" />
+          <div aria-hidden="true" className="hidden lg:block absolute inset-x-0 bottom-0 h-28 hero-golden-bottom" />
         </div>
 
-        {/* Desktop Asymmetric Stage */}
-        <div aria-hidden="true" className="hidden lg:block absolute inset-0">
-          <ResilientImage
-            src={HERO_EDITORIAL_IMAGE}
-            alt="Joyful Bangladeshi couple bathed in warm golden-hour silk light"
-            fallbackTitle="Shukher Dokan"
-            loading="eager"
-            className="sensual-media w-full h-full object-cover object-[68%_22%]"
-          />
-          <div className="absolute inset-0 hero-golden-desktop" />
-          <div className="absolute inset-x-0 bottom-0 h-28 hero-golden-bottom" />
-        </div>
-
-        {/* Bold, Substantial Left-Aligned Manifesto */}
+        {/* Bold, Substantial Left-Aligned Manifesto (Zero Opacity Delay for 0ms FCP) */}
         <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-14 sm:pb-16 lg:py-28 xl:py-32 lg:min-h-[700px] xl:min-h-[760px] flex items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-[560px]"
-          >
-            <p className="inline-flex items-center gap-3 text-[13px] sm:text-sm font-bold tracking-[0.08em] uppercase text-[#B9722A] mb-5">
+          <div className="max-w-[560px]">
+            <p className="inline-flex items-center gap-3 text-[13px] sm:text-sm font-bold tracking-[0.08em] uppercase text-[#8A4F14] mb-5">
               <span aria-hidden="true" className="w-9 h-[2px] bg-[#B9722A] rounded-full" />
               <span>{t.heroKicker}</span>
             </p>
@@ -217,14 +204,14 @@ export function HomeView({
                 onClick={scrollToMatchmaker}
                 className="inline-flex items-center gap-2 py-2.5 text-[15px] sm:text-[16px] font-semibold text-[#421422] hover:text-[#B31E43] border-b-2 border-[#B9722A]/50 hover:border-[#B31E43] transition-colors whitespace-nowrap"
               >
-                <Sparkles className="w-4 h-4 text-[#B9722A] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#8A4F14] shrink-0" />
                 <span>{t.heroSecondaryCta}</span>
               </button>
             </div>
 
             {/* Mobile Quick-Desire Entry Chips (Instant above-the-fold navigation) */}
             <div className="lg:hidden mt-6 pt-5 border-t border-[#E6CFC2]/80">
-              <p className="text-[12px] font-bold uppercase tracking-wider text-[#B9722A] mb-2.5">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A4F14] mb-2.5">
                 {lang === 'bn' ? 'কী খুঁজছেন আজ রাতে?' : 'What are you craving tonight?'}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -240,7 +227,7 @@ export function HomeView({
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -254,6 +241,10 @@ export function HomeView({
           <img
             src={ART_POSITIONS_MANIFESTO}
             alt=""
+            width={1100}
+            height={614}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-55 sm:opacity-75 lg:opacity-85"
           />
           {/* Soft luminous champagne halo in center so bold manifesto typography stays crystal sharp */}
@@ -295,11 +286,11 @@ export function HomeView({
           {/* Crisp 3-Pillar Pleasure Rhythm */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-semibold text-[#B31E43]">
             <span>{lang === 'bn' ? 'আরও দীর্ঘক্ষণ' : 'Last Longer'}</span>
-            <span aria-hidden="true" className="text-[#B9722A]">
+            <span aria-hidden="true" className="text-[#8A4F14]">
               ✦
             </span>
             <span>{lang === 'bn' ? 'আরও গভীর তৃষ্ণা' : 'Crave Deeper'}</span>
-            <span aria-hidden="true" className="text-[#B9722A]">
+            <span aria-hidden="true" className="text-[#8A4F14]">
               ✦
             </span>
             <span>{lang === 'bn' ? 'মন খুলে ফ্যান্টাসি' : 'Play Freely'}</span>
@@ -311,7 +302,7 @@ export function HomeView({
       <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-12">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2.5">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2.5">
               {t.pathwaysKicker}
             </p>
             <h2 className="font-editorial text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-[#421422]">
@@ -334,7 +325,9 @@ export function HomeView({
               <div className="relative aspect-[3/4] w-full rounded-[24px] overflow-hidden bg-[#F4E3D7] border border-[#E6CFC2] shadow-[0_18px_40px_-24px_rgba(130,48,70,0.28)]">
                 <ResilientImage
                   src={pathway.image}
-                  alt={lang === 'bn' ? pathway.titleBn : pathway.titleEn}
+                  alt=""
+                  width={538}
+                  height={720}
                   className="sensual-media w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div
@@ -352,7 +345,7 @@ export function HomeView({
               <div className="pt-4 px-1">
                 <h3 className="font-editorial text-[24px] font-bold text-[#421422] group-hover:text-[#B31E43] transition-colors flex items-center justify-between gap-2">
                   <span>{lang === 'bn' ? pathway.titleBn : pathway.titleEn}</span>
-                  <ArrowRight className="w-4 h-4 text-[#B9722A] transition-transform group-hover:translate-x-1 shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#8A4F14] transition-transform group-hover:translate-x-1 shrink-0" />
                 </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#683B49]">
                   {lang === 'bn' ? pathway.descBn : pathway.descEn}
@@ -387,7 +380,7 @@ export function HomeView({
       <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-22">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2.5">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2.5">
               {t.featuredKicker}
             </p>
             <h2 className="font-editorial text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-[#421422]">
@@ -444,6 +437,8 @@ export function HomeView({
                 <ResilientImage
                   src={DISCREET_UNBOXING_IMAGE}
                   alt="Plain unbranded kraft outer box beside luxury crimson-ribbon keepsake box inside"
+                  width={720}
+                  height={538}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -451,7 +446,7 @@ export function HomeView({
 
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2">
+                <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2">
                   <ShieldCheck className="w-4 h-4 text-[#B31E43]" />
                   <span>
                     {lang === 'bn'
@@ -517,7 +512,7 @@ export function HomeView({
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+                <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
                   {lang === 'bn' ? 'সন্তুষ্ট দম্পতিদের অভিজ্ঞতা' : 'Real Stories Across Bangladesh'}
                 </p>
                 <h3 className="font-editorial text-[30px] sm:text-[38px] font-bold text-[#421422] mt-1.5">
@@ -548,7 +543,7 @@ export function HomeView({
                       {lang === 'bn' ? story.quoteBn : story.quoteEn}
                     </p>
                   </div>
-                  <footer className="mt-6 pt-3.5 border-t border-[#E6CFC2] text-[13.5px] font-bold text-[#B9722A]">
+                  <footer className="mt-6 pt-3.5 border-t border-[#E6CFC2] text-[13.5px] font-bold text-[#8A4F14]">
                     — {lang === 'bn' ? story.authorBn : story.authorEn}
                   </footer>
                 </blockquote>
@@ -570,13 +565,17 @@ export function HomeView({
           <img
             src={ART_BOTANICAL_EMBRACE}
             alt=""
+            width={1100}
+            height={614}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
         </div>
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-10">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2.5">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2.5">
               {lang === 'bn' ? 'অধ্যায় ০৪ · আজ রাতের রসায়ন সাজান' : 'Chapter 04 · Design Tonight’s Chemistry'}
             </p>
             <h2 className="font-editorial text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-[#421422]">
@@ -603,7 +602,7 @@ export function HomeView({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-bold uppercase tracking-wider text-[#B9722A]">
+                      <span className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
                         {lang === 'bn' ? option.kickerBn : option.kickerEn}
                       </span>
                       {isActive && (
@@ -622,18 +621,13 @@ export function HomeView({
             </div>
 
             <div className="lg:col-span-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeMood.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="satin-card rounded-[28px] p-6 sm:p-9"
-                >
+              <div
+                key={activeMood.id}
+                className="satin-card rounded-[28px] p-6 sm:p-9 transition-opacity duration-200"
+              >
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E6CFC2]">
                     <div>
-                      <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#B9722A]">
+                      <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
                         {lang === 'bn' ? 'আপনাদের জন্য সেরা জুটি' : 'Recommended Tonight Pairing'}
                       </p>
                       <h3 className="font-editorial text-[26px] sm:text-[32px] font-bold text-[#421422] mt-1">
@@ -674,7 +668,7 @@ export function HomeView({
                               />
                             </button>
                             <div className="min-w-0 flex-1">
-                              <p className="text-[12px] text-[#B9722A] font-semibold truncate">
+                              <p className="text-[12px] text-[#8A4F14] font-semibold truncate">
                                 {lang === 'bn' ? item.moodTagBn : item.moodTagEn}
                               </p>
                               <button
@@ -717,8 +711,7 @@ export function HomeView({
                       </div>
                     </>
                   )}
-                </motion.div>
-              </AnimatePresence>
+              </div>
             </div>
           </div>
         </div>
@@ -733,6 +726,10 @@ export function HomeView({
           <img
             src={ART_SILK_DRAPE}
             alt=""
+            width={1100}
+            height={614}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
           <div
@@ -746,7 +743,7 @@ export function HomeView({
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+            <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
               <Bell className="w-4 h-4 text-[#B31E43]" />
               <span>{lang === 'bn' ? 'আসছে আরও নতুন ফ্যান্টাসি' : 'Arriving Soon at Shukher Dokan'}</span>
             </p>
@@ -800,7 +797,7 @@ export function HomeView({
       <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-22">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+            <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
               <BookOpen className="w-4 h-4 text-[#B31E43]" />
               <span>{lang === 'bn' ? 'সুখের দোকান জার্নাল' : 'Shukher Dokan Journal'}</span>
             </p>
@@ -832,13 +829,15 @@ export function HomeView({
               <div className="aspect-[16/10] w-full bg-[#F4E3D7] overflow-hidden">
                 <ResilientImage
                   src={guide.coverImage}
-                  alt={lang === 'bn' ? guide.titleBn : guide.titleEn}
+                  alt=""
+                  width={720}
+                  height={538}
                   className="sensual-media w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-6 flex flex-col flex-1 justify-between">
                 <div>
-                  <p className="text-[12.5px] font-bold text-[#B9722A]">
+                  <p className="text-[12.5px] font-bold text-[#8A4F14]">
                     {lang === 'bn' ? guide.tagBn : guide.tagEn} ·{' '}
                     {lang === 'bn' ? guide.readTimeBn : guide.readTimeEn}
                   </p>

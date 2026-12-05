@@ -46,7 +46,7 @@ export function JournalArticleView({
             <span>{lang === 'bn' ? 'সব গাইডে ফিরে যান' : 'Back to All Guides'}</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-3 text-[13px] font-bold text-[#B9722A]">
+          <div className="flex flex-wrap items-center gap-3 text-[13px] font-bold text-[#8A4F14]">
             <span className="px-3.5 py-1 rounded-full bg-[#F4E3D7] text-[#B31E43]">
               {lang === 'bn' ? article.tagBn : article.tagEn}
             </span>
@@ -118,7 +118,7 @@ export function JournalArticleView({
           <div className="relative z-10 max-w-[1000px] mx-auto px-5 sm:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+                <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
                   <Sparkles className="w-4 h-4" />
                   <span>{lang === 'bn' ? 'এই গাইডের সেরা পণ্য' : 'Featured in This Guide'}</span>
                 </p>
@@ -155,7 +155,7 @@ export function JournalArticleView({
                     />
                   </button>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[12.5px] font-bold text-[#B9722A] truncate">
+                    <p className="text-[12.5px] font-bold text-[#8A4F14] truncate">
                       {lang === 'bn' ? item.moodTagBn : item.moodTagEn}
                     </p>
                     <button
@@ -199,7 +199,7 @@ export function JournalArticleView({
         <SeoFaqSection
           faqs={article.faqs}
           lang={lang}
-          artMural="/src/assets/images/art_journal_whisper_cards.jpg"
+          artMural=".webp"
         />
       )}
 
@@ -217,7 +217,7 @@ export function JournalArticleView({
               className="group satin-card rounded-2xl p-6 text-left flex flex-col justify-between"
             >
               <div>
-                <p className="text-[12.5px] font-bold text-[#B9722A]">
+                <p className="text-[12.5px] font-bold text-[#8A4F14]">
                   {lang === 'bn' ? other.tagBn : other.tagEn}
                 </p>
                 <h3 className="font-editorial text-[21px] font-bold text-[#421422] group-hover:text-[#B31E43] transition-colors mt-2">

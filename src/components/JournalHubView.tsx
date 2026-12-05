@@ -33,7 +33,7 @@ export function JournalHubView({
       <section className="bg-[#FBF2EA] border-b border-[#E6CFC2]">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-18">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-3">
+            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-3">
               <BookOpen className="w-4 h-4 text-[#B31E43]" />
               <span>
                 {lang === 'bn'
@@ -109,7 +109,7 @@ export function JournalHubView({
             </div>
             <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-3 text-[13px] font-bold text-[#B9722A]">
+                <div className="flex items-center gap-3 text-[13px] font-bold text-[#8A4F14]">
                   <span className="px-3 py-1 rounded-full bg-[#F4E3D7] text-[#B31E43]">
                     {lang === 'bn' ? leadArticle.tagBn : leadArticle.tagEn}
                   </span>
@@ -151,7 +151,7 @@ export function JournalHubView({
                 </div>
                 <div className="p-6 flex flex-col flex-1 justify-between">
                   <div>
-                    <p className="text-[12.5px] font-bold text-[#B9722A]">
+                    <p className="text-[12.5px] font-bold text-[#8A4F14]">
                       {lang === 'bn' ? article.tagBn : article.tagEn} ·{' '}
                       {lang === 'bn' ? article.readTimeBn : article.readTimeEn}
                     </p>
@@ -194,7 +194,7 @@ export function JournalHubView({
         </div>
 
         <div className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-8 text-center">
-          <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+          <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
             <Sparkles className="w-4 h-4" />
             <span>{lang === 'bn' ? 'প্রতিটি চাহিদার ডেডিকেটেড কালেকশন' : 'Explore All Dedicated Hubs'}</span>
           </p>

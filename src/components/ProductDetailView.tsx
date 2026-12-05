@@ -130,7 +130,7 @@ export function ProductDetailView({
   const matchedColSlug = categoryToCollectionSlug(normalizeCategory(product.category));
   const matchedCollection = matchedColSlug ? SEO_COLLECTIONS[matchedColSlug] : null;
   const pdpArtMural =
-    matchedCollection?.sectionArtMural || '/src/assets/images/art_botanical_embrace_bg.jpg';
+    matchedCollection?.sectionArtMural || '.webp';
   const pdpFaqs = matchedCollection?.faqs || [];
 
   return (
@@ -193,7 +193,7 @@ export function ProductDetailView({
           {/* Right: Sleek, Unhurried Purchase Column */}
           <div className="lg:col-span-6 lg:pt-4 space-y-7">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
                 <Flame className="w-4 h-4 text-[#B31E43]" />
                 <span>{lang === 'bn' ? sensory.audienceBn : sensory.audienceEn}</span>
               </p>
@@ -208,8 +208,8 @@ export function ProductDetailView({
                 onClick={scrollToReviews}
                 className="mt-2.5 inline-flex items-center gap-2 text-[14px] font-semibold text-[#5D303E] hover:text-[#B31E43] transition-colors"
               >
-                <span className="inline-flex items-center gap-0.5 text-[#B9722A]">
-                  <Star className="w-4 h-4 fill-[#B9722A]" />
+                <span className="inline-flex items-center gap-0.5 text-[#8A4F14]">
+                  <Star className="w-4 h-4 fill-[#8A4F14]" />
                   <span className="font-bold text-[#421422]">4.9</span>
                 </span>
                 <span aria-hidden="true" className="text-[#D4AC98]">·</span>
@@ -363,7 +363,7 @@ export function ProductDetailView({
             {!isOut && pairPartner && (
               <div className="rounded-[24px] bg-[#F4E3D7]/70 border border-[#E6CFC2] p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#B9722A]">
+                  <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
                     <Sparkles className="w-3.5 h-3.5 text-[#B31E43]" />
                     <span>
                       {lang === 'bn'
@@ -456,7 +456,7 @@ export function ProductDetailView({
           </div>
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-6 pb-8 border-b border-[#E6CFC2]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C9833A] flex items-center gap-1.5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A4F14] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 {lang === 'bn' ? 'কখন উপভোগ করবেন' : 'Timing'}
               </p>
@@ -465,7 +465,7 @@ export function ProductDetailView({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C9833A]">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A4F14]">
                 {lang === 'bn' ? 'অনুভূতি' : 'How It Feels'}
               </p>
               <p className="text-sm sm:text-base font-medium text-[#4A1826] mt-1.5 leading-snug">
@@ -473,7 +473,7 @@ export function ProductDetailView({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C9833A]">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A4F14]">
                 {lang === 'bn' ? 'আকাঙ্ক্ষার উষ্ণতা' : 'Warmth & Pull'}
               </p>
               <div className="flex items-center gap-2 mt-3">
@@ -490,7 +490,7 @@ export function ProductDetailView({
           </div>
 
           <div className="relative z-10">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#C9833A]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#8A4F14]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{lang === 'bn' ? '৩ ধাপের আনন্দময় ব্যবহারবিধি' : '3-Step Joyful Evening Guide'}</span>
             </p>
@@ -500,7 +500,7 @@ export function ProductDetailView({
                   key={idx}
                   className="rounded-2xl bg-[#FFF9F4]/85 border border-[#E8D2C5] p-5"
                 >
-                  <span className="font-editorial text-2xl text-[#C9833A]">0{idx + 1}</span>
+                  <span className="font-editorial text-2xl text-[#8A4F14]">0{idx + 1}</span>
                   <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#4A1826]">
                     {stepText}
                   </p>
@@ -587,7 +587,7 @@ export function ProductDetailView({
           </div>
 
           <div id="verified-reviews" className="lg:col-span-5 satin-card rounded-[28px] p-6 sm:p-8 scroll-mt-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C9833A]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A4F14]">
               {lang === 'bn' ? 'সন্তুষ্ট দম্পতিদের মতামত' : 'Verified Couple Notes'}
             </p>
             <h3 className="font-editorial text-2xl font-semibold text-[#4A1826] mt-1">
@@ -643,7 +643,7 @@ export function ProductDetailView({
         <SeoFaqSection
           faqs={pdpFaqs}
           lang={lang}
-          artMural="/src/assets/images/art_journal_whisper_cards.jpg"
+          artMural=".webp"
         />
       )}
 

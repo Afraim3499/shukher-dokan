@@ -388,7 +388,7 @@ export function BagCheckoutDrawer({
                   {/* Empty Bag Rescue: 2 Iconic Quick-Add Bestsellers */}
                   {onQuickAdd && emptyRescueList.length > 0 && (
                     <div className="space-y-3 pt-4 border-t border-[#E6CFC2]">
-                      <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#B9722A] flex items-center gap-1.5">
+                      <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-[#B31E43]" />
                         <span>
                           {lang === 'bn'
@@ -540,7 +540,7 @@ export function BagCheckoutDrawer({
                   {/* 1-Tap Smart Upsell to Unlock Free Delivery */}
                   {smartUpsell && onQuickAdd && (
                     <div className="rounded-2xl bg-[#F4E3D7]/80 border border-[#E6CFC2] p-3.5 space-y-2.5">
-                      <p className="text-[12px] font-bold uppercase tracking-wider text-[#B9722A] flex items-center gap-1.5">
+                      <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A4F14] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-[#B31E43]" />
                         <span>
                           {lang === 'bn'
@@ -788,7 +788,7 @@ export function BagCheckoutDrawer({
                         : 'border-[#E6CFC2] bg-[#F4E3D7]/45 hover:bg-[#FFF9F4]'
                     }`}
                   >
-                    <MessageCircle className="w-5 h-5 text-[#B9722A] shrink-0" />
+                    <MessageCircle className="w-5 h-5 text-[#8A4F14] shrink-0" />
                     <div>
                       <p className="text-[14px] font-bold text-[#421422]">
                         {lang === 'bn'
@@ -993,7 +993,7 @@ export function BagCheckoutDrawer({
 
                   <div className="rounded-xl bg-[#FFF9F4] border border-[#E6CFC2] p-3 flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-bold text-[#B9722A]">Nagad (Send Money)</p>
+                      <p className="text-xs font-bold text-[#8A4F14]">Nagad (Send Money)</p>
                       <p className="text-sm font-bold text-[#421422] tabular-nums">
                         {nagadNumber}
                       </p>

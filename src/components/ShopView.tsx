@@ -157,7 +157,7 @@ export function ShopView({
       <section className="blush-silk-stage border-b border-[#E6CFC2]">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A] mb-2.5">
+            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2.5">
               <Sparkles className="w-4 h-4" />
               <span>{getCategoryLabel(initialCategory, lang)}</span>
             </p>
@@ -338,7 +338,7 @@ export function ShopView({
           />
         </div>
         <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 text-center">
-          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#B9722A]">
+          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
             {lang === 'bn' ? 'আসন্ন কালেকশন ও গাইড' : 'Upcoming Hubs & Editorial Guides'}
           </p>
           <h2 className="font-editorial text-[28px] sm:text-[38px] font-bold text-[#421422] mt-2">

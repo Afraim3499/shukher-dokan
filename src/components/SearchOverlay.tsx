@@ -140,7 +140,7 @@ export function SearchOverlay({
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
           {/* Trending Search Chips */}
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-wider text-[#B9722A] mb-2.5">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A4F14] mb-2.5">
               {lang === 'bn' ? 'বাংলাদেশে জনপ্রিয় সার্চ' : 'Popular Searches in Bangladesh'}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export function SearchOverlay({
           {/* Matching Rituals */}
           {matchedProducts.length > 0 && (
             <div>
-              <p className="text-[12px] font-bold uppercase tracking-wider text-[#B9722A] mb-3">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A4F14] mb-3">
                 {q
                   ? lang === 'bn'
                     ? 'মিল পাওয়া পণ্যসমূহ'
@@ -205,7 +205,7 @@ export function SearchOverlay({
           {/* Matching Collection Hubs (including Upcoming) */}
           {matchedCollections.length > 0 && (
             <div>
-              <p className="text-[12px] font-bold uppercase tracking-wider text-[#B9722A] mb-2.5 flex items-center gap-1.5">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A4F14] mb-2.5 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 {lang === 'bn' ? 'কালেকশন হাব' : 'Collection Hubs'}
               </p>
@@ -235,7 +235,7 @@ export function SearchOverlay({
           {/* Matching Journal Guides */}
           {matchedArticles.length > 0 && (
             <div>
-              <p className="text-[12px] font-bold uppercase tracking-wider text-[#B9722A] mb-2.5 flex items-center gap-1.5">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-[#8A4F14] mb-2.5 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
                 {lang === 'bn' ? 'জার্নাল গাইড' : 'Journal Guides'}
               </p>

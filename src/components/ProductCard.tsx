@@ -36,24 +36,27 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onSelect(product)}
-          aria-label={product.name}
           className="block w-full h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B31E43]"
         >
           <ResilientImage
             src={product.imageUrl}
-            alt={product.name}
+            alt={`${product.name} — ${categoryLabel}`}
             fallbackTitle={product.name}
+            width={538}
+            height={720}
             className={`sensual-media w-full h-full object-cover transition-all duration-700 ease-out ${
-              hasSecondary ? 'group-hover:opacity-0 group-hover:scale-105' : 'group-hover:scale-105'
+              hasSecondary ? 'md:group-hover:opacity-0 group-hover:scale-105' : 'group-hover:scale-105'
             }`}
           />
 
           {hasSecondary && (
             <ResilientImage
               src={sensory.secondaryImageUrl}
-              alt={`${product.name} alternate view`}
+              alt=""
               fallbackTitle={product.name}
-              className="sensual-media absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
+              width={538}
+              height={720}
+              className="sensual-media hidden md:block absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
             />
           )}
         </button>
@@ -94,7 +97,7 @@ export function ProductCard({
 
       {/* Crisp, Bold, Readable Editorial Caption Below */}
       <div className="pt-4 sm:pt-5 px-1 flex flex-col flex-1">
-        <p className="text-[13px] font-bold tracking-wide text-[#B9722A]">
+        <p className="text-[13px] font-bold tracking-wide text-[#8A4F14]">
           {categoryLabel} · {lang === 'bn' ? sensory.onsetBn : sensory.onsetEn}
         </p>
 

@@ -1,19 +1,39 @@
 import { ArrowRight, Check, MessageCircle, ShoppingBag } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { BagCheckoutDrawer } from './components/BagCheckoutDrawer';
-import { CollectionHubView } from './components/CollectionHubView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
-import { JournalArticleView } from './components/JournalArticleView';
-import { JournalHubView } from './components/JournalHubView';
-import { ProductDetailView } from './components/ProductDetailView';
-import { PromiseView } from './components/PromiseView';
-import { QuickViewModal } from './components/QuickViewModal';
-import { SearchOverlay } from './components/SearchOverlay';
-import { ShopView } from './components/ShopView';
-import { TrackOrderView } from './components/TrackOrderView';
 
+const BagCheckoutDrawer = lazy(() =>
+  import('./components/BagCheckoutDrawer').then((m) => ({ default: m.BagCheckoutDrawer }))
+);
+const CollectionHubView = lazy(() =>
+  import('./components/CollectionHubView').then((m) => ({ default: m.CollectionHubView }))
+);
+const JournalArticleView = lazy(() =>
+  import('./components/JournalArticleView').then((m) => ({ default: m.JournalArticleView }))
+);
+const JournalHubView = lazy(() =>
+  import('./components/JournalHubView').then((m) => ({ default: m.JournalHubView }))
+);
+const ProductDetailView = lazy(() =>
+  import('./components/ProductDetailView').then((m) => ({ default: m.ProductDetailView }))
+);
+const PromiseView = lazy(() =>
+  import('./components/PromiseView').then((m) => ({ default: m.PromiseView }))
+);
+const QuickViewModal = lazy(() =>
+  import('./components/QuickViewModal').then((m) => ({ default: m.QuickViewModal }))
+);
+const SearchOverlay = lazy(() =>
+  import('./components/SearchOverlay').then((m) => ({ default: m.SearchOverlay }))
+);
+const ShopView = lazy(() =>
+  import('./components/ShopView').then((m) => ({ default: m.ShopView }))
+);
+const TrackOrderView = lazy(() =>
+  import('./components/TrackOrderView').then((m) => ({ default: m.TrackOrderView }))
+);
 const WebsiteCrmView = lazy(() =>
   import('./components/WebsiteCrmView').then((mod) => ({ default: mod.WebsiteCrmView }))
 );
@@ -524,6 +544,13 @@ export default function App() {
       />
 
       <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] flex items-center justify-center bg-[#FBF2EA] text-[#5D303E] text-sm font-semibold">
+              {lang === 'bn' ? 'লোড হচ্ছে...' : 'Loading…'}
+            </div>
+          }
+        >
         {route === 'home' && (
           <HomeView
             lang={lang}
@@ -651,6 +678,7 @@ export default function App() {
             onExploreShop={() => navigateTo('shop', 'all')}
           />
         )}
+        </Suspense>
       </main>
 
       <Footer
@@ -660,40 +688,52 @@ export default function App() {
         onNavigateCollection={handleNavigateCollection}
       />
 
-      <BagCheckoutDrawer
-        open={drawerOpen}
-        initialStep={drawerInitialStep}
-        onClose={() => setDrawerOpen(false)}
-        lang={lang}
-        products={products}
-        cart={cart}
-        settings={settings}
-        onUpdateQty={handleUpdateCartQty}
-        onRemoveItem={handleRemoveCartItem}
-        onQuickAdd={(p) => handleQuickAdd(p, 1)}
-        onExploreShop={() => navigateTo('shop', 'all')}
-        onOrderCreated={handleOrderCreated}
-        onTrackOrder={handleTrackFromConfirmation}
-      />
+      {drawerOpen && (
+        <Suspense fallback={null}>
+          <BagCheckoutDrawer
+            open={drawerOpen}
+            initialStep={drawerInitialStep}
+            onClose={() => setDrawerOpen(false)}
+            lang={lang}
+            products={products}
+            cart={cart}
+            settings={settings}
+            onUpdateQty={handleUpdateCartQty}
+            onRemoveItem={handleRemoveCartItem}
+            onQuickAdd={(p) => handleQuickAdd(p, 1)}
+            onExploreShop={() => navigateTo('shop', 'all')}
+            onOrderCreated={handleOrderCreated}
+            onTrackOrder={handleTrackFromConfirmation}
+          />
+        </Suspense>
+      )}
 
-      <SearchOverlay
-        open={searchOpen}
-        lang={lang}
-        products={products}
-        onClose={() => setSearchOpen(false)}
-        onSelectProduct={handleSelectProduct}
-        onNavigateCollection={handleNavigateCollection}
-        onNavigateJournal={(slug) => handleNavigateJournal(slug)}
-      />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchOverlay
+            open={searchOpen}
+            lang={lang}
+            products={products}
+            onClose={() => setSearchOpen(false)}
+            onSelectProduct={handleSelectProduct}
+            onNavigateCollection={handleNavigateCollection}
+            onNavigateJournal={(slug) => handleNavigateJournal(slug)}
+          />
+        </Suspense>
+      )}
 
-      <QuickViewModal
-        product={quickViewProduct}
-        lang={lang}
-        onClose={() => setQuickViewProduct(null)}
-        onViewFull={handleSelectProduct}
-        onAddToBag={handleQuickAdd}
-        onOrderNow={handleOrderNow}
-      />
+      {quickViewProduct && (
+        <Suspense fallback={null}>
+          <QuickViewModal
+            product={quickViewProduct}
+            lang={lang}
+            onClose={() => setQuickViewProduct(null)}
+            onViewFull={handleSelectProduct}
+            onAddToBag={handleQuickAdd}
+            onOrderNow={handleOrderNow}
+          />
+        </Suspense>
+      )}
 
       {/* Persistent Mobile Floating Bag Bar (Instant 1-Tap Checkout Reach) */}
       {showMobileBagBar && (
@@ -728,7 +768,7 @@ export default function App() {
           href={conciergeWaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={lang === 'bn' ? 'প্রাইভেট হোয়াটসঅ্যাপে জিজ্ঞাসা করুন' : 'Ask privately on WhatsApp'}
+          aria-label={lang === 'bn' ? 'গোপনে জিজ্ঞাসা করুন — হোয়াটসঅ্যাপ' : 'Ask Privately on WhatsApp'}
           className={`fixed z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#236348] hover:bg-[#1B4E38] text-[#FFF9F4] text-[13.5px] font-semibold shadow-[0_14px_30px_-10px_rgba(35,99,72,0.55)] transition-all ${
             route === 'product'
               ? 'hidden md:inline-flex bottom-5 right-5'
