@@ -152,8 +152,8 @@ export function BagCheckoutDrawer({
 
   // Empty-bag rescue bestsellers
   const rescueProducts = [
-    products.find((p) => p.slug === 'midnight-clove-endurance-elixir'),
-    products.find((p) => p.slug === 'velvet-cacao-botanical-truffles'),
+    products.find((p) => p.slug === 'himalayan-gold-shilajit-resin'),
+    products.find((p) => p.slug === 'couple-mood-dark-chocolate'),
   ].filter((p): p is Product => Boolean(p && p.stock > 0));
   const emptyRescueList =
     rescueProducts.length > 0 ? rescueProducts : products.filter((p) => p.stock > 0).slice(0, 2);

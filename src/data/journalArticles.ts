@@ -35,7 +35,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
     slug: 'original-shilajit-test-bangladesh',
     collectionSlug: 'shilajit-honey-bangladesh',
-    coverImage: '/src/assets/images/ritual_shilajit_gold_1796469284227.webp',
+    coverImage: '/src/assets/images/branded_shilajit_resin.webp',
     sectionArtMural: '/src/assets/images/art_shilajit_mountain_flow.webp',
     tagEn: 'Purity & Stamina Guide',
     tagBn: 'খাঁটি শিলাজিৎ গাইড',
@@ -92,7 +92,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
-    featuredProductSlugs: ['himalayan-gold-shilajit-honey', 'royal-saffron-shilajit-couple-duo'],
+    featuredProductSlugs: ['himalayan-gold-shilajit-resin', 'in-perfect-sync-couple-duo'],
     faqs: [
       {
         qEn: 'Why is Shilajit mixed with raw wildflower honey better than plain bitter resin?',
@@ -159,7 +159,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
-    featuredProductSlugs: ['midnight-clove-endurance-elixir', 'himalayan-gold-shilajit-honey'],
+    featuredProductSlugs: ['himalayan-gold-shilajit-resin', 'shukher-night-trio-box'],
     faqs: [
       {
         qEn: 'Will Stay Longer drops numb my partner?',
@@ -226,7 +226,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
-    featuredProductSlugs: ['crimson-rose-her-desire-drops', 'velvet-cacao-botanical-truffles'],
+    featuredProductSlugs: ['couple-mood-dark-chocolate', 'bite-me-slowly-date-night-box'],
     faqs: [
       {
         qEn: 'Is Make Her Melt safe to take regularly?',
@@ -281,7 +281,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
-    featuredProductSlugs: ['velvet-cacao-botanical-truffles', 'royal-saffron-shilajit-couple-duo'],
+    featuredProductSlugs: ['couple-mood-dark-chocolate', 'in-perfect-sync-couple-duo'],
     faqs: [
       {
         qEn: 'How many Bite Me Slowly truffles should we eat in one evening?',
@@ -336,7 +336,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
-    featuredProductSlugs: ['saffron-rosehip-warmth-massage-oil', 'warm-honey-edible-silk-drizzle'],
+    featuredProductSlugs: ['edible-warming-massage-oil', 'shukher-night-trio-box'],
     faqs: [
       {
         qEn: 'How much warming oil should we use per massage?',
@@ -393,7 +393,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
-    featuredProductSlugs: ['the-evening-ritual-gift-set', 'crimson-silk-fantasy-play-kit'],
+    featuredProductSlugs: ['shukher-night-trio-box', 'bite-me-slowly-date-night-box'],
     faqs: [
       {
         qEn: 'How fast is discreet delivery inside Dhaka and outside Dhaka?',

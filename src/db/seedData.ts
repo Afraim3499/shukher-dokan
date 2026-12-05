@@ -2,413 +2,249 @@ export const HERO_IMAGE_URL = '/src/assets/images/hero_golden_joy.webp';
 
 export const SEED_PRODUCTS = [
   {
-    slug: 'midnight-clove-endurance-elixir',
-    name: 'Stay Longer',
+    slug: 'himalayan-gold-shilajit-resin',
+    name: 'Royal Rise · Pure Himalayan Shilajit Resin',
     category: 'last-longer',
-    price: 1950,
-    compareAtPrice: 2350,
-    stock: 30,
-    imageUrl: '/src/assets/images/ritual_endurance_elixir.webp',
-    moodTagEn: 'For Him · Calm Control',
-    moodTagBn: 'পুরুষদের জন্য · দীর্ঘস্থায়ী ছন্দ',
+    price: 1850,
+    compareAtPrice: 2450,
+    stock: 50,
+    imageUrl: '/src/assets/images/branded_shilajit_resin.webp',
+    moodTagEn: 'For Him · 30g Pure Resin · COA Tested',
+    moodTagBn: 'পুরুষদের জন্য · ৩০ গ্রাম খাঁটি রেজিন · ল্যাব-যাচাইকৃত',
     subtitleEn:
-      'Clove & Kashmiri saffron control drops — stay in rhythm far longer while feeling every warm touch (30ml)',
+      'Shukher Dokan private-label 30g high-altitude Himalayan Shilajit resin (75%+ fulvic acid) with brass measuring spoon — pure nightly stamina & vitality',
     subtitleBn:
-      'লবঙ্গ ও কাশ্মীরি জাফরানের বোটানিক্যাল কন্ট্রোল ড্রপস — অনুভূতি না হারিয়েই ভালোবাসার মুহূর্ত থাকুক অনেক দীর্ঘ (৩০ মিলি)',
+      'সুখের দোকানের নিজস্ব ৩০ গ্রাম খাঁটি হিমালয়ান শিলাজিৎ রেজিন (৭৫%+ ফালভিক অ্যাসিড) ও পিতলের চামচ — ক্লান্তিহীন শক্তি ও দীর্ঘস্থায়ী উদ্দীপনা',
     highlightsEn: JSON.stringify([
-      'Built for men who want relaxed confidence and noticeably longer, happier time in bed',
-      'Zero harsh numbing lidocaine — every touch stays warm, real, and vivid',
-      'Absorbs cleanly in 15 minutes with a subtle spiced-saffron warmth she enjoys',
-      'Delivered effortlessly in a plain unbranded "Lifestyle Gift" kraft box',
+      '75%+ bioactive fulvic acid & 84+ ionic trace minerals — Producer COA heavy-metal tested',
+      'Fights daily Dhaka stress and fatigue so you arrive in bed energized, warm & confident',
+      'Dissolves cleanly into warm milk or water within 60 seconds with zero sandy residue',
+      'Shukher Dokan 30g matte amber jar + brass spoon inside a 100% plain unbranded parcel',
     ]),
     highlightsBn: JSON.stringify([
-      'তাড়াহুড়োর টেনশন ভুলে বিছানায় নিজের ছন্দে অনেকক্ষণ থাকার প্রাকৃতিক সঙ্গী',
-      'কোনো ক্ষতিকর অসাড়কারী স্প্রে নয় — প্রতিটি স্পর্শ থাকবে একদম স্বাভাবিক ও জীবন্ত',
-      'মাত্র ১৫ মিনিটে মিশে যায়, সাথে থাকে জাফরান ও লবঙ্গের মিষ্টি উষ্ণ সুবাস',
-      'বাইরে একদম সাধারণ "Lifestyle Gift" বক্স — বাসা বা অফিসে নিশ্চিন্তে রিসিভ করুন',
+      '৭৫%+ ফালভিক অ্যাসিড ও ৮৪+ ট্রেস মিনারেল — মূল উৎপাদকের ল্যাব COA ও হেভি-মেটাল টেস্টেড',
+      'অফিস আর ট্রাফিকের ক্লান্তি দূর করে রাতে ফিরিয়ে আনে প্রাণবন্ত স্ট্যামিনা ও আত্মবিশ্বাস',
+      'হালকা গরম দুধ বা পানিতে ৬০ সেকেন্ডেই তলানি ছাড়া সোনালি রঙে সম্পূর্ণ মিশে যায়',
+      'সুখের দোকানের ৩০ গ্রাম অ্যাম্বার জার ও পিতলের চামচ — বাইরে ১০০% প্লেইন গোপনীয় পার্সেল',
     ]),
     descriptionEn:
-      'The best nights are the ones where neither of you watches the clock. Stay Longer was formulated for Bangladeshi men who are tired of harsh pharmacy sprays that steal sensation just to buy minutes. A few drops of cold-pressed sweet almond, micro-extracted clove bud, and Kashmiri saffron gently calm over-sensitivity so you keep full pleasure, stay relaxed, and let both of you reach real fulfillment together.',
+      'Real staying power starts from deep within. Our flagship Royal Rise Pure Himalayan Shilajit Resin is harvested at high altitude, purified to remove heavy metals, and sealed into Shukher Dokan’s signature 30g matte amber jar with an antique-brass dosing spoon. Skip risky ৳450 fake marketplace tar and overpriced ৳3,100 imported jars—enjoy verified 75%+ fulvic resin at an honest Bangladeshi price.',
     descriptionBn:
-      'সেরা রাতগুলো কখনো তাড়াহুড়োয় ফুরিয়ে যায় না। বাজারের অসাড়কারী স্প্রে যেভাবে আনন্দের অনুভূতিটাই কেড়ে নেয়, Stay Longer ঠিক তার উল্টো। সুইট আমন্ড, পরিশোধিত লবঙ্গ আর কাশ্মীরি জাফরানের প্রাকৃতিক মিশ্রণ অতিরিক্ত উত্তেজনাকে শান্ত করে আপনাকে দেয় পূর্ণ নিয়ন্ত্রণ—যাতে অনুভূতি থাকে শতভাগ সজীব, আর আনন্দ হয় দীর্ঘ ও সম্পূর্ণ।',
+      'দীর্ঘ ও তৃপ্তিদায়ক রাতের আসল শক্তি আসে শরীরের ভেতর থেকে। বাজারের নকল ৫০০ টাকার পেস্ট কিংবা ৩,১০০ টাকার অতিরিক্ত দামী আমদানিকৃত জার নয়—সুখের দোকানের Royal Rise খাঁটি ৩০ গ্রাম হিমালয়ান শিলাজিৎ রেজিন মূল উৎপাদকের COA-যাচাইকৃত, যাতে আছে ৭৫%+ ফালভিক অ্যাসিড ও ৮৪+ খনিজ। কোনো ক্ষতিকর কেমিক্যাল ছাড়াই প্রতি রাতের ক্লান্তিহীন শক্তির বিশ্বস্ত সঙ্গী।',
     ingredientsEn:
-      'Cold-Pressed Sweet Almond Oil, Syzygium Aromaticum (Clove Bud) Micro-Extract, Kashmiri Saffron Infusion, Cinnamomum Verum Bark Oil, Plant Squalane, Natural Vitamin E.',
+      '100% Pure Purified Himalayan Shilajit Resin (Fulvic Acid ≥75%, 84+ Ionic Trace Minerals, Heavy-Metal Lab Tested · Zero Added Sugar, Preservatives, or Fillers). Includes 30g UV Matte Jar + Brass Measuring Spoon.',
     ingredientsBn:
-      'কোল্ড-প্রেসড সুইট আমন্ড অয়েল, পরিশোধিত লবঙ্গ নির্যাস, কাশ্মীরি জাফরান, দারুচিনি নির্যাস, প্ল্যান্ট স্কোয়ালেন, প্রাকৃতিক ভিটামিন ই।',
+      '১০০% খাঁটি পরিশোধিত হিমালয়ান শিলাজিৎ রেজিন (ফালভিক অ্যাসিড ≥৭৫%, ৮৪+ আয়নিক ট্রেস মিনারেল, হেভি-মেটাল টেস্টেড · কোনো চিনি বা প্রিজারভেটিভ নেই)। সাথে থাকছে ৩০ গ্রাম অ্যাম্বার জার ও পিতলের মাপার চামচ।',
     usageEn:
-      'Massage 2–3 drops gently 15–20 minutes before intimacy. Let absorb cleanly; rinse lightly with warm water if you prefer before closeness. External use only.',
+      'Scoop a pea-sized portion (300–500mg) with the brass spoon and dissolve into warm milk or lukewarm water 45 minutes before bed. Daily use builds lasting stamina within 7–14 days.',
     usageBn:
-      'ঘনিষ্ঠ হওয়ার ১৫–২০ মিনিট আগে ২–৩ ফোঁটা আলতো করে ব্যবহার করুন। ত্বকে মিশে গেলে চাইলে হালকা কুসুম গরম পানিতে ধুয়ে নিতে পারেন। শুধুমাত্র বাহ্যিক ব্যবহারের জন্য।',
+      'পিতলের চামচে এক মটরদানার সমান (৩০০–৫০০ মি.গ্রা.) রেজিন নিয়ে ঘনিষ্ঠ হওয়ার ৪৫ মিনিট আগে হালকা গরম দুধ বা কুসুম গরম পানিতে মিশিয়ে পান করুন। নিয়মিত ৭–১৪ দিনে দারুণ স্ট্যামিনা অনুভব করবেন।',
     isFeatured: true,
     isActive: true,
   },
   {
-    slug: 'crimson-rose-her-desire-drops',
-    name: 'Make Her Melt',
+    slug: 'couple-mood-dark-chocolate',
+    name: 'Bite Me Slowly · Couple Mood Dark Chocolate',
     category: 'her-craving',
-    price: 2250,
-    compareAtPrice: 2650,
-    stock: 26,
-    imageUrl: '/src/assets/images/ritual_her_craving_drops.webp',
-    moodTagEn: 'For Her · Radiant Craving',
-    moodTagBn: 'নারীদের জন্য · উষ্ণ আকাঙ্ক্ষা',
+    price: 1350,
+    compareAtPrice: 1650,
+    stock: 50,
+    imageUrl: '/src/assets/images/branded_mood_chocolate.webp',
+    moodTagEn: 'For Couples · 72% Dark Cacao · Maca & Saffron',
+    moodTagBn: 'দুজনার মুড · ৭২% ডার্ক কোকো · মাকা ও জাফরান',
     subtitleEn:
-      'Damask rose, damiana & shatavari honey elixir — dissolves the day’s stress so her desire blossoms naturally (100ml)',
+      'Shukher Dokan signature 6-piece foil-sealed 72% dark mood chocolate infused with Peruvian maca, red ginseng, damiana & Kashmiri saffron',
     subtitleBn:
-      'দামাস্ক গোলাপ, ড্যামিয়ানা ও শতমূলীর রেশমি হানি এলিক্সির — সারাদিনের ক্লান্তি মুছে তার মনে জাগায় গভীর তৃষ্ণা (১০০ মিলি)',
+      'সুখের দোকানের নিজস্ব ৬ পিস ফয়েল-সিল্ড ৭২% ডার্ক মুড চকলেট — পেরুভিয়ান মাকা, রেড জিনসেং, ড্যামিয়ানা ও কাশ্মীরি জাফরানের জাদু',
     highlightsEn: JSON.stringify([
-      'Helps quiet a tired mind and awaken warm, joyful physical craving from within',
-      'Combines traditional shatavari with mood-lifting damiana leaf, rose & saffron',
-      'Lush floral-honey taste — sip off a spoon or stir into warm milk or rose tea',
-      '100% botanical, hormone-free, sealed in an unbranded plain parcel',
+      'Rich 72% dark cacao boosts natural endorphins, blood flow & warm romantic craving',
+      'Botanical blend of Peruvian maca root, red ginseng, damiana leaf & Kashmiri saffron',
+      '100% hormone-free, food-grade & delicious — turn dessert into lip-to-lip foreplay',
+      'Thermal-insulated crimson Shukher Dokan box inside a plain unbranded outer carton',
     ]),
     highlightsBn: JSON.stringify([
-      'অফিস বা সংসারের ক্লান্তি দূর করে স্বাভাবিকভাবেই ফিরিয়ে আনে মনখোলা উষ্ণ আকাঙ্ক্ষা',
-      'শতমূলী, ড্যামিয়ানা পাতা, দামাস্ক গোলাপ ও কাশ্মীরি জাফরানের সুষম মিশ্রণ',
-      'দারুণ মিষ্টি গোলাপ-মধুর স্বাদ — সরাসরি বা হালকা গরম দুধ/চায়ে দারুণ মানায়',
-      '১০০% প্রাকৃতিক ও হরমোন-মুক্ত, একদম প্লেইন গোপনীয় বক্সে ডেলিভারি',
+      'খাঁটি ৭২% ডার্ক কোকো স্বাভাবিকভাবেই রক্তসঞ্চালন, প্রফুল্লতা ও রোমান্টিক আকাঙ্ক্ষা বাড়ায়',
+      'পেরুভিয়ান মাকা রুট, রেড জিনসেং, ড্যামিয়ানা ও কাশ্মীরি জাফরানের সুষম বোটানিক্যাল মিশ্রণ',
+      '১০০% হরমোন-মুক্ত ও দারুণ সুস্বাদু — একে অপরের ঠোঁটে তুলে দেওয়ার মিষ্টি খুনসুটি',
+      'তাপমাত্রা-সুরক্ষিত সুখের দোকানের ক্রিমসন বক্স — বাইরে একদম প্লেইন গোপনীয় পার্সেল',
     ]),
     descriptionEn:
-      'When her mind finally relaxes, her whole body comes alive. Make Her Melt is our ruby-amber botanical honey crafted specifically for women who want to feel flushed, playful, and genuinely craving closeness again. Blending time-honored shatavari with romantic damiana leaf, Damask rose petals, and saffron, one warm evening spoonful softens tension and invites effortless joy.',
+      'Feed one velvet square slowly to your partner’s lips and watch the evening transform. Bite Me Slowly blends rich 72% dark cacao with adaptogenic Peruvian maca root, red ginseng, calming damiana leaf, and aromatic Kashmiri saffron—melting away post-work exhaustion and sparking genuine warmth, laughter, and craving for both of you.',
     descriptionBn:
-      'নারীর আনন্দ শুরু হয় মন হালকা হওয়ার মধ্য দিয়ে। Make Her Melt তৈরি হয়েছে সেই নারীদের জন্য, যাঁরা সারাদিনের ব্যস্ততা ঝেড়ে ফেলে আবারও অনুভব করতে চান উষ্ণ হাসি, শিহরণ আর গভীর তৃষ্ণা। শতমূলী, ড্যামিয়ানা আর খাঁটি দামাস্ক গোলাপের এক চামচ এলিক্সির মনকে শান্ত করে, আর ভালোবাসাকে করে তোলে আরও প্রাণবন্ত।',
+      'নিজের হাতে একটি ডার্ক চকলেট সঙ্গীর ঠোঁটে তুলে দিন—তারপর দেখুন সারাদিনের ক্লান্তি কীভাবে নিমিষেই উষ্ণ রোমাঞ্চে বদলে যায়। ৭২% ডার্ক কোকোর সাথে পেরুভিয়ান মাকা রুট, রেড জিনসেং, ড্যামিয়ানা আর কাশ্মীরি জাফরানের মিশ্রণ মুখে গলে যাওয়ার সাথে সাথেই দুজনের মনে জাগিয়ে তোলে মিষ্টি আকাঙ্ক্ষা ও কাছে আসার তীব্র টান।',
     ingredientsEn:
-      'Raw Wildflower Blossom Honey, Turnera Diffusa (Damiana) Botanical Extract, Asparagus Racemosus (Shatavari) Root, Damask Rose Petal Infusion, Kashmiri Saffron, Hibiscus Nectar.',
+      '72% Dark Cacao Mass, Pure Cacao Butter, Natural Cane Sweetness, Organic Peruvian Maca Root Extract, Panax Red Ginseng, Damiana Leaf Infusion, Kashmiri Saffron, Crushed Damask Rose Petals. (6 Foil-Sealed Squares · 60g Net).',
     ingredientsBn:
-      'খাঁটি বুনো ফুলের মধু, ড্যামিয়ানা পাতার নির্যাস, শতমূলী নির্যাস, দামাস্ক গোলাপের পাপড়ি, কাশ্মীরি জাফরান, হিবিস্কাস নির্যাস।',
+      '৭২% ডার্ক কোকো, খাঁটি কোকো বাটার, অর্গানিক পেরুভিয়ান মাকা রুট নির্যাস, রেড জিনসেং, ড্যামিয়ানা পাতা, কাশ্মীরি জাফরান, দামাস্ক গোলাপের পাপড়ি। (৬ পিস ফয়েল-সিল্ড · ৬০ গ্রাম)।',
     usageEn:
-      'Enjoy 1 teaspoon straight from a spoon or swirled into warm milk, rose tea, or water 30–40 minutes before spending time together.',
+      'Share 1–2 squares together 25–35 minutes before closeness—let each bite melt slowly on the tongue. Store cool below 24°C.',
     usageBn:
-      'একান্ত সময়ের ৩০–৪০ মিনিট আগে ১ চা চামচ সরাসরি অথবা হালকা গরম দুধ বা চায়ে মিশিয়ে উপভোগ করুন।',
+      'একান্ত সময়ের ২৫–৩৫ মিনিট আগে দুজনে মিলে ১–২ পিস উপভোগ করুন এবং মুখে ধীরে ধীরে গলতে দিন। ২৪° সেলসিয়াসের নিচে সংরক্ষণ করুন।',
     isFeatured: true,
     isActive: true,
   },
   {
-    slug: 'velvet-cacao-botanical-truffles',
-    name: 'Bite Me Slowly',
-    category: 'her-craving',
-    price: 1650,
+    slug: 'edible-warming-massage-oil',
+    name: 'Kiss Everywhere · Edible Warming Massage Oil',
+    category: 'foreplay-touch',
+    price: 1490,
     compareAtPrice: 1950,
-    stock: 28,
-    imageUrl: '/src/assets/images/ritual_cacao_couple_southasian.webp',
-    moodTagEn: 'Shared Craving · Tease & Taste',
-    moodTagBn: 'দুজনার খুনসুটি · মিষ্টি উষ্ণতা',
+    stock: 50,
+    imageUrl: '/src/assets/images/branded_edible_warming_oil.webp',
+    moodTagEn: 'Kissable Foreplay · 50ml · Condom-Safe',
+    moodTagBn: 'এডিবল ফোরপ্লে · ৫০ মিলি · চাদরে দাগহীন',
     subtitleEn:
-      '72% dark cacao truffles with maca root, damiana, saffron & rose petals — feed each other and let the spark begin (Box of 9)',
+      'Shukher Dokan frosted-amber 50ml sugar-free, water-based breath-warming edible massage oil — kissable vanilla-honey warmth with zero stickiness',
     subtitleBn:
-      '৭২% ডার্ক কোকো, মাকা রুট, ড্যামিয়ানা ও জাফরানের ট্রাফলস — একে অপরকে খাইয়ে দেওয়ার খুনসুটিতেই জমুক রাত (৯ পিস)',
+      'সুখের দোকানের ৫০ মিলি ফ্রস্টেড-অ্যাম্বার এডিবল ওয়ার্মিং ম্যাসাজ অয়েল — চিনি-মুক্ত, নিশ্বাসে উষ্ণ, নন-স্টিকি ও কনডম-নিরাপদ',
     highlightsEn: JSON.stringify([
-      'Rich 72% dark cacao naturally boosts mood, blood flow & warm attraction',
-      'Hand-rolled with Peruvian maca root, damiana, cardamom & Kashmiri saffron',
-      'Turns dessert into laughing, teasing, lip-to-lip foreplay',
-      'Cool-packed inside a plain unbranded outer parcel',
+      '100% food-grade & genuinely delicious Madagascar vanilla-honey taste — zero bitter aftertaste',
+      'Breath-activated warming tingle: blow softly on skin and kiss slowly for electric foreplay',
+      'Sugar-free, water-based silky glide — zero sticky residue, zero bedsheet stains, latex condom-safe',
+      'Bespoke Shukher Dokan frosted glass bottle & crimson box inside a plain discreet parcel',
     ]),
     highlightsBn: JSON.stringify([
-      '৭২% ডার্ক কোকো যা স্বাভাবিকভাবেই রক্তসঞ্চালন, মুড আর রোমান্টিক আকর্ষণ বাড়ায়',
-      'মাকা রুট, ড্যামিয়ানা, সবুজ এলাচ ও খাঁটি কাশ্মীরি জাফরানে হাতে তৈরি',
-      'একে অপরের ঠোঁটে চকলেট তুলে দেওয়ার হাসি-খুনসুটিই হয়ে উঠবে দারুণ ফোরপ্লে',
-      'তাপমাত্রা-সুরক্ষিত ১০০% প্লেইন বক্সে ডেলিভারি',
+      '১০০% ফুড-গ্রেড ও দারুণ সুস্বাদু মাদাগাস্কার ভ্যানিলা-হানি স্বাদ — কোনো তিক্ত কেমিক্যাল ভাব নেই',
+      'নিশ্বাসের স্পর্শে উষ্ণ শিহরণ: ত্বকে লাগিয়ে আলতো ফুঁ দিয়ে চুম্বন করলেই জাগবে মধুর উষ্ণতা',
+      'চিনি-মুক্ত ওয়াটার-বেসড সিল্কি ফর্মুলা — চিটচিটে ভাব নেই, চাদরে দাগ পড়ে না ও কনডম-নিরাপদ',
+      'সুখের দোকানের ফ্রস্টেড অ্যাম্বার বোতল ও ক্রিমসন বক্স — বাইরে ১০০% প্লেইন পার্সেল',
     ]),
     descriptionEn:
-      'Feed one slowly to your partner’s lips and watch the room light up. Bite Me Slowly melts rich 72% Belgian-style dark cacao with adaptogenic Peruvian maca, fragrant green cardamom, Kashmiri saffron, and rose petals—stirring laughter, flushed cheeks, and an unmistakable pull to move closer.',
+      'Skip sticky ৳400 marketplace tubes and ৳3,900 overpriced imports. Kiss Everywhere is Shukher Dokan’s bespoke 50ml frosted-amber edible warming massage oil—crafted with a clean, sugar-free, water-based glide that warms gently under your palms and breath. Smooth along neck, collarbone, shoulders, and spine, then linger with unhurried kisses knowing it rinses effortlessly and never stains your sheets.',
     descriptionBn:
-      'নিজের হাতে একটি ট্রাফল সঙ্গীর ঠোঁটে তুলে দিন—তারপর দেখুন মুহূর্তটা কীভাবে জাদুর মতো বদলে যায়। ৭২% ডার্ক চকলেটের সাথে মাকা রুট, ড্যামিয়ানা, এলাচ আর জাফরানের মিশ্রণ মুখে গলে যাওয়ার সাথে সাথেই জাগিয়ে তোলে মিষ্টি উষ্ণতা আর কাছে আসার অদম্য ইচ্ছা।',
+      'চিটচিটে সস্তা টিউব কিংবা ৪,০০০ টাকার অতিরিক্ত দামী আমদানিকৃত অয়েল নয়—সুখের দোকানের Kiss Everywhere ৫০ মিলি এডিবল ওয়ার্মিং ম্যাসাজ অয়েল সম্পূর্ণ চিনি-মুক্ত ও ওয়াটার-বেসড। গলা, কলারবোন, কাঁধ আর পিঠে আলতো করে লাগিয়ে হালকা ফুঁ দিন—ভ্যানিলা-হানির মিষ্টি সুবাস আর উষ্ণ শিহরণ প্রতিটি চুম্বন ও ফোরপ্লেকে করে তুলবে অবিস্মরণীয়।',
     ingredientsEn:
-      '72% Single-Origin Dark Cacao, Organic Cacao Butter, Raw Wildflower Honey, Organic Peruvian Maca Root, Damiana Leaf Infusion, Kashmiri Saffron Threads, Dried Damask Rose Petals, Green Cardamom.',
+      'Purified Food-Grade Plant Glycerin, Water-Based Botanical Glide Complex, Natural Madagascar Vanilla & Warm Honey-Berry Flavoring, Chamomile Skin Soother, Vitamin E. Sugar-Free · Paraben-Free · Latex Condom-Safe (50ml).',
     ingredientsBn:
-      '৭২% সিঙ্গেল-অরিজিন ডার্ক কোকো, অর্গানিক কোকো বাটার, খাঁটি বুনো মধু, অর্গানিক মাকা রুট, ড্যামিয়ানা, কাশ্মীরি জাফরান, গোলাপের পাপড়ি, সবুজ এলাচ।',
+      'পরিশোধিত ফুড-গ্রেড প্ল্যান্ট গ্লিসারিন, ওয়াটার-বেসড বোটানিক্যাল সিল্ক বেস, প্রাকৃতিক মাদাগাস্কার ভ্যানিলা ও হানি-বেরি নির্যাস, ক্যামোমাইল ও ভিটামিন ই। চিনি-মুক্ত, প্যারাবেন-মুক্ত ও ল্যাটেক্স কনডম-নিরাপদ (৫০ মিলি)।',
     usageEn:
-      'Share 1–2 truffles together 30 minutes before closeness—let each bite melt slowly. Keep cool below 24°C.',
+      'Pump 3–4 drops onto fingertips, glide slowly across neck, shoulders, or intimate skin, blow softly to awaken gentle warmth, and kiss freely. Safe with latex condoms and wipes clean with warm water.',
     usageBn:
-      'একান্ত সময়ের ৩০ মিনিট আগে একে অপরকে ১–২টি ট্রাফল খাইয়ে দিন এবং ধীরে ধীরে উপভোগ করুন। ২৪° সেলসিয়াসের নিচে রাখুন।',
+      'হাতের আঙুলে ৩–৪ ফোঁটা নিয়ে গলা, কাঁধ বা শরীরের পছন্দের অংশে আলতো করে ম্যাসাজ করুন, হালকা ফুঁ দিয়ে উষ্ণতা জাগিয়ে ধীরে ধীরে চুম্বনে উপভোগ করুন। ল্যাটেক্স কনডমের সাথেও সম্পূর্ণ নিরাপদ।',
     isFeatured: true,
     isActive: true,
   },
   {
-    slug: 'himalayan-gold-shilajit-honey',
-    name: 'Royal Rise',
-    category: 'last-longer',
-    price: 2450,
-    compareAtPrice: 2850,
-    stock: 22,
-    imageUrl: '/src/assets/images/ritual_shilajit_gold_1796469284227.webp',
-    moodTagEn: 'For Him · Deep Stamina',
-    moodTagBn: 'পুরুষদের জন্য · অটুট শক্তি',
-    subtitleEn:
-      'Producer-certified 75% fulvic Himalayan Shilajit resin blended in raw wildflower honey — steady energy & nightly drive (250g)',
-    subtitleBn:
-      'উৎপাদক-সার্টিফায়েড হিমালয়ান শিলাজিৎ রেজিন ও খাঁটি বুনো মধু — ক্লান্তি ঝেড়ে রাত জুড়ে প্রাণবন্ত শক্তি ও উদ্দীপনা (২৫০ গ্রাম)',
-    highlightsEn: JSON.stringify([
-      'Purified high-altitude Shilajit (75%+ fulvic acid) for enduring strength & vitality',
-      'Fights daily Dhaka exhaustion so you arrive in bed energetic and ready',
-      'Smooth raw wildflower honey base — rich and delicious with zero harsh bitterness',
-      'Comes with a wooden honey dipper, authenticity seal & plain kraft parcel',
-    ]),
-    highlightsBn: JSON.stringify([
-      '৭৫%+ ফালভিক অ্যাসিড সমৃদ্ধ খাঁটি হিমালয়ান শিলাজিৎ — দীর্ঘস্থায়ী শারীরিক শক্তির জন্য',
-      'অফিস আর ট্রাফিকের ক্লান্তি কাটিয়ে রাতে রাখে প্রাণবন্ত ও চনমনে',
-      'খাঁটি বুনো মধুর সাথে মিশ্রিত — তিক্ততা ছাড়াই সুস্বাদু ও উষ্ণ',
-      'কাঠের হানি ডিপার ও অথেন্টিসিটি সিলসহ ১০০% প্লেইন বক্সে',
-    ]),
-    descriptionEn:
-      'Real staying power starts with real energy. Royal Rise slow-blends lab-verified Himalayan Shilajit resin into raw, unfiltered wildflower honey so men can leave fatigue at the door, enjoy stronger natural drive, and bring joyful, tireless energy into every night together.',
-    descriptionBn:
-      'দীর্ঘ ও তৃপ্তিদায়ক রাতের আসল রহস্য হলো ভেতরের প্রাণশক্তি। ল্যাব-টেস্টেড খাঁটি হিমালয়ান শিলাজিৎ রেজিন ও কাঁচা বুনো মধুর এই সংমিশ্রণ কোনো কৃত্রিম পিল ছাড়াই সারাদিনের ক্লান্তি দূর করে, আর আপনাকে দেয় ক্লান্তিহীন, প্রাণবন্ত রাতের আত্মবিশ্বাস।',
-    ingredientsEn:
-      '94% Raw Unfiltered Mountain Wildflower Honey, 6% Purified Himalayan Altai Shilajit Resin (Fulvic Acid ≥75%, Heavy-Metal Lab Tested).',
-    ingredientsBn:
-      '৯৪% খাঁটি অপরিশোধিত বুনো মধু, ৬% পরিশোধিত হিমালয়ান শিলাজিৎ রেজিন (ল্যাব-টেস্টেড ও নিরাপদ)।',
-    usageEn:
-      'Stir half a teaspoon into warm milk or lukewarm water 45 minutes before bed. Daily use builds lasting stamina and drive.',
-    usageBn:
-      'প্রতিদিন রাতে ঘনিষ্ঠ হওয়ার ৪৫ মিনিট আগে হালকা গরম দুধ বা কুসুম গরম পানিতে আধা চা চামচ মিশিয়ে পান করুন।',
-    isFeatured: true,
-    isActive: true,
-  },
-  {
-    slug: 'crimson-silk-fantasy-play-kit',
-    name: 'Blindfolded Bliss',
+    slug: 'bite-me-slowly-date-night-box',
+    name: 'Date Night Box · Mood Chocolate + 42 Dare Cards',
     category: 'fantasy-nights',
-    price: 2750,
-    compareAtPrice: 3250,
-    stock: 18,
-    imageUrl: '/src/assets/images/ritual_fantasy_silk_kit.webp',
-    moodTagEn: 'Playful Fantasy · 42 Dare Cards',
-    moodTagBn: 'ফ্যান্টাসি প্লে · ৪২টি দুষ্টু-মিষ্টি কার্ড',
+    price: 1650,
+    compareAtPrice: 2050,
+    stock: 50,
+    imageUrl: '/src/assets/images/branded_chocolate_dare_box.webp',
+    moodTagEn: 'Bestseller · Chocolate + 42 Bangla/EN Cards',
+    moodTagBn: 'বেস্টসেলার · মুড চকলেট + ৪২টি বাংলা/ইংরেজি কার্ড',
     subtitleEn:
-      'Mulberry wine-silk blindfold, golden feather teaser, 42 bilingual Bangla/EN whisper cards & glowing amber candle',
+      'Bite Me Slowly 72% Mood Dark Chocolate paired with Shukher Dokan’s 42 bilingual Bangla & English Couple Dare Cards across 3 heat levels',
     subtitleBn:
-      'মালবেরি সিল্ক ব্লাইন্ডফোল্ড, কোমল ফেদার টিজার, ৪২টি বাংলা-ইংরেজি ফ্যান্টাসি কার্ড ও সুগন্ধি অ্যাম্বার ক্যান্ডেল',
+      'Bite Me Slowly ৭২% ডার্ক মুড চকলেটের সাথে সুখের দোকানের ৪২টি বাংলা-ইংরেজি দুষ্টু-মিষ্টি কাপল ডেয়ার কার্ড (৩টি রোমাঞ্চকর ধাপ)',
     highlightsEn: JSON.stringify([
-      'Pure silk blindfold magnifies every kiss, whisper, and feather stroke tenfold',
-      '42 curated Bangla & English cards — 3 playful stages from Sweet Teasing to Bold Fantasy',
-      'Breaks shyness with laughter so you both finally say what you have always wanted',
-      'Ships in a plain unbranded box — zero hints on the outside',
+      'Includes full 6-piece Bite Me Slowly 72% Maca-Saffron Dark Chocolate box',
+      'Plus 42 locally crafted bilingual Bangla & English Couple Dare Cards (Sweet → Flirty → Bold)',
+      'Breaks awkward shyness with laughter so both partners share hidden fantasies effortlessly',
+      'Crimson keepsake ribbon inside; 100% plain "Lifestyle Gift" kraft carton outside',
     ]),
     highlightsBn: JSON.stringify([
-      'খাঁটি সিল্ক ব্লাইন্ডফোল্ড চোখ ঢেকে প্রতিটি চুম্বন আর পালকের ছোঁয়াকে করে তোলে বহুগুণ রোমাঞ্চকর',
-      '৪২টি বাংলা ও ইংরেজি কার্ড — মিষ্টি খুনসুটি থেকে সাহসী ফ্যান্টাসির ৩টি মজার ধাপ',
-      'মুখ ফুটে না বলতে পারা ইচ্ছাগুলো হাসতে হাসতেই প্রকাশ করার সেরা খেলা',
-      'বাইরে একদম প্লেইন বক্স — ভেতরের চমক শুধু আপনাদের দুজনের',
+      'ভেতরে থাকছে পূর্ণাঙ্গ ৬ পিসের Bite Me Slowly ৭২% মাকা-জাফরান মুড চকলেট বক্স',
+      'সাথে ৪২টি বাংলা ও ইংরেজি কাপল ডেয়ার কার্ড (মিষ্টি খুনসুটি → রোমান্টিক → সাহসী ফ্যান্টাসি)',
+      'মুখ ফুটে না বলতে পারা ইচ্ছাগুলো হাসতে হাসতেই প্রকাশ করার সেরা রাতের খেলা',
+      'ভেতরে লাক্সারি ক্রিমসন রিবন প্যাকিং, বাইরে সম্পূর্ণ প্লেইন "Lifestyle Gift" কার্টন',
     ]),
     descriptionEn:
-      'Great sex should feel playful, surprising, and full of breathless laughter. Blindfolded Bliss invites you out of autopilot: slip soft crimson silk over your partner’s eyes, trace the feather slowly down their neck, and draw from 42 bilingual Bangla & English dare cards crafted to turn shyness into joyful, unforgettable adventure.',
+      'Turn an ordinary Friday evening into breathless laughter and deep romance. Our Date Night Box pairs Bite Me Slowly 72% Maca & Saffron Mood Dark Chocolate with our exclusive 42-card bilingual Bangla & English Couple Dare Deck—guiding you smoothly from playful teasing to bold bedroom fantasies with zero awkwardness.',
     descriptionBn:
-      'একই রুটিনে ভালোবাসার উত্তেজনা কমতে দেবেন না। Blindfolded Bliss-এর কোমল সিল্ক ব্লাইন্ডফোল্ডে চোখ বেঁধে, পালকের আলতো ছোঁয়ায় আর ৪২টি বাংলা-ইংরেজি দুষ্টু-মিষ্টি ফ্যান্টাসি কার্ডের খেলায় জড়তা কাটিয়ে হাসতে হাসতেই পূরণ করুন একে অপরের সবচেয়ে মজার ইচ্ছাগুলো।',
+      'সাধারণ একটি ছুটির সন্ধ্যাকে বানিয়ে ফেলুন সবচেয়ে রোমান্টিক ডেট নাইট। Date Night Box-এ থাকছে Bite Me Slowly ৭২% ডার্ক মুড চকলেট এবং আমাদের নিজস্ব ৪২টি বাংলা ও ইংরেজি কাপল ডেয়ার কার্ড—যেখানে মিষ্টি খুনসুটি থেকে সাহসী ফ্যান্টাসির ৩টি ধাপে জড়তা কেটে যাবে নিমিষেই।',
     ingredientsEn:
-      'Includes: 22-Momme Crimson Mulberry Silk Blindfold, Gold-Tipped Feather Teaser, 42 Bilingual Intimacy & Fantasy Cards (3 Levels), Amber & Santal Soy Candle (120g), Keepsake Pouch.',
+      'Includes: 1× Bite Me Slowly Couple Mood Dark Chocolate (6 Foil-Sealed Squares · 72% Cacao, Maca, Ginseng, Damiana, Saffron) + 1× Shukher Dokan 42-Card Bilingual Bangla/English Couple Dare Deck (350gsm Matte Gold-Trim Cards).',
     ingredientsBn:
-      'কিটে থাকছে: খাঁটি ক্রিমসন মালবেরি সিল্ক ব্লাইন্ডফোল্ড, গোল্ড-টিপড ফেদার টিজার, ৪২টি বাংলা/ইংরেজি ফ্যান্টাসি কার্ড (৩ ধাপ), অ্যাম্বার ক্যান্ডেল (১২০ গ্রাম) ও পাউচ।',
+      'বক্সে থাকছে: ১টি Bite Me Slowly কাপল মুড ডার্ক চকলেট (৬ পিস · ৭২% কোকো, মাকা, জিনসেং ও জাফরান) + ১টি ৪২ কার্ডের বাংলা/ইংরেজি কাপল ডেয়ার ডেক।',
     usageEn:
-      'Light the candle, draw Level 1 cards to spark laughter, slip on the silk blindfold, and take turns letting one partner lead completely for 15 playful minutes.',
+      'Put phones on silent, share 1–2 mood chocolate squares together, and take turns drawing Level 1 → Level 3 dare cards over the next 30 minutes as warmth builds.',
     usageBn:
-      'মোমবাতি জ্বালিয়ে লেভেল ১ কার্ড দিয়ে হাসি-খুনসুটি শুরু করুন, এরপর সিল্ক ব্লাইন্ডফোল্ড পরিয়ে ১৫ মিনিট ধরে সঙ্গীকে নিজের মতো করে চমকে দিন।',
+      'ফোন সাইলেন্ট করে দুজনে ১–২ পিস মুড চকলেট উপভোগ করুন, তারপর পালা করে লেভেল ১ থেকে লেভেল ৩ কার্ড তুলে জমিয়ে তুলুন রাতের খেলা।',
     isFeatured: true,
     isActive: true,
   },
   {
-    slug: 'saffron-rosehip-warmth-massage-oil',
-    name: 'Heat of Touch',
-    category: 'foreplay-touch',
-    price: 1890,
-    compareAtPrice: 2200,
-    stock: 34,
-    imageUrl: '/src/assets/images/ritual_jasmine_neck_1796469282769.webp',
-    moodTagEn: 'Slow Foreplay · Warm Skin Glide',
-    moodTagBn: 'ফোরপ্লে · হাতের ছোঁয়ায় উষ্ণতা',
-    subtitleEn:
-      'Breath-heated sweet almond, rosehip, ylang-ylang & saffron foreplay oil — turns slow touch into pure electricity (100ml)',
-    subtitleBn:
-      'সুইট আমন্ড, রোজহিপ, ইলাং-ইলাং ও জাফরানের উষ্ণ ফোরপ্লে অয়েল — ধীর স্পর্শেই জাগিয়ে তোলে তীব্র শিহরণ (১০০ মিলি)',
-    highlightsEn: JSON.stringify([
-      'Warms softly between your palms and breath, making every slow glide irresistible',
-      'Weightless, silky non-sticky texture that never stains your bedsheets',
-      'Alluring ylang-ylang, rosehip & vanilla-amber fragrance that lingers on skin',
-      '100% plant-derived, gentle on sensitive skin, paraben & mineral-oil free',
-    ]),
-    highlightsBn: JSON.stringify([
-      'হাতের তালু ও নিশ্বাসের উষ্ণতায় হালকা গরম হয়ে প্রতিটি স্পর্শে ছড়ায় মধুর শিহরণ',
-      'হালকা ও নন-স্টিকি — ত্বক থাকে রেশমি কোমল, বিছানার চাদরে কোনো দাগ পড়ে না',
-      'ইলাং-ইলাং, রোজহিপ ও ভ্যানিলা-অ্যাম্বারের মনমাতানো সুবাস',
-      '১০০% উদ্ভিজ্জ ও ত্বক-বান্ধব — প্যারাবেন ও মিনারেল অয়েল মুক্ত',
-    ]),
-    descriptionEn:
-      'When foreplay slows down, pleasure multiplies. Heat of Touch warms effortlessly between your hands and glides smoothly over neck, spine, shoulders, and thighs—leaving skin glowing, silky, and wrapped in warm ylang-ylang and Kashmiri saffron so both of you lean in wanting more.',
-    descriptionBn:
-      'ভালোবাসা যত ধীর হয়, তৃপ্তি তত গভীর হয়। হাতের তালুতে কয়েক ফোঁটা Heat of Touch নিয়ে সঙ্গীর গলা, কাঁধ আর পিঠে ধীরে ধীরে বুলিয়ে দিন—ইলাং-ইলাং আর জাফরানের উষ্ণ সুবাস আর রেশমি ছোঁয়ায় প্রতিটি মুহূর্ত হয়ে উঠবে শিহরণে ভরা।',
-    ingredientsEn:
-      'Prunus Amygdalus Dulcis (Sweet Almond) Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Rosa Canina (Rosehip) Oil, Cananga Odorata (Ylang-Ylang) Flower Oil, Crocus Sativus (Saffron) Extract, Vitamin E.',
-    ingredientsBn:
-      'সুইট আমন্ড অয়েল, জোজোবা সিড অয়েল, রোজহিপ অয়েল, ইলাং-ইলাং ফ্লাওয়ার অয়েল, জাফরান নির্যাস, ভিটামিন ই।',
-    usageEn:
-      'Warm 6–8 drops between your palms, breathe softly along the skin, and explore with slow, unhurried strokes. External use only.',
-    usageBn:
-      'হাতের তালুতে ৬–৮ ফোঁটা তেল নিয়ে হালকা গরম করুন এবং ধীর ছন্দে সঙ্গীর শরীরে ম্যাসাজ করে তৈরি করুন গভীর ঘনিষ্ঠতার আমেজ। শুধুমাত্র বাহ্যিক ব্যবহারের জন্য।',
-    isFeatured: true,
-    isActive: true,
-  },
-  {
-    slug: 'warm-honey-edible-silk-drizzle',
-    name: 'Kiss Everywhere',
-    category: 'foreplay-touch',
-    price: 1550,
-    compareAtPrice: 1850,
+    slug: 'in-perfect-sync-couple-duo',
+    name: 'In Perfect Sync · Shilajit + Mood Chocolate Duo',
+    category: 'fantasy-nights',
+    price: 2990,
+    compareAtPrice: 3200,
     stock: 25,
-    imageUrl: '/src/assets/images/ritual_edible_honey_silk.webp',
-    moodTagEn: 'Edible Honey · Playful Kisses',
-    moodTagBn: 'এডিবল হানি · মিষ্টি চুম্বনের খেলা',
+    imageUrl: '/src/assets/images/branded_sync_duo.webp',
+    moodTagEn: 'His Stamina + Her Mood · Save ৳210',
+    moodTagBn: 'তার শক্তি + তার আকাঙ্ক্ষা · ২১০৳ সাশ্রয়',
     subtitleEn:
-      'Kissable, gently warming saffron-vanilla & rose petal body honey — drizzle wherever you want your lips to linger (80ml)',
+      'Synchronized couple bundle: Royal Rise Pure Himalayan Shilajit Resin (30g) for his endurance + Bite Me Slowly Mood Dark Chocolate for her craving',
     subtitleBn:
-      'জাফরান, ভ্যানিলা ও গোলাপের সুস্বাদু এডিবল বডি হানি — যেখানে ঠোঁট ছোঁবে, সেখানেই ছড়াবে মিষ্টি উষ্ণতা (৮০ মিলি)',
+      'দুজনের নিখুঁত জুটি: তার দীর্ঘস্থায়ী শক্তির জন্য Royal Rise ৩০ গ্রাম শিলাজিৎ রেজিন + তার আকাঙ্ক্ষার জন্য Bite Me Slowly মুড চকলেট',
     highlightsEn: JSON.stringify([
-      '100% food-grade, genuinely delicious & lickable with zero bitter aftertaste',
-      'Sparks a delicate warm tingle when you blow softly and kiss along the skin',
-      'Silky non-sticky glaze infused with Madagascar vanilla & Kashmiri saffron',
-      'Includes a glass drizzle wand inside a plain unbranded box',
+      'Solves both partners’ energy and mood in one synchronized evening ritual',
+      'Full 30g COA-tested Himalayan Shilajit Resin + brass spoon for his nightly stamina',
+      'Full 6-piece 72% Maca & Saffron Mood Dark Chocolate box to melt away her stress',
+      'Save ৳210 vs. buying separately — delivered in a 100% plain unbranded parcel',
     ]),
     highlightsBn: JSON.stringify([
-      '১০০% ফুড-গ্রেড ও সম্পূর্ণ সুস্বাদু — কোনো তিক্ততা ছাড়াই চুম্বনের জন্য নিরাপদ',
-      'হালকা ফুঁ দিয়ে চুম্বন করলেই গলা ও কাঁধে জাগে মিষ্টি উষ্ণতার শিহরণ',
-      'মাদাগাস্কার ভ্যানিলা, গোলাপজল ও জাফরানের রেশমি নন-স্টিকি ফর্মুলা',
-      'কাঁচের ড্রিজল ওয়ান্ডসহ ১০০% প্লেইন গোপনীয় বক্সে',
+      'একসাথে দুজনের চাহিদার সমাধান — তার ক্লান্তিহীন শক্তি আর তার উষ্ণ আকাঙ্ক্ষা',
+      'সাথে থাকছে ৩০ গ্রাম COA-যাচাইকৃত হিমালয়ান শিলাজিৎ রেজিন ও পিতলের চামচ',
+      'এবং ৬ পিসের ৭২% মাকা ও জাফরান সমৃদ্ধ ডার্ক মুড চকলেট বক্স',
+      'আলাদা কেনার চেয়ে ২১০৳ সাশ্রয় — বাইরে ১০০% প্লেইন গোপনীয় পার্সেলে ডেলিভারি',
     ]),
     descriptionEn:
-      'Playful, delicious, and impossible not to smile through. Kiss Everywhere is a luminous food-grade body nectar infused with floral rosewater, creamy vanilla bean, and warming saffron—made to trace gently along collarbone and neck with the glass wand and savor kiss by unhurried kiss.',
+      'Intimacy feels effortless when both partners arrive with the exact same fire. In Perfect Sync unites our 30g Royal Rise Pure Himalayan Shilajit Resin for his tireless endurance with Bite Me Slowly 72% Maca & Saffron Mood Dark Chocolate to awaken her warm craving—giving busy Bangladeshi couples an unhurried, deeply connected night.',
     descriptionBn:
-      'ভালোবাসার খুনসুটিতে যোগ করুন মিষ্টি স্বাদ। কাঁচের ওয়ান্ড দিয়ে Kiss Everywhere-এর কয়েক ফোঁটা গলা, কাঁধ বা ত্বকে ছড়িয়ে দিন—গোলাপ, ভ্যানিলা আর জাফরানের হালকা উষ্ণতা প্রতিটি চুম্বনকে করে তুলবে আরও মধুর ও স্মরণীয়।',
+      'দুজনের শক্তি আর আকাঙ্ক্ষা যখন এক সুরে বাজে, তখন প্রতিটি রাত হয়ে ওঠে স্মরণীয়। In Perfect Sync-এ থাকছে পুরুষের অটুট স্ট্যামিনার জন্য ৩০ গ্রাম Royal Rise খাঁটি শিলাজিৎ রেজিন এবং নারীর উষ্ণ আকাঙ্ক্ষা জাগানোর জন্য Bite Me Slowly ডার্ক মুড চকলেট।',
     ingredientsEn:
-      'Organic Floral Nectar, Raw Blossom Honey, Damask Rose Distillate, Madagascar Vanilla Bean Extract, Kashmiri Saffron Infusion, Plant Glycerin (Food Grade).',
+      'Includes: 1× Royal Rise Pure Himalayan Shilajit Resin (30g Matte Jar + Brass Spoon) and 1× Bite Me Slowly Couple Mood Dark Chocolate (6 Foil-Sealed Squares).',
     ingredientsBn:
-      'অর্গানিক ফ্লোরাল নেক্টার, খাঁটি ফুলের মধু, দামাস্ক গোলাপ নির্যাস, মাদাগাস্কার ভ্যানিলা, কাশ্মীরি জাফরান, ফুড-গ্রেড গ্লিসারিন।',
+      'প্যাকেজে থাকছে: ১টি Royal Rise খাঁটি হিমালয়ান শিলাজিৎ রেজিন (৩০ গ্রাম জার ও পিতলের চামচ) এবং ১টি Bite Me Slowly কাপল মুড ডার্ক চকলেট (৬ পিস)।',
     usageEn:
-      'Trace a thin golden ribbon on collarbone, neck, or shoulders with the glass wand, blow softly to awaken warmth, and kiss slowly.',
+      'He dissolves a pea-sized scoop of Royal Rise in warm milk 45 minutes before bed; 15 minutes later, feed each other Bite Me Slowly dark chocolate squares together.',
     usageBn:
-      'কাঁচের ওয়ান্ড দিয়ে গলা, কাঁধ বা ত্বকে আলতো করে লাগিয়ে নিন, হালকা ফুঁ দিয়ে উষ্ণতা জাগিয়ে ধীরে ধীরে উপভোগ করুন।',
-    isFeatured: false,
-    isActive: true,
-  },
-  {
-    slug: 'the-evening-ritual-gift-set',
-    name: 'All Night Long',
-    category: 'fantasy-nights',
-    price: 4950,
-    compareAtPrice: 5800,
-    stock: 14,
-    imageUrl: '/src/assets/images/ritual_evening_giftbox_1796469283288.webp',
-    moodTagEn: 'Flagship Suite · 5-Piece Box',
-    moodTagBn: 'সম্পূর্ণ আয়োজন · ৫ পিস লাক্সারি বক্স',
-    subtitleEn:
-      'Everything for an unforgettable celebration: Heat of Touch Oil, Bite Me Slowly Cacao, Royal Rise Honey, Amber Candle & Silk Blindfold',
-    subtitleBn:
-      'এক বক্সেই পুরো রাতের আনন্দ: ফোরপ্লে অয়েল, ডার্ক ক্রেভিং চকলেট, শিলাজিৎ মধু, অ্যাম্বার ক্যান্ডেল ও সিল্ক ব্লাইন্ডফোল্ড',
-    highlightsEn: JSON.stringify([
-      'Our #1 couples celebration box for anniversaries, honeymoons & spontaneous weekends',
-      '5 full rituals taking you from first playful bite to deep midnight fulfillment',
-      'Velvet-ribbon keepsake box inside; completely plain "Lifestyle Gift" kraft box outside',
-      'Automatically qualifies for FREE nationwide discreet delivery',
-    ]),
-    highlightsBn: JSON.stringify([
-      'বিবাহবার্ষিকী, হানিমুন বা প্রিয়জনকে চমকে দেওয়ার আমাদের #১ লাক্সারি কাপল বক্স',
-      '৫টি প্রিমিয়াম উপাদান—হাসি-খুনসুটি থেকে শুরু করে গভীর রাতের পূর্ণ তৃপ্তির জন্য',
-      'ভেতরে অভিজাত ভেলভেট রিবন বক্স, আর বাইরে একদম প্লেইন কুরিয়ার কার্টন',
-      'এই সেটটিতে সারাদেশে সম্পূর্ণ ফ্রি ও গোপনীয় ডেলিভারি',
-    ]),
-    descriptionEn:
-      'Why pick just one spark when you can own the whole evening? All Night Long gathers five of our most-loved joyful rituals into a keepsake crimson-ribbon box—so you can light the amber candle, laugh over dark craving cacao, fuel lasting stamina, slip on the silk blindfold, and make tonight a memory you both cherish.',
-    descriptionBn:
-      'একটি পুরো রাতকে উৎসবের মতো সুন্দর করে তুলতে যা যা চাই, সব এক বক্সে। অ্যাম্বার ক্যান্ডেলের মৃদু আলো, ডার্ক ক্রেভিং চকলেট, শিলাজিৎ মধুর শক্তি, সিল্ক ব্লাইন্ডফোল্ডের রোমাঞ্চ আর উষ্ণ ফোরপ্লে অয়েল—সব মিলিয়ে তৈরি হবে আপনাদের সবচেয়ে সুখের রাত।',
-    ingredientsEn:
-      'Suite includes: Heat of Touch Foreplay Oil (50ml), Bite Me Slowly Cacao (90g), Royal Rise Shilajit Honey (120g), Amber & Santal Soy Candle (140g), Wine Mulberry Silk Blindfold + Note Card.',
-    ingredientsBn:
-      'বক্সে থাকছে: ফোরপ্লে অয়েল (৫০ মিলি), ডার্ক ক্রেভিং কোকো (৯০ গ্রাম), হিমালয়ান শিলাজিৎ মধু (১২০ গ্রাম), অ্যাম্বার ক্যান্ডেল (১৪০ গ্রাম), সিল্ক ব্লাইন্ডফোল্ড + শুভেচ্ছা কার্ড।',
-    usageEn:
-      'Light the candle 20 minutes early, put phones away, and enjoy the numbered 4-step guide tucked inside the crimson ribbon.',
-    usageBn:
-      '২০ মিনিট আগে মোমবাতি জ্বালিয়ে ফোন দূরে রাখুন এবং ভেতরের ৪ ধাপের গাইড মেনে পুরো রাতটি ধীরে ধীরে উপভোগ করুন।',
+      'তিনি ঘনিষ্ঠ হওয়ার ৪৫ মিনিট আগে গরম দুধে শিলাজিৎ রেজিন পান করুন, আর ১৫ মিনিট পর দুজনে একে অপরকে খাইয়ে দিন ডার্ক মুড চকলেট।',
     isFeatured: true,
     isActive: true,
   },
   {
-    slug: 'jasmine-sandalwood-body-elixir',
-    name: 'Come Closer',
-    category: 'foreplay-touch',
-    price: 2150,
-    compareAtPrice: 2490,
-    stock: 19,
-    imageUrl: '/src/assets/images/ritual_jasmine_elixir_silk.webp',
-    moodTagEn: 'Bengal Jasmine · Magnetic Skin',
-    moodTagBn: 'বেলি ও চন্দন · কাছে টানার জাদু',
-    subtitleEn:
-      'Dry-touch satin body elixir with night-blooming Bengal beli jasmine & creamy Mysore sandalwood — leaves skin glowing (100ml)',
-    subtitleBn:
-      'বাংলার রাতের বেলি ফুল ও খাঁটি চন্দনের স্যাটিন বডি এলিক্সির — ত্বক রাখে রেশমি উজ্জ্বল ও কাছে টানার সুবাসে ভরা (১০০ মিলি)',
-    highlightsEn: JSON.stringify([
-      'Inspired by warm Bengal monsoon evenings — authentic beli jasmine & creamy sandalwood',
-      'Leaves collarbone, neck & shoulders luminous, velvety-soft, and irresistible to kiss',
-      'Feather-light dry-oil finish — zero greasiness, pure warm skin glow',
-      'Alcohol-free botanical blend safe for delicate skin',
-    ]),
-    highlightsBn: JSON.stringify([
-      'বাংলার বর্ষার রাতের তাজা বেলি ফুল আর খাঁটি চন্দনের মোহনীয় সুবাস',
-      'গোসলের পর গলা ও কাঁধে ব্যবহারে ত্বক হয় রেশমি কোমল ও চুম্বনযোগ্য',
-      'ড্রাই-অয়েল ফিনিশ — তেলতেলে ভাব ছাড়াই ছড়ায় কাছে টানার উষ্ণ আভা',
-      'অ্যালকোহল-মুক্ত ও সংবেদনশীল ত্বকের জন্য সম্পূর্ণ নিরাপদ',
-    ]),
-    descriptionEn:
-      'Some fragrances whisper an invitation before you even speak. Come Closer blends night-blooming Bengal jasmine absolute, creamy sandalwood, and olive squalane into a satin dry-touch elixir that melts into warm post-shower skin—making it impossible for your partner not to lean into your neck.',
-    descriptionBn:
-      'কিছু সুবাস কোনো কথা না বলেই ভালোবাসার মানুষকে কাছে টেনে নেয়। রাতের বেলি ফুলের নির্যাস, খাঁটি চন্দন আর অলিভ স্কোয়ালেনের এই স্যাটিন এলিক্সির গোসলের পর ত্বকে মিশে গিয়ে তৈরি করে এমন এক মোহনীয় আভা, যা শুধু আপনার প্রিয় মানুষটির জন্যই।',
-    ingredientsEn:
-      'Camellia Oleifera Seed Oil, Olive-Derived Squalane, Jasminum Sambac (Night-Blooming Jasmine) Absolute, Santalum Album (Sandalwood) Oil, Natural Tocopherol.',
-    ingredientsBn:
-      'ক্যামেলিয়া সিড অয়েল, অলিভ স্কোয়ালেন, রাতের বেলি ফুলের নির্যাস, খাঁটি চন্দন অয়েল, প্রাকৃতিক ভিটামিন ই।',
-    usageEn:
-      'Press 4–6 drops onto slightly damp skin after a warm shower—focusing on collarbone, neck, shoulders, and inner wrists.',
-    usageBn:
-      'গোসলের পর হালকা ভেজা ত্বকে ৪–৬ ফোঁটা নিয়ে গলা, কলারবোন, কাঁধ ও কব্জিতে আলতো করে মেখে নিন।',
-    isFeatured: false,
-    isActive: true,
-  },
-  {
-    slug: 'royal-saffron-shilajit-couple-duo',
-    name: 'In Perfect Sync',
+    slug: 'shukher-night-trio-box',
+    name: 'The Shukher Night Trio · Complete 3-Ritual Box',
     category: 'fantasy-nights',
-    price: 3850,
-    compareAtPrice: 4400,
-    stock: 16,
-    imageUrl: '/src/assets/images/ritual_couple_power_duo.webp',
-    moodTagEn: 'His Stamina + Her Craving',
-    moodTagBn: 'তার শক্তি + তার আকাঙ্ক্ষা জুটি',
+    price: 3990,
+    compareAtPrice: 4690,
+    stock: 20,
+    imageUrl: '/src/assets/images/branded_shukher_trio_box.webp',
+    moodTagEn: 'Flagship Suite · Save ৳700 + FREE Delivery',
+    moodTagBn: 'সম্পূর্ণ আয়োজন · ৭০০৳ সাশ্রয় + ফ্রি ডেলিভারি',
     subtitleEn:
-      'Synchronized couple bundle: Royal Rise Shilajit Honey (for his stamina) + Bite Me Slowly Dark Cacao Truffles (for her craving)',
+      'Our complete heirloom crimson suite: Royal Rise Shilajit Resin (30g) + Bite Me Slowly Mood Chocolate + Kiss Everywhere Edible Warming Oil (50ml) + FREE 42 Bangla/EN Dare Cards',
     subtitleBn:
-      'দুজনের নিখুঁত জুটি: পুরুষের দীর্ঘস্থায়ী শক্তির জন্য Royal Rise শিলাজিৎ মধু + নারীর আকাঙ্ক্ষার জন্য Bite Me Slowly ট্রাফলস',
+      'এক বক্সেই পুরো রাতের আয়োজন: Royal Rise শিলাজিৎ রেজিন (৩০ গ্রাম) + Bite Me Slowly মুড চকলেট + Kiss Everywhere এডিবল ওয়ার্মিং অয়েল (৫০ মিলি) + ফ্রি ৪২টি বাংলা/ইংরেজি ডেয়ার কার্ড',
     highlightsEn: JSON.stringify([
-      'Designed so both partners meet at the exact same peak of energy and craving',
-      'Save ৳550 vs. buying separately + FREE discreet nationwide delivery',
-      'Beloved by busy Bangladeshi couples bringing joyful spark back to weeknights',
-      'Packed in a completely plain unbranded parcel',
+      'All 3 signature Shukher Dokan rituals: Energy → Mood → Warm Kissable Touch',
+      'Includes FREE 42-card bilingual Bangla & English Couple Dare Deck (৳350 value)',
+      'Save ৳700 instantly + AUTOMATIC FREE discreet nationwide delivery across Bangladesh',
+      'Heirloom crimson-ribbon presentation box inside; completely plain kraft box outside',
     ]),
     highlightsBn: JSON.stringify([
-      'দুজনের চাহিদার একসাথে সমাধান — তার দীর্ঘস্থায়ী শক্তি আর তার গভীর আকাঙ্ক্ষা',
-      'আলাদা কেনার চেয়ে ৫৫০৳ সাশ্রয় + সারাদেশে সম্পূর্ণ ফ্রি ডেলিভারি',
-      'ব্যস্ত জীবনের মাঝেও ঘনিষ্ঠতায় প্রাণবন্ত উষ্ণতা ফিরিয়ে আনার সেরা জুটি',
-      'বাইরে কোনো লোগো ছাড়াই ১০০% প্লেইন গোপনীয় ডেলিভারি',
+      'সুখের দোকানের ৩টি সিগনেচার প্রোডাক্ট একসাথে: শক্তি → মুড → উষ্ণ এডিবল ফোরপ্লে',
+      'সাথে সম্পূর্ণ ফ্রি থাকছে ৪২টি বাংলা-ইংরেজি কাপল ডেয়ার কার্ড (৩৫০৳ মূল্যের উপহার)',
+      'সরাসরি ৭০০৳ সাশ্রয় + সারাদেশে সম্পূর্ণ ফ্রি ও ১০০% প্লেইন গোপনীয় ডেলিভারি',
+      'ভেতরে অভিজাত ক্রিমসন রিবন বক্স, আর বাইরে সাধারণ "Lifestyle Gift" কার্টন',
     ]),
     descriptionEn:
-      'Intimacy feels magical when both partners want each other with the exact same fire. In Perfect Sync pairs Royal Rise Himalayan Shilajit Honey for his tireless energy with Bite Me Slowly dark cacao truffles to spark her warm craving—creating joyful, unhurried nights where nobody holds back.',
+      'Why choose one spark when you can own the entire night? The Shukher Night Trio gathers all three Shukher Dokan signature creations into our heirloom crimson presentation box—30g Royal Rise Himalayan Shilajit Resin for his endurance, Bite Me Slowly 72% Dark Mood Chocolate for shared craving, 50ml Kiss Everywhere Edible Warming Oil for breathless foreplay, plus our complimentary 42-card Bangla/English Dare Deck. Built for anniversaries, honeymoons, and unforgettable weekends.',
     descriptionBn:
-      'দুজনের ইচ্ছা আর উষ্ণতা যখন এক সুরে বাজে, তখন প্রতিটি রাত হয়ে ওঠে আনন্দে ভরা। In Perfect Sync-এ থাকছে পুরুষের দীর্ঘস্থায়ী স্ট্যামিনার জন্য Royal Rise শিলাজিৎ মধু এবং নারীর গভীর আকাঙ্ক্ষা জাগানোর জন্য Bite Me Slowly ডার্ক চকলেট।',
+      'একটি পুরো রাতকে উৎসবের মতো সুন্দর করে তুলতে যা যা চাই, সব এক বক্সে। The Shukher Night Trio-তে থাকছে ৩০ গ্রাম Royal Rise শিলাজিৎ রেজিন, Bite Me Slowly ৭২% ডার্ক মুড চকলেট, ৫০ মিলি Kiss Everywhere এডিবল ওয়ার্মিং অয়েল এবং ফ্রি ৪২টি বাংলা-ইংরেজি কাপল ডেয়ার কার্ড—বিবাহবার্ষিকী, হানিমুন বা প্রিয়জনকে চমকে দেওয়ার সেরা উপহার।',
     ingredientsEn:
-      'Includes 1x Royal Rise Himalayan Shilajit Honey (250g Jar with Wooden Dipper) and 1x Bite Me Slowly Cacao Truffles (Box of 9).',
+      'Flagship Suite includes: 1× Royal Rise Pure Himalayan Shilajit Resin (30g + Brass Spoon), 1× Bite Me Slowly Couple Mood Dark Chocolate (6 pcs), 1× Kiss Everywhere Edible Warming Massage Oil (50ml), and 1× Complimentary 42-Card Bilingual Bangla/English Couple Dare Deck.',
     ingredientsBn:
-      'প্যাকেজে থাকছে: ১টি Royal Rise হিমালয়ান শিলাজিৎ মধু (২৫০ গ্রাম জার ও কাঠের ডিপার) এবং ১টি Bite Me Slowly ডার্ক ট্রাফলস (৯ পিস বক্স)।',
+      'ফ্ল্যাগশিপ বক্সে থাকছে: ১টি Royal Rise হিমালয়ান শিলাজিৎ রেজিন (৩০ গ্রাম + চামচ), ১টি Bite Me Slowly মুড ডার্ক চকলেট (৬ পিস), ১টি Kiss Everywhere এডিবল ওয়ার্মিং অয়েল (৫০ মিলি) এবং ফ্রি ৪২টি বাংলা-ইংরেজি কাপল ডেয়ার কার্ড।',
     usageEn:
-      'He enjoys half a spoon of Royal Rise in warm milk after dinner; 30 minutes later, feed each other Bite Me Slowly truffles together.',
+      'Follow the 3-step crimson ritual card inside: 1) Warm milk with Royal Rise Shilajit after dinner, 2) Share Bite Me Slowly chocolate & draw Dare Cards, 3) Unwind slowly with Kiss Everywhere Edible Warming Oil.',
     usageBn:
-      'রাতের খাবারের পর গরম দুধে শিলাজিৎ মধু পান করুন, আর ৩০ মিনিট পর একে অপরকে খাইয়ে দিন ডার্ক ক্রেভিং ট্রাফলস।',
-    isFeatured: false,
+      'ভেতরের ৩ ধাপের গাইড মেনে উপভোগ করুন: ১) রাতে গরম দুধে Royal Rise শিলাজিৎ, ২) Bite Me Slowly চকলেট ও ডেয়ার কার্ডের খুনসুটি, ৩) Kiss Everywhere এডিবল ওয়ার্মিং অয়েলে দীর্ঘ ফোরপ্লে।',
+    isFeatured: true,
     isActive: true,
   },
 ];

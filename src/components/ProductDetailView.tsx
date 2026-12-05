@@ -48,16 +48,12 @@ interface ProductDetailViewProps {
 }
 
 const SMART_PAIR_MAP: Record<string, string> = {
-  'midnight-clove-endurance-elixir': 'himalayan-gold-shilajit-honey',
-  'himalayan-gold-shilajit-honey': 'midnight-clove-endurance-elixir',
-  'crimson-rose-her-desire-drops': 'velvet-cacao-botanical-truffles',
-  'velvet-cacao-botanical-truffles': 'crimson-rose-her-desire-drops',
-  'saffron-rosehip-warmth-massage-oil': 'warm-honey-edible-silk-drizzle',
-  'warm-honey-edible-silk-drizzle': 'saffron-rosehip-warmth-massage-oil',
-  'bengal-jasmine-sandalwood-elixir': 'crimson-silk-fantasy-play-kit',
-  'crimson-silk-fantasy-play-kit': 'the-evening-ritual-gift-set',
-  'the-evening-ritual-gift-set': 'velvet-cacao-botanical-truffles',
-  'his-hers-complete-pleasure-duo': 'crimson-silk-fantasy-play-kit',
+  'himalayan-gold-shilajit-resin': 'couple-mood-dark-chocolate',
+  'couple-mood-dark-chocolate': 'edible-warming-massage-oil',
+  'edible-warming-massage-oil': 'bite-me-slowly-date-night-box',
+  'bite-me-slowly-date-night-box': 'edible-warming-massage-oil',
+  'in-perfect-sync-couple-duo': 'edible-warming-massage-oil',
+  'shukher-night-trio-box': 'himalayan-gold-shilajit-resin',
 };
 
 function getDeliveryDates(lang: Language) {

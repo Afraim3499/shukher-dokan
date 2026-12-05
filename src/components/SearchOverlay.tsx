@@ -21,12 +21,11 @@ interface SearchOverlayProps {
 }
 
 const TRENDING_CHIPS = [
-  { q: 'Shilajit', bn: 'শিলাজিৎ মধু', en: 'Shilajit Honey' },
-  { q: 'Stay Longer', bn: 'দীর্ঘস্থায়ী ড্রপস', en: 'Stay Longer' },
-  { q: 'Cacao', bn: 'মুড চকলেট', en: 'Mood Chocolate' },
-  { q: 'Blindfold', bn: 'ফ্যান্টাসি কিট', en: 'Fantasy Kit' },
-  { q: 'Foreplay', bn: 'ফোরপ্লে অয়েল', en: 'Foreplay Oil' },
-  { q: 'Nightwear', bn: 'হানিমুন নাইটি', en: 'Silk Nightwear' },
+  { q: 'Shilajit', bn: 'শিলাজিৎ রেজিন', en: 'Shilajit Resin' },
+  { q: 'Chocolate', bn: 'মুড চকলেট', en: 'Mood Chocolate' },
+  { q: 'Edible', bn: 'এডিবল অয়েল', en: 'Edible Warming Oil' },
+  { q: 'Date Night', bn: 'ডেট নাইট বক্স', en: 'Date Night Box' },
+  { q: 'Trio', bn: 'নাইট ট্রায়ো বক্স', en: 'Night Trio Box' },
 ];
 
 export function SearchOverlay({
@@ -122,7 +121,7 @@ export function SearchOverlay({
             placeholder={
               lang === 'bn'
                 ? 'খুঁজুন: শিলাজিৎ, মুড চকলেট, দীর্ঘস্থায়ী ড্রপস, ফোরপ্লে, নাইটি...'
-                : 'Search Shilajit, mood chocolate, Stay Longer, blindfold, guides...'
+                : 'Search Shilajit resin, mood chocolate, edible oil, date night box, guides...'
             }
             className="flex-1 bg-transparent text-[16px] font-medium text-[#421422] placeholder:text-[#683B49]/70 focus:outline-none"
           />

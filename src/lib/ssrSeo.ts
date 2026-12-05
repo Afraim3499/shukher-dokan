@@ -555,9 +555,9 @@ export function renderSeoHtml(
     ogImage = `${baseUrl}/src/assets/images/ritual_discreet_unboxing.webp`;
     ssrBody = `<main>${navLinksHtml}<h1>100% Plain Discreet Delivery Across Bangladesh</h1><p>${escapeHtml(description)}</p></main>`;
   } else if (cleanPath === '/shop') {
-    title = 'Shop Pure Shilajit Honey, Mood Chocolates & Couples Fantasy Kits BD | Shukher Dokan';
+    title = 'Shop Pure Shilajit Resin, Couple Mood Chocolates & Edible Warming Oil BD | Shukher Dokan';
     description =
-      'Browse all 10 joyful intimacy products in Bangladesh: Stay Longer drops, Himalayan Gold Shilajit honey, Bite Me Slowly mood truffles, warming foreplay oils & silk fantasy kits.';
+      'Browse Shukher Dokan’s 6 private-label essentials in Bangladesh: Royal Rise 30g Shilajit Resin (৳1,850), Bite Me Slowly Mood Dark Chocolate (৳1,350), Kiss Everywhere Edible Warming Oil (৳1,490) & Couple Date Night Boxes.';
     canonicalPath = '/shop';
     extraSchemas.push({
       '@type': 'ItemList',

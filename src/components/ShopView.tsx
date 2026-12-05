@@ -40,44 +40,44 @@ const CHAMBER_COPY: Record<
   { titleEn: string; titleBn: string; descEn: string; descBn: string }
 > = {
   all: {
-    titleEn: 'The Collection of Joyful Desire',
-    titleBn: 'আনন্দময় ঘনিষ্ঠতা ও ফ্যান্টাসি কালেকশন',
+    titleEn: 'The Shukher Dokan Private-Label Collection',
+    titleBn: 'সুখের দোকানের নিজস্ব সিগনেচার কালেকশন',
     descEn:
-      'Every piece is crafted for lasting confidence, deeper craving, playful touch, and shared happiness—delivered discreetly anywhere in Bangladesh.',
+      'Three core private-label essentials — Pure 30g Himalayan Shilajit Resin, 72% Couple Mood Dark Chocolate & 50ml Edible Warming Oil — plus curated couple boxes delivered discreetly across Bangladesh.',
     descBn:
-      'দীর্ঘস্থায়ী আত্মবিশ্বাস, গভীর আকাঙ্ক্ষা ও আনন্দময় ফ্যান্টাসির জন্য প্রতিটি প্রাকৃতিক সংগ্রহ—সারাদেশে ১০০% গোপনীয় ডেলিভারি।',
+      'সুখের দোকানের নিজস্ব ৩টি সিগনেচার প্রোডাক্ট — ৩০ গ্রাম খাঁটি শিলাজিৎ রেজিন, ৭২% ডার্ক মুড চকলেট ও ৫০ মিলি এডিবল ওয়ার্মিং অয়েল — এবং এক্সক্লুসিভ কাপল বক্স, সারাদেশে ১০০% গোপনীয় ডেলিভারিতে।',
   },
   'last-longer': {
-    titleEn: 'Last Longer — With Calm Confidence',
-    titleBn: 'দীর্ঘস্থায়ী মিলন ও অটুট আত্মবিশ্বাস',
+    titleEn: 'Pure Himalayan Shilajit Stamina',
+    titleBn: 'খাঁটি হিমালয়ান শিলাজিৎ ও অটুট শক্তি',
     descEn:
-      'Natural botanical timing control and pure Himalayan stamina so every intimate moment feels unhurried, vivid, and deeply fulfilling.',
+      'Producer COA-tested 30g Himalayan Shilajit Resin (75%+ fulvic acid) with antique brass spoon — real daily energy and unhurried nightly staying power.',
     descBn:
-      'কোনো ক্ষতিকর অসাড়কারী স্প্রে নয়—স্বাভাবিক অনুভূতি বজায় রেখেই বিছানায় থাকুন আরও দীর্ঘক্ষণ ও আনন্দময় ছন্দে।',
+      'উৎপাদক COA-যাচাইকৃত ৩০ গ্রাম খাঁটি হিমালয়ান শিলাজিৎ রেজিন ও পিতলের চামচ — ক্লান্তিহীন শক্তি ও দীর্ঘস্থায়ী আত্মবিশ্বাস।',
   },
   'her-craving': {
-    titleEn: 'Awaken Her Craving & Warmth',
-    titleBn: 'তার মনে জাগান হাসি, উষ্ণতা ও তৃষ্ণা',
+    titleEn: 'Couple Mood Dark Chocolate',
+    titleBn: 'কাপল মুড ডার্ক চকলেট ও উষ্ণ আকাঙ্ক্ষা',
     descEn:
-      'Damask rose, damiana, and 72% dark cacao rituals crafted to melt away stress and let her pleasure blossom effortlessly.',
+      '72% dark cacao squares infused with Peruvian maca, red ginseng, damiana & Kashmiri saffron to melt daily stress and awaken warm closeness.',
     descBn:
-      'দামাস্ক গোলাপ, ড্যামিয়ানা ও ডার্ক কোকো—সারাদিনের ক্লান্তি দূর করে তার ভেতরে জাগিয়ে তোলে গভীর আকাঙ্ক্ষা।',
+      'পেরুভিয়ান মাকা, রেড জিনসেং, ড্যামিয়ানা ও জাফরান সমৃদ্ধ ৭২% ডার্ক চকলেট — সারাদিনের ক্লান্তি মুছে জাগিয়ে তোলে গভীর আকাঙ্ক্ষা।',
   },
   'foreplay-touch': {
-    titleEn: 'Slow Foreplay & Kissable Touch',
-    titleBn: 'ধীর ফোরপ্লে ও মিষ্টি চুম্বনের খেলা',
+    titleEn: 'Edible Warming Foreplay Oil',
+    titleBn: 'এডিবল ওয়ার্মিং ফোরপ্লে অয়েল',
     descEn:
-      'Warming botanical massage oils, edible saffron-rose body honey, and Bengal night-jasmine elixirs made for unhurried closeness.',
+      'Shukher Dokan frosted-amber 50ml sugar-free, water-based edible warming massage oil — delicious vanilla-honey warmth, zero sheet stains & latex condom-safe.',
     descBn:
-      'স্পর্শে উষ্ণ হওয়া ফোরপ্লে অয়েল, সুস্বাদু এডিবল হানি সিল্ক ও বেলি-চন্দনের নেশাজাগানো সুবাস।',
+      'সুখের দোকানের ৫০ মিলি চিনি-মুক্ত ও ওয়াটার-বেসড এডিবল ওয়ার্মিং অয়েল — সুস্বাদু ভ্যানিলা-হানি উষ্ণতা, চাদরে দাগহীন ও কনডম-নিরাপদ।',
   },
   'fantasy-nights': {
-    titleEn: 'Playful Fantasies & Luxury Boxes',
-    titleBn: 'ফ্যান্টাসি প্লে ও কাপল লাক্সারি বক্স',
+    titleEn: 'Date Night Boxes & Flagship Bundles',
+    titleBn: 'ডেট নাইট বক্স ও ফ্ল্যাগশিপ কাপল বান্ডেল',
     descEn:
-      'Crimson mulberry silk blindfolds, 42 bilingual Bangla/English intimacy cards, and complete celebration suites for unforgettable nights.',
+      'Mood Chocolate + 42 bilingual Bangla/EN Dare Cards, His + Hers Sync Duo, and our complete 3-ritual Shukher Night Trio with FREE discreet delivery.',
     descBn:
-      'ক্রিমসন সিল্ক ব্লাইন্ডফোল্ড, ৪২টি বাংলা-ইংরেজি ফ্যান্টাসি কার্ড ও বিশেষ রাতের পূর্ণাঙ্গ উপহার বক্স।',
+      'মুড চকলেট + ৪২টি বাংলা-ইংরেজি ডেয়ার কার্ড, কাপল ডুও এবং সব ৩টি প্রোডাক্টের ফ্ল্যাগশিপ ট্রায়ো বক্স — ফ্রি গোপনীয় ডেলিভারিসহ।',
   },
 };
 

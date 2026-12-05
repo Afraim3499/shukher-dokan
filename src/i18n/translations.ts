@@ -106,7 +106,7 @@ export const COPY = {
     featuredHeading: 'যে নামগুলো একটি রাতের পর আর ভোলা যায় না',
     featuredSub:
       'কোনো ক্ষতিকর কেমিক্যাল বা অসাড় ভাব নয়—খাঁটি প্রাকৃতিক উপাদানে তৈরি প্রতিটি পণ্য আপনাকে দেবে জীবন্ত ও তৃপ্তিদায়ক অনুভূতি।',
-    viewAllCta: 'সব ১০টি পণ্য দেখুন',
+    viewAllCta: 'সব ৬টি সিগনেচার পণ্য দেখুন',
     quickAdd: 'ব্যাগে রাখুন',
     orderNow: 'এখনই অর্ডার',
     inStock: 'স্টকে আছে',
@@ -243,7 +243,7 @@ export const COPY = {
     featuredHeading: 'Names You Won’t Forget After One Night',
     featuredSub:
       'Zero harsh numbing sprays, zero artificial compromise—just warm, vivid botanical pleasure crafted for couples across Bangladesh.',
-    viewAllCta: 'View All 10 Icons',
+    viewAllCta: 'View All 6 Branded Rituals',
     quickAdd: 'Add to Bag',
     orderNow: 'Order Now',
     inStock: 'In Stock',
@@ -258,7 +258,7 @@ export const COPY = {
       'Zero brand logos, zero product names, zero hints on the outside. Only a neutral "Lifestyle Gift" courier label—receive confidently at home, guard desk, or office.',
     pillar2Title: 'Natural Sensation — Zero Harsh Numbing',
     pillar2Body:
-      'Purified Himalayan Shilajit, warm clove-saffron timing botanicals, damiana rose drops, and silky plant oils—crafted to amplify real pleasure cleanly.',
+      'Producer-certified 75%+ fulvic Himalayan Shilajit Resin, 72% Maca & Saffron Mood Dark Chocolate, and sugar-free Edible Warming Massage Oil—zero harsh numbing chemicals.',
     pillar3Title: '20-Second Guest Order · Zero Account Trail',
     pillar3Body:
       'No mandatory login or saved browsing profile. Place your order discreetly in seconds and confirm via manual bKash/Nagad or private WhatsApp.',
@@ -267,7 +267,7 @@ export const COPY = {
       'Even the courier rider has no idea what is inside. Track every step with your Order Code or ask our Dhaka care team privately.',
     shopHeading: 'The Intimacy & Fantasy Collection',
     shopSub: 'Browse by desire—lasting longer for him, awakening her craving, slow foreplay, or complete fantasy play.',
-    searchPlaceholder: 'Search by desire or ritual (e.g., Last Longer, Craving, Blindfold, Oil)...',
+    searchPlaceholder: 'Search Shilajit Resin, Mood Chocolate, Edible Oil, Date Night Box...',
     sortLabel: 'Sort',
     sortFeatured: 'Most Desired',
     sortPriceAsc: 'Price: Low to High',
