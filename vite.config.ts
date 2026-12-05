@@ -24,6 +24,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
+          const builtIndex = path.join(distDir, 'index.html');
+          const ssrTemplate = path.join(distDir, '_ssr_template.html');
+          if (fs.existsSync(builtIndex)) {
+            fs.copyFileSync(builtIndex, ssrTemplate);
+          }
         },
       },
     ],

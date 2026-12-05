@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { attachDatabasePool } from '@vercel/functions';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool, type PoolConfig } from 'pg';
 import * as schema from './schema.ts';
@@ -6,6 +7,8 @@ import * as schema from './schema.ts';
 declare global {
   var _postgresPool: Pool | undefined;
 }
+
+const isVercel = Boolean(process.env.VERCEL);
 
 function buildPoolConfig(): PoolConfig {
   const connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
@@ -20,10 +23,12 @@ function buildPoolConfig(): PoolConfig {
     process.env.SQL_SSL === 'true' ||
     process.env.NODE_ENV === 'production';
 
+  const defaultMax = isVercel ? 3 : 10;
+
   const baseConfig: PoolConfig = {
-    max: Number(process.env.SQL_POOL_MAX || 10),
-    idleTimeoutMillis: 20000,
-    connectionTimeoutMillis: 15000,
+    max: Number(process.env.SQL_POOL_MAX || defaultMax),
+    idleTimeoutMillis: isVercel ? 5000 : 20000,
+    connectionTimeoutMillis: 10000,
     allowExitOnIdle: true,
     ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   };
@@ -52,6 +57,11 @@ export const createPool = (): Pool => {
     global._postgresPool.on('error', (err) => {
       console.error('Unexpected error on idle PostgreSQL pool client:', err);
     });
+
+    // Vercel Fluid Compute lifecycle hook: gracefully drains idle clients before instance freeze
+    if (isVercel) {
+      attachDatabasePool(global._postgresPool);
+    }
   }
   return global._postgresPool;
 };

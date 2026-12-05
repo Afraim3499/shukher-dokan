@@ -570,6 +570,7 @@ export function renderSeoHtml(
   ].join('\n    ');
 
   let html = templateHtml;
+  html = html.replace(/<script id="sd-static-ldjson"[\s\S]*?<\/script>\s*/g, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"[^>]*>/,
