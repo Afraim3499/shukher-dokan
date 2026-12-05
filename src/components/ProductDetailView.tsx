@@ -1,10 +1,13 @@
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Check,
   Clock,
   Eye,
   Flame,
+  HeartPulse,
+  Leaf,
   Minus,
   Package,
   Plus,
@@ -15,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { getProductWellnessProfile } from '../data/productNutrition';
 import { SEO_COLLECTIONS } from '../data/seoCollections';
 import { getSensoryProfile } from '../i18n/sensoryData';
 import { COPY, DISCREET_UNBOXING_IMAGE, formatBDT, getCategoryLabel } from '../i18n/translations';
@@ -38,6 +42,7 @@ interface ProductDetailViewProps {
   onAddToBag: (product: Product, quantity: number) => void;
   onAddPair?: (items: Product[]) => void;
   onQuickView?: (product: Product) => void;
+  onOpenHealthDisclaimer?: () => void;
   onOrderNow: (product: Product, quantity: number) => void;
 }
 
@@ -81,6 +86,7 @@ export function ProductDetailView({
   onAddToBag,
   onAddPair,
   onQuickView,
+  onOpenHealthDisclaimer,
   onOrderNow,
 }: ProductDetailViewProps) {
   const t = COPY[lang];
@@ -90,6 +96,7 @@ export function ProductDetailView({
   const [plainBoxOpen, setPlainBoxOpen] = useState(false);
 
   const sensory = getSensoryProfile(product.slug, product.imageUrl);
+  const wellness = getProductWellnessProfile(product.slug);
   const gallery = Array.from(
     new Set([product.imageUrl, sensory.secondaryImageUrl].filter(Boolean))
   );
@@ -506,6 +513,129 @@ export function ProductDetailView({
                   </p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* HEALTH BENEFITS, VITAMINS, MINERALS & NUTRITION PROFILE (E-E-A-T & TRANSPARENCY) */}
+        <section className="mt-12 satin-card rounded-[30px] p-6 sm:p-10 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E6CFC2]">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
+                <HeartPulse className="w-4 h-4 text-[#B31E43]" />
+                <span>
+                  {lang === 'bn'
+                    ? 'স্বাস্থ্য উপকারিতা, ভিটামিন ও পুষ্টিগুণ'
+                    : 'Health Benefits, Vitamins & Nutrition Profile'}
+                </span>
+              </p>
+              <h2 className="font-editorial text-[28px] sm:text-[36px] font-bold text-[#421422] mt-1.5">
+                {lang === 'bn'
+                  ? 'আপনার শরীরের জন্য ভেতরে যা রয়েছে'
+                  : 'What Nourishes Your Body Inside'}
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EEF6F0] border border-[#CBE2D2] text-[13px] font-bold text-[#236348] self-start md:self-end">
+              <Leaf className="w-4 h-4 shrink-0" />
+              <span>{lang === 'bn' ? wellness.servingLabelBn : wellness.servingLabelEn}</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Left: Key Wellness Benefits + Vitamins & Bio-Actives */}
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <h3 className="font-sans text-[15px] font-bold text-[#421422] mb-3">
+                  {lang === 'bn' ? 'প্রধান স্বাস্থ্য ও ওয়েলনেস উপকারিতা' : 'Key Health & Wellness Benefits'}
+                </h3>
+                <ul className="space-y-2.5">
+                  {(lang === 'bn' ? wellness.benefitsBn : wellness.benefitsEn).map((benefit, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#5D303E]"
+                    >
+                      <Check className="w-4 h-4 text-[#236348] shrink-0 mt-1" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-sans text-[15px] font-bold text-[#421422] mb-3">
+                  {lang === 'bn'
+                    ? 'ভিটামিন, খনিজ ও সক্রিয় বোটানিক্যাল উপাদান'
+                    : 'Vitamins, Minerals & Active Bio-Compounds'}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {wellness.vitaminsAndActives.map((nut, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-2xl bg-[#FBF2EA] border border-[#E6CFC2] p-4 space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[14.5px] font-bold text-[#421422]">
+                          {lang === 'bn' ? nut.nameBn : nut.nameEn}
+                        </p>
+                      </div>
+                      <p className="text-[12.5px] font-bold text-[#8A4F14]">
+                        {lang === 'bn' ? nut.amountBn : nut.amountEn}
+                      </p>
+                      <p className="text-[13.5px] text-[#5D303E] leading-snug">
+                        {lang === 'bn' ? nut.roleBn : nut.roleEn}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Clean Nutrition / Purity Facts Table + Allergen & YMYL Disclaimer */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="rounded-[24px] bg-[#FBF2EA] border border-[#E6CFC2] p-5 sm:p-6">
+                <h3 className="font-editorial text-[22px] font-bold text-[#421422] pb-3 border-b border-[#E6CFC2]">
+                  {wellness.kind === 'edible'
+                    ? lang === 'bn'
+                      ? 'পুষ্টি ও বিশুদ্ধতা তথ্য'
+                      : 'Nutrition & Purity Facts'
+                    : lang === 'bn'
+                    ? 'বিশুদ্ধতা ও ফর্মুলা মান'
+                    : 'Purity & Formula Profile'}
+                </h3>
+                <dl className="divide-y divide-[#E6CFC2]/80 mt-2">
+                  {wellness.nutritionFacts.map((row, idx) => (
+                    <div key={idx} className="py-2.5 flex items-center justify-between gap-3 text-[14.5px]">
+                      <dt className="text-[#5D303E] font-medium">
+                        {lang === 'bn' ? row.labelBn : row.labelEn}
+                      </dt>
+                      <dd className="font-bold text-[#421422] tabular-nums text-right">
+                        {lang === 'bn' ? row.valueBn : row.valueEn}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div className="rounded-2xl bg-[#FFF9F4] border border-[#E6CFC2] p-4 space-y-2">
+                <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
+                  <AlertCircle className="w-4 h-4 text-[#B31E43] shrink-0" />
+                  <span>{lang === 'bn' ? 'সতর্কতা ও নিরাপদ ব্যবহার' : 'Safety & Wellness Notice'}</span>
+                </p>
+                <p className="text-[13.5px] leading-relaxed text-[#5D303E]">
+                  {lang === 'bn' ? wellness.safetyNoteBn : wellness.safetyNoteEn}
+                </p>
+                {onOpenHealthDisclaimer && (
+                  <button
+                    type="button"
+                    onClick={onOpenHealthDisclaimer}
+                    className="text-[13px] font-bold text-[#B31E43] hover:underline"
+                  >
+                    {lang === 'bn'
+                      ? 'সম্পূর্ণ স্বাস্থ্য ও বোটানিক্যাল ডিসক্লেইমার পড়ুন →'
+                      : 'Read Full Health & Wellness Disclaimer →'}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </section>

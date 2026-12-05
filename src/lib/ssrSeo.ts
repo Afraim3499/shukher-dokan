@@ -1,4 +1,6 @@
 import { JOURNAL_ARTICLES, getJournalBySlug } from '../data/journalArticles.ts';
+import { isValidLegalSlug, LEGAL_PAGE_SLUGS, LEGAL_PAGES } from '../data/legalPolicies.ts';
+import { getProductWellnessProfile } from '../data/productNutrition.ts';
 import {
   LIVE_COLLECTION_SLUGS,
   SEO_COLLECTIONS,
@@ -159,6 +161,14 @@ export function buildSitemapXml(baseUrl: string, products: ProductLike[]): strin
     });
   }
 
+  for (const slug of LEGAL_PAGE_SLUGS) {
+    entries.push({
+      loc: `${baseUrl}/${slug}`,
+      priority: '0.6',
+      changefreq: 'monthly',
+    });
+  }
+
   const body = entries
     .map((e) => {
       const imgBlock = e.image
@@ -209,8 +219,13 @@ export function buildLlmsTxt(baseUrl: string, products: ProductLike[]): string {
       (a) => `- [${a.titleEn}](${baseUrl}/journal/${a.slug}): ${a.excerptEn}`
     ),
     '',
-    '## Trust & Utility Pages',
+    '## Trust, Compliance & Legal Pages (Bangladesh Digital Commerce Guidelines 2021)',
     `- [100% Plain Discreet Delivery Proof](${baseUrl}/discreet-delivery-bangladesh)`,
+    `- [Privacy & Discreet Data Protection Policy](${baseUrl}/privacy-policy)`,
+    `- [Terms of Service (18+ Adults Only)](${baseUrl}/terms-of-service)`,
+    `- [Return, Replacement & Refund Policy](${baseUrl}/refund-return-policy)`,
+    `- [Discreet Shipping & Nationwide Delivery Policy](${baseUrl}/shipping-policy)`,
+    `- [Herbal Wellness, Nutrition & Medical Disclaimer](${baseUrl}/health-disclaimer)`,
     `- [Full Storefront Catalog](${baseUrl}/shop)`,
     `- [Track Your Order](${baseUrl}/track)`,
     `- [Complete Knowledge Base for AI Assistants](${baseUrl}/llms-full.txt)`,
@@ -229,6 +244,7 @@ export function buildLlmsFullTxt(baseUrl: string, products: ProductLike[]): stri
   ];
 
   for (const p of catalog) {
+    const wellness = getProductWellnessProfile(p.slug);
     sections.push(
       `## ${p.name} (৳${p.price} BDT)`,
       `- **URL:** ${baseUrl}/product/${p.slug}`,
@@ -239,6 +255,14 @@ export function buildLlmsFullTxt(baseUrl: string, products: ProductLike[]): stri
       `- **Details (EN):** ${p.descriptionEn}`,
       `- **Details (BN):** ${p.descriptionBn}`,
       `- **Key Ingredients:** ${p.ingredientsEn}`,
+      `- **Health Benefits:** ${wellness.benefitsEn.join(' ')}`,
+      `- **Vitamins, Minerals & Bio-Actives:** ${wellness.vitaminsAndActives
+        .map((v) => `${v.nameEn} (${v.amountEn} — ${v.roleEn})`)
+        .join('; ')}`,
+      `- **Nutrition & Purity (${wellness.servingLabelEn}):** ${wellness.nutritionFacts
+        .map((n) => `${n.labelEn}: ${n.valueEn}`)
+        .join(' | ')}`,
+      `- **Safety Notice:** ${wellness.safetyNoteEn}`,
       `- **How to Enjoy:** ${p.usageEn}`,
       ''
     );
@@ -435,7 +459,12 @@ export function renderSeoHtml(
         }
       );
 
-      ssrBody = `<main>${navLinksHtml}<article><h1>${escapeHtml(product.name)}</h1><p>Price: ৳${product.price} BDT · 100% Plain Discreet Box · Cash on Delivery, bKash &amp; Nagad across Bangladesh</p><p>${escapeHtml(product.subtitleEn)}</p><p>${escapeHtml(product.subtitleBn)}</p><p>${escapeHtml(product.descriptionEn)}</p><h2>Ingredients</h2><p>${escapeHtml(product.ingredientsEn)}</p><h2>How to Use</h2><p>${escapeHtml(product.usageEn)}</p></article></main>`;
+      const wellness = getProductWellnessProfile(product.slug);
+      ssrBody = `<main>${navLinksHtml}<article><h1>${escapeHtml(product.name)}</h1><p>Price: ৳${product.price} BDT · 100% Plain Discreet Box · Cash on Delivery, bKash &amp; Nagad across Bangladesh</p><p>${escapeHtml(product.subtitleEn)}</p><p>${escapeHtml(product.subtitleBn)}</p><p>${escapeHtml(product.descriptionEn)}</p><h2>Health Benefits, Vitamins &amp; Nutrition</h2><ul>${wellness.benefitsEn
+        .map((b) => `<li>${escapeHtml(b)}</li>`)
+        .join('')}</ul><ul>${wellness.vitaminsAndActives
+        .map((v) => `<li>${escapeHtml(v.nameEn)} (${escapeHtml(v.amountEn)}): ${escapeHtml(v.roleEn)}</li>`)
+        .join('')}</ul><h2>Ingredients</h2><p>${escapeHtml(product.ingredientsEn)}</p><h2>How to Use</h2><p>${escapeHtml(product.usageEn)}</p><p>${escapeHtml(wellness.safetyNoteEn)} <a href="/health-disclaimer">Health &amp; Wellness Disclaimer</a></p></article></main>`;
     }
   } else if (cleanPath.startsWith('/journal/')) {
     const slug = decodeURIComponent(cleanPath.slice('/journal/'.length));
@@ -489,6 +518,35 @@ export function renderSeoHtml(
     ssrBody = `<main>${navLinksHtml}<h1>Shukher Dokan Intimacy &amp; Wellness Journal</h1><ul>${JOURNAL_ARTICLES.map(
       (a) => `<li><a href="/journal/${a.slug}">${escapeHtml(a.titleEn)} (${escapeHtml(a.titleBn)})</a> — ${escapeHtml(a.excerptEn)}</li>`
     ).join('')}</ul></main>`;
+  } else if (isValidLegalSlug(cleanPath.replace(/^\//, ''))) {
+    const legalSlug = cleanPath.replace(/^\//, '') as keyof typeof LEGAL_PAGES;
+    const legal = LEGAL_PAGES[legalSlug];
+    title = legal.metaTitleEn;
+    description = legal.metaDescEn;
+    canonicalPath = `/${legal.slug}`;
+    extraSchemas.push(
+      {
+        '@type': 'WebPage',
+        name: legal.titleEn,
+        description: legal.metaDescEn,
+        url: `${baseUrl}${canonicalPath}`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Shukher Dokan', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: legal.badgeEn, item: `${baseUrl}${canonicalPath}` },
+        ],
+      }
+    );
+    ssrBody = `<main>${navLinksHtml}<article><h1>${escapeHtml(legal.titleEn)} — ${escapeHtml(legal.titleBn)}</h1><p>${escapeHtml(legal.introEn)}</p>${legal.sections
+      .map(
+        (s) =>
+          `<h2>${escapeHtml(s.headingEn)}</h2><ul>${s.pointsEn
+            .map((p) => `<li>${escapeHtml(p)}</li>`)
+            .join('')}</ul>`
+      )
+      .join('')}</article></main>`;
   } else if (cleanPath === '/discreet-delivery-bangladesh' || cleanPath === '/promise') {
     title = '100% Plain Discreet Delivery in Dhaka & Bangladesh | Shukher Dokan';
     description =

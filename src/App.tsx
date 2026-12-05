@@ -16,6 +16,9 @@ const JournalArticleView = lazy(() =>
 const JournalHubView = lazy(() =>
   import('./components/JournalHubView').then((m) => ({ default: m.JournalHubView }))
 );
+const LegalPageView = lazy(() =>
+  import('./components/LegalPageView').then((m) => ({ default: m.LegalPageView }))
+);
 const ProductDetailView = lazy(() =>
   import('./components/ProductDetailView').then((m) => ({ default: m.ProductDetailView }))
 );
@@ -38,6 +41,7 @@ const WebsiteCrmView = lazy(() =>
   import('./components/WebsiteCrmView').then((mod) => ({ default: mod.WebsiteCrmView }))
 );
 import { getJournalBySlug } from './data/journalArticles';
+import { isValidLegalSlug, LEGAL_PAGES, type LegalPageSlug } from './data/legalPolicies';
 import { isValidCollectionSlug, SEO_COLLECTIONS } from './data/seoCollections';
 import { DEFAULT_STORE_SETTINGS, SEED_PRODUCTS } from './db/seedData';
 import { detectInitialLanguage, formatBDT } from './i18n/translations';
@@ -79,6 +83,7 @@ interface ParsedRoute {
   slug?: string;
   collectionSlug?: SeoCollectionSlug;
   articleSlug?: string;
+  legalSlug?: LegalPageSlug;
 }
 
 function parseRouteFromPath(): ParsedRoute {
@@ -88,6 +93,10 @@ function parseRouteFromPath(): ParsedRoute {
   if (path === '/track') return { view: 'track' };
   if (path === '/promise' || path === '/discreet-delivery-bangladesh') {
     return { view: 'promise' };
+  }
+  const cleanLegal = path.replace(/^\//, '');
+  if (isValidLegalSlug(cleanLegal)) {
+    return { view: 'legal', legalSlug: cleanLegal };
   }
   if (path === '/journal') return { view: 'journal' };
   if (path.startsWith('/journal/')) {
@@ -119,6 +128,9 @@ export default function App() {
   );
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(
     initialRoute.articleSlug || null
+  );
+  const [activeLegalSlug, setActiveLegalSlug] = useState<LegalPageSlug | null>(
+    initialRoute.legalSlug || null
   );
   const [shopCategory, setShopCategory] = useState<ProductCategory>('all');
   const [discreetMode, setDiscreetMode] = useState<boolean>(() => {
@@ -214,6 +226,7 @@ export default function App() {
       setSelectedSlug(parsed.slug || null);
       setActiveCollectionSlug(parsed.collectionSlug || null);
       setActiveArticleSlug(parsed.articleSlug || null);
+      setActiveLegalSlug(parsed.legalSlug || null);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -326,6 +339,33 @@ export default function App() {
       return;
     }
 
+    if (route === 'legal' && activeLegalSlug) {
+      const legal = LEGAL_PAGES[activeLegalSlug];
+      applyPageSeo({
+        lang,
+        discreetMode,
+        title: lang === 'bn' ? legal.metaTitleBn : legal.metaTitleEn,
+        description: lang === 'bn' ? legal.metaDescBn : legal.metaDescEn,
+        canonicalPath: `/${legal.slug}`,
+        schemas: [
+          {
+            '@type': 'WebPage',
+            name: lang === 'bn' ? legal.titleBn : legal.titleEn,
+            description: lang === 'bn' ? legal.metaDescBn : legal.metaDescEn,
+            url: `${origin}/${legal.slug}`,
+          },
+          buildBreadcrumbSchema(
+            [
+              { name: 'Shukher Dokan', path: '/' },
+              { name: lang === 'bn' ? legal.badgeBn : legal.badgeEn, path: `/${legal.slug}` },
+            ],
+            origin
+          ),
+        ],
+      });
+      return;
+    }
+
     if (route === 'promise') {
       applyPageSeo({
         lang,
@@ -373,6 +413,7 @@ export default function App() {
     if (view !== 'product') setSelectedSlug(null);
     if (view !== 'collection') setActiveCollectionSlug(null);
     if (view !== 'article') setActiveArticleSlug(null);
+    if (view !== 'legal') setActiveLegalSlug(null);
 
     const pathMap: Record<RouteView, string> = {
       home: '/',
@@ -381,6 +422,7 @@ export default function App() {
       product: selectedSlug ? `/product/${selectedSlug}` : '/shop',
       journal: '/journal',
       article: activeArticleSlug ? `/journal/${activeArticleSlug}` : '/journal',
+      legal: activeLegalSlug ? `/${activeLegalSlug}` : '/privacy-policy',
       track: '/track',
       promise: '/discreet-delivery-bangladesh',
       crm: '/crm',
@@ -410,6 +452,17 @@ export default function App() {
     }
     setSelectedSlug(null);
     setActiveCollectionSlug(null);
+    setActiveLegalSlug(null);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleNavigateLegal = (slug: LegalPageSlug) => {
+    setActiveLegalSlug(slug);
+    setSelectedSlug(null);
+    setActiveCollectionSlug(null);
+    setActiveArticleSlug(null);
+    setRoute('legal');
+    window.history.pushState({}, '', `/${slug}`);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -644,6 +697,7 @@ export default function App() {
             onAddToBag={handleQuickAdd}
             onAddPair={handleAddPair}
             onQuickView={setQuickViewProduct}
+            onOpenHealthDisclaimer={() => handleNavigateLegal('health-disclaimer')}
             onOrderNow={handleOrderNow}
           />
         )}
@@ -671,6 +725,16 @@ export default function App() {
           />
         )}
 
+        {route === 'legal' && activeLegalSlug && (
+          <LegalPageView
+            slug={activeLegalSlug}
+            lang={lang}
+            settings={settings}
+            onSelectLegal={handleNavigateLegal}
+            onBackHome={() => navigateTo('home')}
+          />
+        )}
+
         {route === 'promise' && (
           <PromiseView
             lang={lang}
@@ -686,6 +750,7 @@ export default function App() {
         settings={settings}
         onNavigate={(view, cat) => navigateTo(view, cat)}
         onNavigateCollection={handleNavigateCollection}
+        onNavigateLegal={handleNavigateLegal}
       />
 
       {drawerOpen && (

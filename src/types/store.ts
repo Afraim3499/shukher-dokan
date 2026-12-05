@@ -23,6 +23,7 @@ export type RouteView =
   | 'product'
   | 'journal'
   | 'article'
+  | 'legal'
   | 'track'
   | 'promise'
   | 'crm';

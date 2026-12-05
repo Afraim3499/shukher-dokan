@@ -52,6 +52,11 @@
     { "source": "/journal/(.*)", "destination": "/api/index" },
     { "source": "/discreet-delivery-bangladesh", "destination": "/api/index" },
     { "source": "/promise", "destination": "/api/index" },
+    { "source": "/privacy-policy", "destination": "/api/index" },
+    { "source": "/terms-of-service", "destination": "/api/index" },
+    { "source": "/refund-return-policy", "destination": "/api/index" },
+    { "source": "/shipping-policy", "destination": "/api/index" },
+    { "source": "/health-disclaimer", "destination": "/api/index" },
     { "source": "/track", "destination": "/api/index" },
     { "source": "/crm", "destination": "/api/index" }
   ]

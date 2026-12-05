@@ -1,4 +1,5 @@
 import { Lock } from 'lucide-react';
+import type { LegalPageSlug } from '../data/legalPolicies';
 import { COPY } from '../i18n/translations';
 import type {
   Language,
@@ -14,6 +15,7 @@ interface FooterProps {
   settings: StoreSettings | null;
   onNavigate: (view: RouteView, category?: ProductCategory) => void;
   onNavigateCollection: (slug: SeoCollectionSlug) => void;
+  onNavigateLegal: (slug: LegalPageSlug) => void;
 }
 
 export function Footer({
@@ -21,6 +23,7 @@ export function Footer({
   settings,
   onNavigate,
   onNavigateCollection,
+  onNavigateLegal,
 }: FooterProps) {
   const t = COPY[lang];
 
@@ -136,6 +139,41 @@ export function Footer({
               >
                 {t.navTrack}
               </button>
+              <button
+                type="button"
+                onClick={() => onNavigateLegal('refund-return-policy')}
+                className="hover:text-[#B31E43] transition-colors"
+              >
+                {lang === 'bn' ? 'রিটার্ন ও রিফান্ড নীতি' : 'Return & Refund Policy'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateLegal('shipping-policy')}
+                className="hover:text-[#B31E43] transition-colors"
+              >
+                {lang === 'bn' ? 'গোপনীয় শিপিং নীতিমালা' : 'Discreet Shipping Policy'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateLegal('privacy-policy')}
+                className="hover:text-[#B31E43] transition-colors"
+              >
+                {lang === 'bn' ? 'গোপনীয়তা নীতিমালা' : 'Privacy Policy'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateLegal('terms-of-service')}
+                className="hover:text-[#B31E43] transition-colors"
+              >
+                {lang === 'bn' ? 'ব্যবহারের শর্তাবলি (১৮+)' : 'Terms of Service (18+)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateLegal('health-disclaimer')}
+                className="hover:text-[#B31E43] transition-colors font-semibold text-[#8A4F14]"
+              >
+                {lang === 'bn' ? 'স্বাস্থ্য ও বোটানিক্যাল ডিসক্লেইমার' : 'Health & Wellness Disclaimer'}
+              </button>
             </div>
             <p className="text-[14px] text-[#5D303E] tabular-nums pt-1">
               {lang === 'bn' ? 'প্রাইভেট হেল্পলাইন:' : 'Private Helpline:'}{' '}
@@ -156,9 +194,28 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#E6CFC2] flex flex-col sm:flex-row items-center justify-between gap-3 text-[13.5px] font-medium text-[#683B49]">
-          <p>© {new Date().getFullYear()} Shukher Dokan. {t.footerRights}</p>
-          <p>Dhaka · Chattogram · Sylhet · Nationwide Bangladesh</p>
+        {/* Transparent 18+ & Herbal Wellness Compliance Notice (Google YMYL & Bangladesh DGDA Standard) */}
+        <div className="mt-10 rounded-2xl bg-[#FFF9F4]/85 border border-[#E6CFC2] p-4 sm:p-5 text-[13px] leading-relaxed text-[#5D303E]">
+          <p>
+            <strong className="text-[#421422]">
+              {lang === 'bn' ? '১৮+ প্রাপ্তবয়স্ক ও বোটানিক্যাল ওয়েলনেস নোটিশ:' : '18+ Adult Wellness & Botanical Notice:'}
+            </strong>{' '}
+            {lang === 'bn'
+              ? 'সুখের দোকানের সকল পণ্য প্রাকৃতিক লাইফস্টাইল ও পুষ্টি-সহায়ক ওয়েলনেস পণ্য—প্রেসক্রিপশন ওষুধ নয় এবং কোনো রোগ নির্ণয় বা নিরাময়ের দাবি করে না। গর্ভাবস্থা, হৃদরোগ, ডায়াবেটিস বা নিয়মিত ওষুধ সেবন করলে ব্যবহারের আগে চিকিৎসকের পরামর্শ নিন। বাংলাদেশ ডিজিটাল কমার্স নির্দেশিকা ২০২১ অনুসরণে পরিচালিত।'
+              : 'All products offered on Shukher Dokan are natural botanical wellness, nutritional, and lifestyle products intended for adults aged 18+—not prescription drugs and not intended to diagnose, treat, cure, or prevent any disease. Consult a registered physician if you have medical conditions, are pregnant/nursing, or take prescription medication. Operated in compliance with Bangladesh Digital Commerce Operation Guidelines 2021.'}{' '}
+            <button
+              type="button"
+              onClick={() => onNavigateLegal('health-disclaimer')}
+              className="font-bold text-[#B31E43] hover:underline"
+            >
+              {lang === 'bn' ? 'বিস্তারিত পড়ুন' : 'Full Disclaimer'}
+            </button>
+          </p>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-[#E6CFC2] flex flex-col sm:flex-row items-center justify-between gap-3 text-[13.5px] font-medium text-[#5D303E]">
+          <p>© {new Date().getFullYear()} Shukher Dokan (সুখের দোকান). {t.footerRights}</p>
+          <p>Dhaka · Chattogram · Sylhet · 64 Districts of Bangladesh</p>
         </div>
       </div>
     </footer>
