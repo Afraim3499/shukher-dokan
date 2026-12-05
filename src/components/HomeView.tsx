@@ -476,8 +476,8 @@ export function HomeView({
                     title: t.trustAuthentic,
                     sub:
                       lang === 'bn'
-                        ? 'ত্বক-বান্ধব ও নন-নাম্বিং বোটানিক্যাল'
-                        : 'Lab-tested, zero harsh numbing',
+                        ? 'উৎপাদক-সার্টিফায়েড ও নন-নাম্বিং বোটানিক্যাল'
+                        : 'Producer-certified, zero harsh numbing',
                   },
                   {
                     title: t.trustFastDhaka,

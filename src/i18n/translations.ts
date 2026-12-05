@@ -227,7 +227,7 @@ export const COPY = {
     heroShowcaseKicker: 'Tonight’s Signature Selection',
     heroViewDetails: 'Details',
     trustPlainBox: '100% Plain Discreet Box',
-    trustAuthentic: 'Lab-Tested Botanicals',
+    trustAuthentic: 'Producer-Certified Botanicals',
     trustFastDhaka: '24h Dhaka Dispatch',
     trustWhatsapp: 'Private WhatsApp & bKash',
     pathwaysKicker: 'Chapter 01 · Choose Your Feeling',

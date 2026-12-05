@@ -63,7 +63,7 @@ const DEFAULT_WELLNESS_PROFILE: ProductWellnessProfile = {
   nutritionFacts: [
     { labelEn: 'Artificial Preservatives', labelBn: 'কৃত্রিম প্রিজারভেটিভ', valueEn: '0%', valueBn: '০%' },
     { labelEn: 'Numbing Chemicals (Lidocaine)', labelBn: 'অসাড়কারী কেমিক্যাল', valueEn: '0% (Free)', valueBn: '০% (মুক্ত)' },
-    { labelEn: 'Quality Standard', labelBn: 'মান নিয়ন্ত্রণ', valueEn: 'Batch Verified', valueBn: 'ব্যাচ যাচাইকৃত' },
+    { labelEn: 'Quality Standard', labelBn: 'মান নিয়ন্ত্রণ', valueEn: 'Producer Certified', valueBn: 'উৎপাদক-সার্টিফায়েড' },
   ],
   safetyNoteEn:
     'For adults 18+. Natural wellness product—not a prescription medicine. Check box ingredients if you have food or botanical allergies.',
@@ -80,13 +80,13 @@ export const PRODUCT_WELLNESS_PROFILES: Record<string, ProductWellnessProfile> =
       'Supports sustained masculine vitality, natural stamina, and daily physical endurance.',
       'Fulvic acid enhances cellular nutrient absorption and helps reduce everyday fatigue.',
       'Raw wildflower honey + Kashmiri saffron promote warm circulation and restful recovery.',
-      '100% pure Himalayan resin blend—lab-checked for heavy-metal safety with zero added sugar.',
+      '100% pure Himalayan resin blend—sourced with producer heavy-metal testing & zero added refined sugar.',
     ],
     benefitsBn: [
       'পুরুষদের স্বাভাবিক প্রাণশক্তি, দৈহিক স্ট্যামিনা এবং দীর্ঘস্থায়ী কর্মক্ষমতা বাড়াতে সহায়ক।',
       'ফুলভিক অ্যাসিড কোষে পুষ্টি শোষণ বাড়ায় এবং সারাদিনের ক্লান্তি দূর করতে সাহায্য করে।',
       'খাঁটি বন্য মধু ও কাশ্মীরি জাফরান উষ্ণ সতেজতা ও আরামদায়ক পুনরুজ্জীবন দেয়।',
-      'ল্যাব-যাচাইকৃত খাঁটি হিমালয়ান শিলাজিৎ—কোনো বাড়তি চিনি বা ক্ষতিকর কেমিক্যাল নেই।',
+      'উৎপাদক-যাচাইকৃত খাঁটি হিমালয়ান শিলাজিৎ—কোনো বাড়তি চিনি বা ক্ষতিকর কেমিক্যাল নেই।',
     ],
     vitaminsAndActives: [
       {
@@ -128,7 +128,7 @@ export const PRODUCT_WELLNESS_PROFILES: Record<string, ProductWellnessProfile> =
       { labelEn: 'Added Refined Sugar', labelBn: 'বাড়তি চিনি', valueEn: '0 g', valueBn: '০ গ্রাম' },
       { labelEn: 'Total Fat / Cholesterol', labelBn: 'ফ্যাট / কোলেস্টেরল', valueEn: '0 g', valueBn: '০ গ্রাম' },
       { labelEn: 'Trace Mineral Density', labelBn: 'মিনারেল ঘনত্ব', valueEn: 'High (84+ ionic)', valueBn: 'উচ্চ (৮৪+ খনিজ)' },
-      { labelEn: 'Preservatives & Steroids', labelBn: 'প্রিজারভেটিভ / স্টেরয়েড', valueEn: '0% (Lab Tested)', valueBn: '০% (ল্যাব টেস্টেড)' },
+      { labelEn: 'Preservatives & Steroids', labelBn: 'প্রিজারভেটিভ / স্টেরয়েড', valueEn: '0% (Producer Certified)', valueBn: '০% (উৎপাদক-যাচাইকৃত)' },
     ],
     safetyNoteEn:
       'Contains raw wild honey & mineral resin. Adults 18+ only. Consult your doctor if you have diabetes, high iron (hemochromatosis), or take heart/BP medication.',
@@ -627,7 +627,7 @@ export const PRODUCT_WELLNESS_PROFILES: Record<string, ProductWellnessProfile> =
     nutritionFacts: [
       { labelEn: 'Added Refined Sugar', labelBn: 'বাড়তি চিনি', valueEn: '0 g', valueBn: '০ গ্রাম' },
       { labelEn: 'Caffeine / Synthetic Hormones', labelBn: 'ক্যাফেইন / কৃত্রিম হরমোন', valueEn: '0%', valueBn: '০%' },
-      { labelEn: 'Lab Purity Standard', labelBn: 'বিশুদ্ধতা মান', valueEn: 'Batch Verified Natural', valueBn: 'ব্যাচ যাচাইকৃত খাঁটি' },
+      { labelEn: 'Sourcing Standard', labelBn: 'বিশুদ্ধতা মান', valueEn: 'Producer-Certified Natural', valueBn: 'উৎপাদক-সার্টিফায়েড খাঁটি' },
     ],
     safetyNoteEn:
       'For adults 18+. Consult a physician before use if pregnant, nursing, managing diabetes/BP/heart conditions, or taking prescription medicines.',

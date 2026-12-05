@@ -135,9 +135,9 @@ export const SEED_PRODUCTS = [
     moodTagEn: 'For Him · Deep Stamina',
     moodTagBn: 'পুরুষদের জন্য · অটুট শক্তি',
     subtitleEn:
-      'Lab-tested 75% fulvic Himalayan Shilajit resin blended in raw wildflower honey — unstoppable energy & nightly drive (250g)',
+      'Producer-certified 75% fulvic Himalayan Shilajit resin blended in raw wildflower honey — steady energy & nightly drive (250g)',
     subtitleBn:
-      'ল্যাব-টেস্টেড হিমালয়ান শিলাজিৎ রেজিন ও খাঁটি বুনো মধু — ক্লান্তি ঝেড়ে রাত জুড়ে অটুট শক্তি ও উদ্দীপনা (২৫০ গ্রাম)',
+      'উৎপাদক-সার্টিফায়েড হিমালয়ান শিলাজিৎ রেজিন ও খাঁটি বুনো মধু — ক্লান্তি ঝেড়ে রাত জুড়ে প্রাণবন্ত শক্তি ও উদ্দীপনা (২৫০ গ্রাম)',
     highlightsEn: JSON.stringify([
       'Purified high-altitude Shilajit (75%+ fulvic acid) for enduring strength & vitality',
       'Fights daily Dhaka exhaustion so you arrive in bed energetic and ready',

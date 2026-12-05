@@ -392,8 +392,8 @@ export default function App() {
           : 'Shukher Dokan — Pure Shilajit Honey, Mood Chocolates & Joyful Intimacy Boutique BD',
       description:
         lang === 'bn'
-          ? 'খাঁটি হিমালয়ান শিলাজিৎ মধু, কাপল মুড চকলেট, নন-নাম্বিং দীর্ঘস্থায়ী ড্রপস, ফোরপ্লে অয়েল ও সিল্ক ফ্যান্টাসি বক্স। ১০০% গোপনীয় ডেলিভারি।'
-          : 'Lab-tested Himalayan Shilajit honey, couple mood chocolates, non-numbing lasting drops, warming foreplay oils & silk fantasy kits with 100% plain discreet delivery across Bangladesh.',
+          ? 'উৎপাদক-সার্টিফায়েড খাঁটি হিমালয়ান শিলাজিৎ মধু, কাপল মুড চকলেট, নন-নাম্বিং দীর্ঘস্থায়ী ড্রপস, ফোরপ্লে অয়েল ও সিল্ক ফ্যান্টাসি বক্স। ১০০% গোপনীয় ডেলিভারি।'
+          : 'Producer-certified Himalayan Shilajit honey, couple mood chocolates, non-numbing lasting drops, warming foreplay oils & silk fantasy kits with 100% plain discreet delivery across Bangladesh.',
       canonicalPath: route === 'shop' ? '/shop' : route === 'track' ? '/track' : '/',
     });
   }, [lang, route, selectedProduct, activeCollectionSlug, selectedArticle, discreetMode]);

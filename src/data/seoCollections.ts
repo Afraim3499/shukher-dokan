@@ -60,15 +60,15 @@ export const SEO_COLLECTIONS: Record<SeoCollectionSlug, SeoCollectionConfig> = {
     h1En: 'Original Himalayan Shilajit Honey & Natural Last-Longer Drops in Bangladesh',
     h1Bn: 'বাংলাদেশে খাঁটি হিমালয়ান শিলাজিৎ মধু ও দীর্ঘস্থায়ী মিলনের প্রাকৃতিক সংগ্রহ',
     leadEn:
-      'Skip counterfeit marketplace jars and harsh numbing sprays. Lab-tested 75%+ fulvic Himalayan Shilajit blended into raw wildflower honey alongside non-numbing clove & saffron control drops—delivered in 100% plain discreet packaging.',
+      'Skip counterfeit marketplace jars and harsh numbing sprays. Producer-certified 75%+ fulvic Himalayan Shilajit blended into raw wildflower honey alongside non-numbing clove & saffron control drops—delivered in 100% plain discreet packaging.',
     leadBn:
-      'বাজারের নকল শিলাজিৎ কিংবা অসাড়কারী স্প্রে নয়। ল্যাব-টেস্টেড ৭৫%+ ফালভিক হিমালয়ান শিলাজিৎ মধু ও স্বাভাবিক অনুভূতিসহ দীর্ঘস্থায়ী কন্ট্রোল ড্রপস—১০০% প্লেইন গোপনীয় বক্সে সারাদেশে।',
+      'বাজারের নকল শিলাজিৎ কিংবা অসাড়কারী স্প্রে নয়। উৎপাদক-সার্টিফায়েড ৭৫%+ ফালভিক হিমালয়ান শিলাজিৎ মধু ও স্বাভাবিক অনুভূতিসহ দীর্ঘস্থায়ী কন্ট্রোল ড্রপস—১০০% প্লেইন গোপনীয় বক্সে সারাদেশে।',
     metaTitleEn: 'Original Himalayan Shilajit Honey & Last Longer Drops Price in Bangladesh | Shukher Dokan',
     metaTitleBn: 'খাঁটি হিমালয়ান শিলাজিৎ মধু ও দীর্ঘস্থায়ী মিলনের ড্রপস দাম বাংলাদেশ | সুখের দোকান',
     metaDescEn:
-      'Buy lab-tested original Himalayan Shilajit Honey (৳2,450) & non-numbing Clove-Saffron Delay Drops (৳1,950) in Bangladesh. 100% plain discreet delivery in Dhaka & nationwide.',
+      'Buy producer-certified original Himalayan Shilajit Honey (৳2,450) & non-numbing Clove-Saffron Delay Drops (৳1,950) in Bangladesh. 100% plain discreet delivery in Dhaka & nationwide.',
     metaDescBn:
-      'বাংলাদেশে ল্যাব-টেস্টেড খাঁটি হিমালয়ান শিলাজিৎ মধু (২,৪৫০৳) ও নন-নাম্বিং লবঙ্গ-জাফরান কন্ট্রোল ড্রপস। ঢাকায় ২৪ ঘণ্টায় ১০০% প্লেইন গোপনীয় ডেলিভারি।',
+      'বাংলাদেশে উৎপাদক-সার্টিফায়েড খাঁটি হিমালয়ান শিলাজিৎ মধু (২,৪৫০৳) ও নন-নাম্বিং লবঙ্গ-জাফরান কন্ট্রোল ড্রপস। ঢাকায় ২৪ ঘণ্টায় ১০০% প্লেইন গোপনীয় ডেলিভারি।',
     editorialTitleEn: 'How to Know Your Shilajit Is Genuine — Not Sugar-Tar',
     editorialTitleBn: 'খাঁটি শিলাজিৎ চেনার ৩টি নির্ভরযোগ্য মানদণ্ড',
     editorialPoints: [
@@ -83,12 +83,12 @@ export const SEO_COLLECTIONS: Record<SeoCollectionSlug, SeoCollectionConfig> = {
       },
       {
         num: '02',
-        titleEn: '75%+ Fulvic Acid & Heavy-Metal Lab Tested',
-        titleBn: '৭৫%+ ফালভিক অ্যাসিড ও ল্যাব-টেস্টেড নিরাপত্তা',
+        titleEn: '75%+ Fulvic Acid · Producer-Certified Purity',
+        titleBn: '৭৫%+ ফালভিক অ্যাসিড ও উৎপাদক-সার্টিফায়েড মান',
         bodyEn:
-          'Unpurified resin can carry heavy metals. Every Shukher Dokan batch is purified for daily stamina, energy, and safe nightly enjoyment.',
+          'Unpurified resin can carry heavy metals. We curate only factory-sealed batches backed by the original producer’s purification and heavy-metal testing.',
         bodyBn:
-          'অপরিশোধিত শিলাজিৎ শরীরের জন্য ঝুঁকিপূর্ণ হতে পারে। আমাদের প্রতিটি ব্যাচ পরিশোধিত ও দৈনন্দিন ব্যবহারের জন্য সম্পূর্ণ নিরাপদ।',
+          'অপরিশোধিত শিলাজিৎ শরীরের জন্য ঝুঁকিপূর্ণ হতে পারে। আমরা শুধুমাত্র মূল উৎপাদকের পরিশোধিত ও সিলযুক্ত ব্যাচই সরবরাহ করি।',
       },
       {
         num: '03',
@@ -108,8 +108,8 @@ export const SEO_COLLECTIONS: Record<SeoCollectionSlug, SeoCollectionConfig> = {
       {
         qEn: 'What is the price of original Himalayan Shilajit Honey in Bangladesh?',
         qBn: 'বাংলাদেশে খাঁটি হিমালয়ান শিলাজিৎ মধুর দাম কত?',
-        aEn: 'Our lab-tested Royal Rise Himalayan Gold Shilajit Honey (250g jar with wooden dipper) is ৳2,450, and our Stay Longer botanical control drops are ৳1,950. Orders above ৳3,000 get free discreet nationwide delivery.',
-        aBn: 'আমাদের ল্যাব-টেস্টেড Royal Rise হিমালয়ান শিলাজিৎ মধু (২৫০ গ্রাম জার ও কাঠের ডিপারসহ) ২,৪৫০ টাকা এবং Stay Longer ড্রপস ১,৯৫০ টাকা। ৩,০০০৳+ অর্ডারে সারাদেশে ফ্রি ডেলিভারি।',
+        aEn: 'Our producer-certified Royal Rise Himalayan Gold Shilajit Honey (250g jar with wooden dipper) is ৳2,450, and our Stay Longer botanical control drops are ৳1,950. Orders above ৳3,000 get free discreet nationwide delivery.',
+        aBn: 'আমাদের উৎপাদক-সার্টিফায়েড Royal Rise হিমালয়ান শিলাজিৎ মধু (২৫০ গ্রাম জার ও কাঠের ডিপারসহ) ২,৪৫০ টাকা এবং Stay Longer ড্রপস ১,৯৫০ টাকা। ৩,০০০৳+ অর্ডারে সারাদেশে ফ্রি ডেলিভারি।',
       },
       {
         qEn: 'How long does Shilajit Honey take to improve stamina and bedroom energy?',
