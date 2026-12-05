@@ -1,11 +1,10 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { DecodedIdToken } from 'firebase-admin/auth';
-import { adminAuth } from '../lib/firebase-admin.ts';
 import { getOrCreateUser } from '../db/repository.ts';
 import type { UserRecord } from '../db/schema.ts';
+import { verifyAdminToken, type AdminTokenPayload } from '../lib/adminAuth.ts';
 
 export interface AuthRequest extends Request {
-  user?: DecodedIdToken;
+  user?: AdminTokenPayload;
   dbUser?: UserRecord;
 }
 
@@ -19,20 +18,20 @@ export const requireAuth = async (
     return res.status(401).json({ error: 'Unauthorized: Sign in required.' });
   }
 
-  const token = authHeader.split('Bearer ')[1];
+  const token = authHeader.slice('Bearer '.length).trim();
+  const payload = verifyAdminToken(token);
+  if (!payload) {
+    return res.status(401).json({ error: 'Unauthorized: Invalid or expired admin session.' });
+  }
+
   try {
-    const decodedToken = await adminAuth.verifyIdToken(token);
-    req.user = decodedToken;
-    const dbUser = await getOrCreateUser(
-      decodedToken.uid,
-      decodedToken.email || '',
-      decodedToken.name || undefined
-    );
+    req.user = payload;
+    const dbUser = await getOrCreateUser(payload.uid, payload.email, 'Store Owner');
     req.dbUser = dbUser;
     next();
   } catch (error) {
-    console.error('Error verifying Firebase ID token:', error);
-    return res.status(401).json({ error: 'Unauthorized: Invalid or expired session.' });
+    console.error('Error syncing admin profile in Supabase:', error);
+    return res.status(500).json({ error: 'Could not verify admin account.' });
   }
 };
 

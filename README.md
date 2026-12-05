@@ -6,7 +6,7 @@ A bilingual (Bangla + English) luxury intimacy, endurance, craving, and bedroom 
 - **Frontend:** React 19, Vite 8, Tailwind CSS v4, Motion, Lucide React
 - **Backend:** Express + TypeScript (`tsx`)
 - **Database:** Supabase PostgreSQL + Drizzle ORM (`pg` pooled TLS connection)
-- **Admin CRM:** Protected `/crm` workspace with Firebase Auth + live order, inventory & store settings management
+- **Admin CRM:** Protected `/crm` workspace with native Supabase-backed Admin Auth + live order, inventory & store settings management
 - **SEO & Localization:** Per-route dynamic meta/OG/JSON-LD (`Product`, `CollectionPage`, `FAQPage`, `Article`, `BreadcrumbList`), dynamic `/sitemap.xml` & `/robots.txt`, Bangla (`Noto Serif Bengali`, `Hind Siliguri`) + English (`Fraunces`, `Plus Jakarta Sans`)
 
 ## Local Setup

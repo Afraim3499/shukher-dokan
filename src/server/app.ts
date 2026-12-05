@@ -10,6 +10,7 @@ import {
   createProduct,
   deleteProduct,
   getCrmMetrics,
+  getOrCreateUser,
   getStoreSettings,
   listOrdersWithItems,
   listProducts,
@@ -20,6 +21,7 @@ import {
   updateStoreSettings,
 } from '../db/repository.ts';
 import { SEED_PRODUCTS } from '../db/seedData.ts';
+import { issueAdminToken, verifyAdminCredentials } from '../lib/adminAuth.ts';
 import {
   buildLlmsFullTxt,
   buildLlmsTxt,
@@ -295,7 +297,46 @@ export function createApp(options: CreateAppOptions = {}): Express {
     }
   });
 
-  // --- Protected Website CRM API (Firebase Auth + Admin Role) ---
+  // --- Protected Website CRM Auth & API (Native Supabase-Backed HMAC Admin Session) ---
+  app.post('/api/crm/login', async (req, res) => {
+    try {
+      const email = String(req.body?.email || '').trim();
+      const password = String(req.body?.password || '');
+
+      if (!email || !password) {
+        return res.status(400).json({ error: 'Please enter both admin email and password.' });
+      }
+      if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+        return res.status(503).json({
+          error: 'Admin login is not configured yet. Set ADMIN_EMAIL and ADMIN_PASSWORD in environment variables.',
+        });
+      }
+      if (!verifyAdminCredentials(email, password)) {
+        return res.status(401).json({ error: 'Invalid admin email or password.' });
+      }
+
+      const dbUser = await getOrCreateUser('owner-admin', email.toLowerCase(), 'Store Owner');
+      const token = issueAdminToken(dbUser.email);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        token,
+        user: { email: dbUser.email, name: dbUser.name, role: dbUser.role },
+      });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Admin sign-in failed.';
+      res.status(500).json({ error: message });
+    }
+  });
+
+  app.get('/api/crm/session', requireAdmin, (req: AuthRequest, res) => {
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.json({
+      user: req.dbUser
+        ? { email: req.dbUser.email, name: req.dbUser.name, role: req.dbUser.role }
+        : null,
+    });
+  });
+
   app.get('/api/crm/overview', requireAdmin, async (req: AuthRequest, res) => {
     try {
       const [metrics, productsList, ordersList, settings] = await Promise.all([

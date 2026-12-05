@@ -1,14 +1,9 @@
 import {
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type User,
-} from 'firebase/auth';
-import {
   ArrowLeft,
   Check,
   Edit3,
   LayoutDashboard,
+  Lock,
   LogOut,
   MessageCircle,
   Minus,
@@ -23,7 +18,6 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { formatBDT } from '../i18n/translations';
-import { auth, googleAuthProvider } from '../lib/firebase';
 import {
   normalizeCategory,
   parseHighlights,
@@ -32,7 +26,16 @@ import {
   type Product,
   type StoreSettings,
 } from '../types/store';
+import { BrandLogo } from './BrandLogo';
 import { ResilientImage } from './ResilientImage';
+
+const CRM_TOKEN_KEY = 'sd_crm_admin_token';
+
+interface AdminSessionUser {
+  email: string;
+  name: string;
+  role: string;
+}
 
 interface WebsiteCrmViewProps {
   onExitCrm: () => void;
@@ -156,9 +159,13 @@ export function WebsiteCrmView({
   onExitCrm,
   onStorefrontDataChanged,
 }: WebsiteCrmViewProps) {
-  const [fbUser, setFbUser] = useState<User | null>(null);
+  const [adminUser, setAdminUser] = useState<AdminSessionUser | null>(null);
+  const [authToken, setAuthToken] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
 
   const [tab, setTab] = useState<CrmTab>('overview');
   const [loading, setLoading] = useState(false);
@@ -185,37 +192,82 @@ export function WebsiteCrmView({
   };
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
-      setFbUser(user);
+    let active = true;
+    const savedToken = (() => {
+      try {
+        return window.localStorage.getItem(CRM_TOKEN_KEY);
+      } catch {
+        return null;
+      }
+    })();
+
+    if (!savedToken) {
       setAuthReady(true);
-    });
-    return () => unsub();
+      return;
+    }
+
+    fetch('/api/crm/session', {
+      headers: { Authorization: `Bearer ${savedToken}` },
+    })
+      .then(async (res) => {
+        if (!active) return;
+        if (!res.ok) {
+          try {
+            window.localStorage.removeItem(CRM_TOKEN_KEY);
+          } catch {
+            // ignore
+          }
+          setAuthReady(true);
+          return;
+        }
+        const data = await res.json();
+        if (data?.user) {
+          setAuthToken(savedToken);
+          setAdminUser(data.user);
+        }
+        setAuthReady(true);
+      })
+      .catch(() => {
+        if (active) setAuthReady(true);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const authFetch = useCallback(
     async (url: string, init?: RequestInit) => {
-      if (!fbUser) throw new Error('Not signed in');
-      const token = await fbUser.getIdToken();
+      if (!authToken) throw new Error('Not signed in');
       return fetch(url, {
         ...init,
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${authToken}`,
           ...(init?.headers || {}),
         },
       });
     },
-    [fbUser]
+    [authToken]
   );
 
   const loadCrmData = useCallback(async () => {
-    if (!fbUser) return;
+    if (!authToken) return;
     setLoading(true);
     setCrmError('');
     try {
       const res = await authFetch('/api/crm/overview');
       const data = await res.json();
       if (!res.ok) {
+        if (res.status === 401) {
+          setAuthToken(null);
+          setAdminUser(null);
+          try {
+            window.localStorage.removeItem(CRM_TOKEN_KEY);
+          } catch {
+            // ignore
+          }
+        }
         setCrmError(data.error || 'Failed to load CRM workspace.');
         return;
       }
@@ -228,27 +280,52 @@ export function WebsiteCrmView({
     } finally {
       setLoading(false);
     }
-  }, [fbUser, authFetch]);
+  }, [authToken, authFetch]);
 
   useEffect(() => {
-    if (fbUser) {
+    if (authToken) {
       loadCrmData();
     }
-  }, [fbUser, loadCrmData]);
+  }, [authToken, loadCrmData]);
 
-  const handleGoogleSignIn = async () => {
+  const handleAdminSignIn = async (e: FormEvent) => {
+    e.preventDefault();
     setAuthError('');
+    setLoggingIn(true);
     try {
-      await signInWithPopup(auth, googleAuthProvider);
-    } catch (err: unknown) {
-      setAuthError(
-        err instanceof Error ? err.message : 'Google Sign-In was cancelled or failed.'
-      );
+      const res = await fetch('/api/crm/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail.trim(), password: loginPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAuthError(data.error || 'Invalid admin email or password.');
+        return;
+      }
+      try {
+        window.localStorage.setItem(CRM_TOKEN_KEY, data.token);
+      } catch {
+        // ignore
+      }
+      setAuthToken(data.token);
+      setAdminUser(data.user);
+      setLoginPassword('');
+    } catch {
+      setAuthError('Unable to reach server. Please try again.');
+    } finally {
+      setLoggingIn(false);
     }
   };
 
   const handleSignOut = async () => {
-    await signOut(auth);
+    try {
+      window.localStorage.removeItem(CRM_TOKEN_KEY);
+    } catch {
+      // ignore
+    }
+    setAuthToken(null);
+    setAdminUser(null);
     setMetrics(null);
     setProducts([]);
     setOrders([]);
@@ -454,40 +531,75 @@ export function WebsiteCrmView({
     );
   }
 
-  if (!fbUser) {
+  if (!adminUser) {
     return (
-      <div className="min-h-screen silk-canvas flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white border border-[#EADCD9] rounded-3xl p-8 space-y-6">
-          <div>
-            <p className="text-xs font-semibold text-[#B88358]">Shukher Dokan</p>
-            <h1 className="font-editorial text-3xl font-semibold text-[#2A1B22] mt-1">
-              Website CRM Console
+      <div className="min-h-screen golden-silk-canvas flex items-center justify-center p-4">
+        <div className="w-full max-w-md satin-card rounded-[28px] p-7 sm:p-8 space-y-6">
+          <div className="space-y-2">
+            <BrandLogo variant="emblem" className="h-10 w-auto" />
+            <p className="text-xs font-bold uppercase tracking-wider text-[#8A4F14]">
+              Shukher Dokan · Supabase CRM
+            </p>
+            <h1 className="font-editorial text-3xl font-bold text-[#421422]">
+              Store Owner Console
             </h1>
-            <p className="mt-2 text-sm text-[#6C5761] leading-relaxed">
-              Sign in with your Google account to manage inventory, deduct or restock
-              items, update bilingual descriptions, verify manual bKash/Nagad orders,
-              and configure store settings.
+            <p className="text-sm text-[#5D303E] leading-relaxed">
+              Sign in with your admin email and password to manage Supabase inventory,
+              verify COD / bKash / Nagad orders, and update store settings.
             </p>
           </div>
 
           {authError && (
-            <div className="rounded-xl bg-[#FDF2F4] border border-[#F0C2CB] px-4 py-3 text-xs text-[#B4233C]">
+            <div className="rounded-xl bg-[#FFF3F5] border border-[#F0B8C7] px-4 py-3 text-xs font-semibold text-[#B31E43]">
               {authError}
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            className="w-full py-3.5 px-5 rounded-xl bg-[#6D1D46] hover:bg-[#541535] text-white text-sm font-semibold transition-colors min-h-[48px]"
-          >
-            Sign in with Google
-          </button>
+          <form onSubmit={handleAdminSignIn} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-[#421422] mb-1.5">
+                Admin Email
+              </label>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E6CFC2] bg-[#FBF2EA] text-sm text-[#421422] focus:outline-none focus:ring-2 focus:ring-[#B31E43]/25 focus:border-[#B31E43] min-h-[44px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#421422] mb-1.5">
+                Admin Password
+              </label>
+              <input
+                type="password"
+                required
+                autoComplete="current-password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E6CFC2] bg-[#FBF2EA] text-sm text-[#421422] focus:outline-none focus:ring-2 focus:ring-[#B31E43]/25 focus:border-[#B31E43] min-h-[44px]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loggingIn}
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#B31E43] hover:bg-[#921636] text-[#FFF9F4] text-sm font-semibold transition-colors min-h-[48px] disabled:opacity-55 shadow-[0_12px_26px_-10px_rgba(179,30,67,0.5)]"
+            >
+              <Lock className="w-4 h-4" />
+              <span>{loggingIn ? 'Signing in...' : 'Sign In to CRM'}</span>
+            </button>
+          </form>
 
           <button
             type="button"
             onClick={onExitCrm}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm text-[#6C5761] hover:text-[#2A1B22] transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 py-2 text-sm font-medium text-[#5D303E] hover:text-[#421422] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Shukher Dokan Storefront</span>
@@ -545,7 +657,7 @@ export function WebsiteCrmView({
 
         <div className="hidden lg:block mt-auto p-4 border-t border-[#EADCD9] space-y-2">
           <p className="text-xs font-medium text-[#2A1B22] truncate">
-            {fbUser.email}
+            {adminUser.email}
           </p>
           <div className="flex items-center gap-2">
             <button

@@ -42,7 +42,6 @@ export default defineConfig(() => {
               { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)/ },
               { name: 'vendor-motion', test: /node_modules[\\/]motion/ },
               { name: 'vendor-icons', test: /node_modules[\\/]lucide-react/ },
-              { name: 'vendor-firebase', test: /node_modules[\\/](firebase|@firebase)/ },
             ],
           },
         },
