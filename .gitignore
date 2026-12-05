@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env
+.env*
+!.env.example
+*.local
+.aistudio/
+
+# Never commit local Supabase credentials or private notes
+supabase*.md
+*no index file*
+*do not send to web*

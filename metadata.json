@@ -1,0 +1,6 @@
+{
+  "name": "Shukher Dokan",
+  "description": "Luxury couples wellness boutique in Bangladesh offering botanical chocolates, aromatherapy massage oils, Himalayan Shilajit honey, and discreetly delivered gift sets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

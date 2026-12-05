@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bangladesh-First Plush Editorial & Crisp UI Typography (Zero thin/spindly hairlines!) */
+  --font-display: "Fraunces", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Golden Glow & Joyful Desire Palette — ZERO BLACK, ZERO DARK GLOOM */
+  --color-champagne: #FBF2EA;
+  --color-satin-ivory: #FFF9F4;
+  --color-blush-silk: #F4E3D7;
+  --color-apricot-veil: #F7E8DE;
+  --color-rosewood-line: #E6CFC2;
+
+  --color-crimson: #B31E43;
+  --color-crimson-deep: #921636;
+  --color-pomegranate: #C82A52;
+  --color-rose-flush: #D96B7F;
+
+  --color-honey-gold: #B9722A;
+  --color-sunlit-amber: #E5A95E;
+  --color-berry-ink: #421422;
+  --color-rosewood: #683B49;
+  --color-sage-warm: #236348;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--color-champagne);
+    color: var(--color-berry-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* Plush, substantial editorial headings — Fraunces 600/700 (EN) & Noto Serif Bengali 600/700 (BN) */
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  html[lang="bn"] body {
+    font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.75;
+    font-size: 16.5px;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] .font-editorial {
+    font-family: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.32;
+  }
+
+  /* Confident English brand wordmark & product titles in plush Fraunces (no spindly strokes) */
+  .en-title {
+    font-family: "Fraunces", Georgia, serif !important;
+    font-weight: 600 !important;
+    font-variation-settings: "SOFT" 65, "WONK" 0;
+    letter-spacing: -0.015em !important;
+    line-height: 1.18 !important;
+  }
+
+  .en-italic {
+    font-family: "Fraunces", Georgia, serif !important;
+    font-style: italic;
+    font-weight: 600;
+    font-variation-settings: "SOFT" 80, "WONK" 1;
+    letter-spacing: -0.01em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Radiant Golden-Hour Champagne Silk Canvas */
+.golden-silk-canvas {
+  background-color: #FBF2EA;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 14% 6%, rgba(229, 169, 94, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse 56% 44% at 88% 18%, rgba(217, 107, 127, 0.12) 0%, transparent 54%),
+    radial-gradient(ellipse 72% 52% at 50% 92%, rgba(229, 169, 94, 0.16) 0%, transparent 60%);
+}
+
+/* Warm Sun-Kissed Blush Silk Band */
+.blush-silk-stage {
+  background-color: #F4E3D7;
+  background-image:
+    radial-gradient(ellipse 65% 60% at 82% 20%, rgba(229, 169, 94, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 60% at 15% 85%, rgba(217, 107, 127, 0.15) 0%, transparent 62%);
+}
+
+/* Joyful Flushed Pomegranate Accent */
+.pomegranate-glow {
+  background: linear-gradient(135deg, #B31E43 0%, #98183A 55%, #841534 100%);
+  box-shadow: 0 22px 54px -22px rgba(179, 30, 67, 0.45);
+}
+
+/* Luminous Asymmetric Hero Veil — keeps left copy bold & readable while couple glows untouched on right */
+.hero-golden-desktop {
+  background: linear-gradient(
+    94deg,
+    rgba(251, 242, 234, 0.97) 0%,
+    rgba(251, 242, 234, 0.88) 30%,
+    rgba(251, 242, 234, 0.48) 46%,
+    rgba(251, 242, 234, 0.06) 62%,
+    rgba(251, 242, 234, 0) 76%
+  );
+}
+
+.hero-golden-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(251, 242, 234, 0.95) 0%,
+    rgba(251, 242, 234, 0.24) 50%,
+    transparent 100%
+  );
+}
+
+.hero-golden-mobile {
+  background: linear-gradient(
+    to top,
+    #FBF2EA 0%,
+    rgba(251, 242, 234, 0.58) 48%,
+    transparent 100%
+  );
+}
+
+/* Tactile Warm Satin Card */
+.satin-card {
+  background-color: #FFF9F4;
+  border: 1px solid #E6CFC2;
+  box-shadow: 0 14px 36px -24px rgba(130, 48, 70, 0.22);
+}
+
+.satin-card:hover {
+  border-color: #D4AC98;
+  box-shadow: 0 22px 48px -22px rgba(130, 48, 70, 0.3);
+}
+
+/* Seamless Art Mural Blending Edge Masks */
+.mural-edge-fade {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+/* Golden Horizon Hairline */
+.golden-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(185, 114, 42, 0.45) 22%,
+    rgba(179, 30, 67, 0.5) 50%,
+    rgba(185, 114, 42, 0.45) 78%,
+    transparent 100%
+  );
+}
+
+/* Discreet Browsing Mode */
+html.discreet-mode .sensual-media {
+  filter: blur(13px) saturate(0.85);
+  transform: scale(1.06);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+html.discreet-mode .sensual-media:hover {
+  filter: blur(5px) saturate(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
