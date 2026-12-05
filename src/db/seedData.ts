@@ -1,4 +1,4 @@
-export const HERO_IMAGE_URL = '.webp';
+export const HERO_IMAGE_URL = '/src/assets/images/hero_golden_joy.webp';
 
 export const SEED_PRODUCTS = [
   {
@@ -8,7 +8,7 @@ export const SEED_PRODUCTS = [
     price: 1950,
     compareAtPrice: 2350,
     stock: 30,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_endurance_elixir.webp',
     moodTagEn: 'For Him · Calm Control',
     moodTagBn: 'পুরুষদের জন্য · দীর্ঘস্থায়ী ছন্দ',
     subtitleEn:
@@ -49,7 +49,7 @@ export const SEED_PRODUCTS = [
     price: 2250,
     compareAtPrice: 2650,
     stock: 26,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_her_craving_drops.webp',
     moodTagEn: 'For Her · Radiant Craving',
     moodTagBn: 'নারীদের জন্য · উষ্ণ আকাঙ্ক্ষা',
     subtitleEn:
@@ -90,7 +90,7 @@ export const SEED_PRODUCTS = [
     price: 1650,
     compareAtPrice: 1950,
     stock: 28,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_cacao_couple_southasian.webp',
     moodTagEn: 'Shared Craving · Tease & Taste',
     moodTagBn: 'দুজনার খুনসুটি · মিষ্টি উষ্ণতা',
     subtitleEn:
@@ -131,7 +131,7 @@ export const SEED_PRODUCTS = [
     price: 2450,
     compareAtPrice: 2850,
     stock: 22,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_shilajit_gold_1796469284227.webp',
     moodTagEn: 'For Him · Deep Stamina',
     moodTagBn: 'পুরুষদের জন্য · অটুট শক্তি',
     subtitleEn:
@@ -172,7 +172,7 @@ export const SEED_PRODUCTS = [
     price: 2750,
     compareAtPrice: 3250,
     stock: 18,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_fantasy_silk_kit.webp',
     moodTagEn: 'Playful Fantasy · 42 Dare Cards',
     moodTagBn: 'ফ্যান্টাসি প্লে · ৪২টি দুষ্টু-মিষ্টি কার্ড',
     subtitleEn:
@@ -213,7 +213,7 @@ export const SEED_PRODUCTS = [
     price: 1890,
     compareAtPrice: 2200,
     stock: 34,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_jasmine_neck_1796469282769.webp',
     moodTagEn: 'Slow Foreplay · Warm Skin Glide',
     moodTagBn: 'ফোরপ্লে · হাতের ছোঁয়ায় উষ্ণতা',
     subtitleEn:
@@ -254,7 +254,7 @@ export const SEED_PRODUCTS = [
     price: 1550,
     compareAtPrice: 1850,
     stock: 25,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_edible_honey_silk.webp',
     moodTagEn: 'Edible Honey · Playful Kisses',
     moodTagBn: 'এডিবল হানি · মিষ্টি চুম্বনের খেলা',
     subtitleEn:
@@ -295,7 +295,7 @@ export const SEED_PRODUCTS = [
     price: 4950,
     compareAtPrice: 5800,
     stock: 14,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_evening_giftbox_1796469283288.webp',
     moodTagEn: 'Flagship Suite · 5-Piece Box',
     moodTagBn: 'সম্পূর্ণ আয়োজন · ৫ পিস লাক্সারি বক্স',
     subtitleEn:
@@ -336,7 +336,7 @@ export const SEED_PRODUCTS = [
     price: 2150,
     compareAtPrice: 2490,
     stock: 19,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_jasmine_elixir_silk.webp',
     moodTagEn: 'Bengal Jasmine · Magnetic Skin',
     moodTagBn: 'বেলি ও চন্দন · কাছে টানার জাদু',
     subtitleEn:
@@ -377,7 +377,7 @@ export const SEED_PRODUCTS = [
     price: 3850,
     compareAtPrice: 4400,
     stock: 16,
-    imageUrl: '.webp',
+    imageUrl: '/src/assets/images/ritual_couple_power_duo.webp',
     moodTagEn: 'His Stamina + Her Craving',
     moodTagBn: 'তার শক্তি + তার আকাঙ্ক্ষা জুটি',
     subtitleEn:

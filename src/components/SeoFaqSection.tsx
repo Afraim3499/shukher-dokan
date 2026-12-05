@@ -19,7 +19,7 @@ export function SeoFaqSection({
   headingBn = 'সাধারণ জিজ্ঞাসা ও নির্ভরযোগ্য উত্তর',
   kickerEn = 'Honest Answers',
   kickerBn = 'প্রশ্নোত্তর',
-  artMural = '.webp',
+  artMural = '/src/assets/images/art_journal_whisper_cards.webp',
 }: SeoFaqSectionProps) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 

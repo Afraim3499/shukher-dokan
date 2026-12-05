@@ -130,7 +130,7 @@ export function ProductDetailView({
   const matchedColSlug = categoryToCollectionSlug(normalizeCategory(product.category));
   const matchedCollection = matchedColSlug ? SEO_COLLECTIONS[matchedColSlug] : null;
   const pdpArtMural =
-    matchedCollection?.sectionArtMural || '.webp';
+    matchedCollection?.sectionArtMural || '/src/assets/images/art_botanical_embrace_bg.webp';
   const pdpFaqs = matchedCollection?.faqs || [];
 
   return (
@@ -643,7 +643,7 @@ export function ProductDetailView({
         <SeoFaqSection
           faqs={pdpFaqs}
           lang={lang}
-          artMural=".webp"
+          artMural="/src/assets/images/art_journal_whisper_cards.webp"
         />
       )}
 

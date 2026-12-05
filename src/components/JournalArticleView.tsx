@@ -199,7 +199,7 @@ export function JournalArticleView({
         <SeoFaqSection
           faqs={article.faqs}
           lang={lang}
-          artMural=".webp"
+          artMural="/src/assets/images/art_journal_whisper_cards.webp"
         />
       )}
 

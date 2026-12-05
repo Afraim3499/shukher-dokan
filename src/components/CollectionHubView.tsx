@@ -439,7 +439,7 @@ export function CollectionHubView({
       <SeoFaqSection
         faqs={config.faqs}
         lang={lang}
-        artMural=".webp"
+        artMural="/src/assets/images/art_journal_whisper_cards.webp"
       />
     </div>
   );

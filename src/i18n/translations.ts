@@ -1,13 +1,13 @@
 import { normalizeCategory, type Language, type ProductCategory } from '../types/store';
 
-export const HERO_EDITORIAL_IMAGE = '.webp';
-export const DISCREET_UNBOXING_IMAGE = '.webp';
-export const ART_POSITIONS_MANIFESTO = '.webp';
-export const ART_BOTANICAL_EMBRACE = '.webp';
-export const ART_KAMAKALA_BAND = '.webp';
-export const ART_SHILAJIT_FLOW = '.webp';
-export const ART_SILK_DRAPE = '.webp';
-export const ART_JOURNAL_WHISPER = '.webp';
+export const HERO_EDITORIAL_IMAGE = '/src/assets/images/hero_golden_joy.webp';
+export const DISCREET_UNBOXING_IMAGE = '/src/assets/images/ritual_discreet_unboxing.webp';
+export const ART_POSITIONS_MANIFESTO = '/src/assets/images/art_positions_manifesto_bg.webp';
+export const ART_BOTANICAL_EMBRACE = '/src/assets/images/art_botanical_embrace_bg.webp';
+export const ART_KAMAKALA_BAND = '/src/assets/images/art_kamakala_band.webp';
+export const ART_SHILAJIT_FLOW = '/src/assets/images/art_shilajit_mountain_flow.webp';
+export const ART_SILK_DRAPE = '/src/assets/images/art_silk_nightwear_drape.webp';
+export const ART_JOURNAL_WHISPER = '/src/assets/images/art_journal_whisper_cards.webp';
 
 export function detectInitialLanguage(): Language {
   try {

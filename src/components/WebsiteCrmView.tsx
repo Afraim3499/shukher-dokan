@@ -44,43 +44,43 @@ type CrmTab = 'overview' | 'products' | 'orders' | 'settings';
 const PRESET_IMAGES = [
   {
     label: 'Clove Endurance Elixir',
-    url: '.webp',
+    url: '/src/assets/images/ritual_endurance_elixir.webp',
   },
   {
     label: 'Crimson Rose Her Craving Drops',
-    url: '.webp',
+    url: '/src/assets/images/ritual_her_craving_drops.webp',
   },
   {
     label: 'South Asian Cacao Romance',
-    url: '.webp',
+    url: '/src/assets/images/ritual_cacao_couple_southasian.webp',
   },
   {
     label: 'Crimson Silk Fantasy Kit',
-    url: '.webp',
+    url: '/src/assets/images/ritual_fantasy_silk_kit.webp',
   },
   {
     label: 'Warm Edible Honey Silk',
-    url: '.webp',
+    url: '/src/assets/images/ritual_edible_honey_silk.webp',
   },
   {
     label: 'Glowing Jasmine Neck Elixir',
-    url: '.webp',
+    url: '/src/assets/images/ritual_jasmine_neck_1796469282769.webp',
   },
   {
     label: 'Golden Shilajit Honey Ritual',
-    url: '.webp',
+    url: '/src/assets/images/ritual_shilajit_gold_1796469284227.webp',
   },
   {
     label: 'Jasmine & Sandalwood Silk Elixir',
-    url: '.webp',
+    url: '/src/assets/images/ritual_jasmine_elixir_silk.webp',
   },
   {
     label: 'His Stamina & Her Craving Duo',
-    url: '.webp',
+    url: '/src/assets/images/ritual_couple_power_duo.webp',
   },
   {
     label: 'Silk Evening Gift Box',
-    url: '.webp',
+    url: '/src/assets/images/ritual_evening_giftbox_1796469283288.webp',
   },
 ];
 
