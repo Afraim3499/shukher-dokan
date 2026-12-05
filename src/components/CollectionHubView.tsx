@@ -23,6 +23,7 @@ import type {
 } from '../types/store';
 import { ProductCard } from './ProductCard';
 import { ResilientImage } from './ResilientImage';
+import { SectionArtMural } from './SectionArtMural';
 import { SeoFaqSection } from './SeoFaqSection';
 
 interface CollectionHubViewProps {
@@ -325,24 +326,13 @@ export function CollectionHubView({
       )}
 
       {/* BETWEEN-SECTION TOPIC-RESONANT ABSTRACT ART EDITORIAL BUYER'S GUIDE */}
-      <section className="relative overflow-hidden blush-silk-stage border-y border-[#E6CFC2] py-16 sm:py-24">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-65 mural-edge-fade"
-        >
-          <img
-            src={config.sectionArtMural}
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 68% 82% at 50% 50%, rgba(244, 227, 215, 0.9) 0%, rgba(244, 227, 215, 0.55) 60%, rgba(244, 227, 215, 0.12) 100%)',
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden blush-silk-stage border-y border-[#E6CFC2] py-20 sm:py-24">
+        <SectionArtMural
+          src={config.sectionArtMural}
+          tone="blush"
+          desktopOpacityClass="md:opacity-70"
+          mobileBottomRibbon={true}
+        />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-12">

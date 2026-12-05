@@ -5,6 +5,7 @@ import { LIVE_COLLECTION_SLUGS, SEO_COLLECTIONS, UPCOMING_COLLECTION_SLUGS } fro
 import { ART_JOURNAL_WHISPER } from '../i18n/translations';
 import type { Language, SeoCollectionSlug } from '../types/store';
 import { ResilientImage } from './ResilientImage';
+import { SectionArtMural } from './SectionArtMural';
 
 interface JournalHubViewProps {
   lang: Language;
@@ -174,24 +175,13 @@ export function JournalHubView({
       </div>
 
       {/* BETWEEN-SECTION ABSTRACT BOTANICAL DIRECTORY BAND (INTERNAL SEO HUB LINKS) */}
-      <section className="relative overflow-hidden py-16 sm:py-22 bg-[#FBF2EA] border-t border-[#E6CFC2]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-55 mural-edge-fade"
-        >
-          <img
-            src={ART_JOURNAL_WHISPER}
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 64% 80% at 50% 50%, rgba(251, 242, 234, 0.92) 0%, rgba(251, 242, 234, 0.65) 58%, rgba(251, 242, 234, 0.14) 100%)',
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden py-18 sm:py-22 bg-[#FBF2EA] border-t border-[#E6CFC2]">
+        <SectionArtMural
+          src={ART_JOURNAL_WHISPER}
+          tone="champagne"
+          desktopOpacityClass="md:opacity-60"
+          mobileBottomRibbon={true}
+        />
 
         <div className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-8 text-center">
           <p className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">

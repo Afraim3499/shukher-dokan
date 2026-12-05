@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import type { Language, SeoFaqItem } from '../types/store';
+import { SectionArtMural } from './SectionArtMural';
 
 interface SeoFaqSectionProps {
   faqs: SeoFaqItem[];
@@ -26,25 +27,14 @@ export function SeoFaqSection({
   if (!faqs.length) return null;
 
   return (
-    <section className="relative overflow-hidden py-16 sm:py-24 bg-[#FBF2EA] border-t border-[#E6CFC2]">
+    <section className="relative overflow-hidden py-18 sm:py-24 bg-[#FBF2EA] border-t border-[#E6CFC2]">
       {artMural && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-45 mural-edge-fade"
-        >
-          <img
-            src={artMural}
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 62% 80% at 50% 50%, rgba(251, 242, 234, 0.94) 0%, rgba(251, 242, 234, 0.72) 58%, rgba(251, 242, 234, 0.15) 100%)',
-            }}
-          />
-        </div>
+        <SectionArtMural
+          src={artMural}
+          tone="champagne"
+          desktopOpacityClass="md:opacity-55"
+          mobileBottomRibbon={true}
+        />
       )}
 
       <div className="relative z-10 max-w-[900px] mx-auto px-5 sm:px-8">

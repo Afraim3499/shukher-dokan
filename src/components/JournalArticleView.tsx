@@ -3,6 +3,7 @@ import { JOURNAL_ARTICLES, type JournalArticle } from '../data/journalArticles';
 import { formatBDT } from '../i18n/translations';
 import type { Language, Product, SeoCollectionSlug } from '../types/store';
 import { ResilientImage } from './ResilientImage';
+import { SectionArtMural } from './SectionArtMural';
 import { SeoFaqSection } from './SeoFaqSection';
 
 interface JournalArticleViewProps {
@@ -96,24 +97,13 @@ export function JournalArticleView({
 
       {/* TOPIC-RESONANT ABSTRACT MURAL — IN-ARTICLE PRODUCT PAIRING BAND */}
       {recommendedProducts.length > 0 && (
-        <section className="relative overflow-hidden blush-silk-stage border-y border-[#E6CFC2] py-14 sm:py-20">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none select-none opacity-65 mural-edge-fade"
-          >
-            <img
-              src={article.sectionArtMural}
-              alt=""
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(ellipse 68% 82% at 50% 50%, rgba(244, 227, 215, 0.9) 0%, rgba(244, 227, 215, 0.52) 60%, rgba(244, 227, 215, 0.12) 100%)',
-              }}
-            />
-          </div>
+        <section className="relative overflow-hidden blush-silk-stage border-y border-[#E6CFC2] py-18 sm:py-20">
+          <SectionArtMural
+            src={article.sectionArtMural}
+            tone="blush"
+            desktopOpacityClass="md:opacity-65"
+            mobileBottomRibbon={true}
+          />
 
           <div className="relative z-10 max-w-[1000px] mx-auto px-5 sm:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">

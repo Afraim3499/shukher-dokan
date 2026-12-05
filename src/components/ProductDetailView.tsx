@@ -31,6 +31,7 @@ import {
 } from '../types/store';
 import { ProductCard } from './ProductCard';
 import { ResilientImage } from './ResilientImage';
+import { SectionArtMural } from './SectionArtMural';
 import { SeoFaqSection } from './SeoFaqSection';
 
 interface ProductDetailViewProps {
@@ -444,23 +445,12 @@ export function ProductDetailView({
 
         {/* Breathing Sensory Profile & 3-Step Joyful Guide Band Over Topic Abstract Mural */}
         <section className="relative overflow-hidden mt-16 rounded-[30px] blush-silk-stage border border-[#E6CFC2] p-6 sm:p-10 space-y-8">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none select-none opacity-55 mural-edge-fade"
-          >
-            <img
-              src={pdpArtMural}
-              alt=""
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(ellipse 72% 84% at 50% 50%, rgba(244, 227, 215, 0.9) 0%, rgba(244, 227, 215, 0.56) 62%, rgba(244, 227, 215, 0.16) 100%)',
-              }}
-            />
-          </div>
+          <SectionArtMural
+            src={pdpArtMural}
+            tone="blush"
+            desktopOpacityClass="md:opacity-60"
+            mobileBottomRibbon={true}
+          />
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-6 pb-8 border-b border-[#E6CFC2]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A4F14] flex items-center gap-1.5">

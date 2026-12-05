@@ -61,16 +61,16 @@ export function Header({
   return (
     <div className="sticky top-0 z-40">
       {!bannerDismissed && (
-        <div className="hidden sm:flex items-center justify-center bg-[#F4E3D7] text-[#421422] text-[13px] py-2 px-4 relative border-b border-[#E6CFC2]">
-          <div className="inline-flex items-center gap-2 truncate max-w-[90%]">
-            <ShieldCheck className="w-4 h-4 text-[#B31E43] shrink-0" />
+        <div className="flex items-center justify-center bg-[#F4E3D7] text-[#421422] text-[11.5px] sm:text-[13px] py-1.5 sm:py-2 px-8 sm:px-4 relative border-b border-[#E6CFC2]">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 truncate max-w-full">
+            <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B31E43] shrink-0" />
             <p className="truncate font-semibold tracking-wide">{announcement}</p>
           </div>
           <button
             type="button"
             onClick={() => setBannerDismissed(true)}
             aria-label="Dismiss announcement"
-            className="absolute right-4 text-[#683B49] hover:text-[#421422] transition-colors p-1"
+            className="absolute right-2 sm:right-4 text-[#683B49] hover:text-[#421422] transition-colors p-1"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -78,7 +78,7 @@ export function Header({
       )}
 
       <header className="bg-[#FBF2EA]/94 backdrop-blur-md border-b border-[#E6CFC2]/85">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-8 lg:px-12 h-[64px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-6">
           {/* Left: Official Calligraphic Bangla Logo (সুখের [◡✦] দোকান) */}
           <button
             type="button"
@@ -129,13 +129,13 @@ export function Header({
           </nav>
 
           {/* Right: Instant Search + Privacy Shield + Language Switch + Bag CTA */}
-          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
               title={lang === 'bn' ? 'পণ্য ও গাইড খুঁজুন (/)' : 'Search rituals & guides (/)'}
               aria-label={lang === 'bn' ? 'খুঁজুন' : 'Search'}
-              className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-[#E6CFC2] bg-transparent text-[#683B49] hover:border-[#B9722A] hover:text-[#421422] transition-colors"
+              className="w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full border border-[#E6CFC2] bg-transparent text-[#5D303E] hover:border-[#B9722A] hover:text-[#421422] transition-colors"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -150,19 +150,29 @@ export function Header({
               }
               aria-label={discreetMode ? t.discreetModeOn : t.discreetModeOff}
               aria-pressed={discreetMode}
-              className={`w-9 h-9 inline-flex items-center justify-center rounded-full border transition-colors ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full border transition-colors ${
                 discreetMode
                   ? 'bg-[#B31E43] border-[#B31E43] text-[#FFF9F4]'
-                  : 'bg-transparent border-[#E6CFC2] text-[#683B49] hover:border-[#B9722A] hover:text-[#421422]'
+                  : 'bg-transparent border-[#E6CFC2] text-[#5D303E] hover:border-[#B9722A] hover:text-[#421422]'
               }`}
             >
               {discreetMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
 
+            {/* Compact 1-tap language pill on narrow phones, full বাংলা / EN switcher on sm+ */}
+            <button
+              type="button"
+              onClick={() => onToggleLanguage(lang === 'bn' ? 'en' : 'bn')}
+              aria-label={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
+              className="sm:hidden px-2 h-8 rounded-full border border-[#E6CFC2] bg-[#FFF9F4] text-[12px] font-bold text-[#B31E43] shrink-0"
+            >
+              {lang === 'bn' ? 'EN' : 'বাংলা'}
+            </button>
+
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#683B49]"
+              className="hidden sm:inline-flex items-center gap-1 text-[13.5px] font-bold text-[#5D303E]"
             >
               <button
                 type="button"
@@ -190,9 +200,10 @@ export function Header({
             <button
               type="button"
               onClick={onOpenBag}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#B31E43] hover:bg-[#921636] text-[#FFF9F4] text-sm font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[40px] shadow-[0_10px_24px_-10px_rgba(179,30,67,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B31E43]"
+              aria-label={`${t.navBag} (${bagCount})`}
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#B31E43] hover:bg-[#921636] text-[#FFF9F4] text-[13px] sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[34px] sm:min-h-[40px] shadow-[0_10px_24px_-10px_rgba(179,30,67,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B31E43]"
             >
-              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span className="hidden sm:inline">{t.navBag}</span>
               <span className="tabular-nums font-bold">({bagCount})</span>
             </button>
@@ -201,9 +212,9 @@ export function Header({
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E6CFC2] bg-[#FFF9F4] text-[#421422]"
+              className="md:hidden inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-[#E6CFC2] bg-[#FFF9F4] text-[#421422] shrink-0"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>

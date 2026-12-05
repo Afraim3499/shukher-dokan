@@ -2,6 +2,7 @@ import { ArrowRight, Lock, Package, ShieldCheck, Sparkles } from 'lucide-react';
 import { ART_JOURNAL_WHISPER, COPY, DISCREET_UNBOXING_IMAGE } from '../i18n/translations';
 import type { Language, StoreSettings } from '../types/store';
 import { ResilientImage } from './ResilientImage';
+import { SectionArtMural } from './SectionArtMural';
 import { SeoFaqSection } from './SeoFaqSection';
 
 const PRIVACY_FAQS = [
@@ -62,24 +63,13 @@ export function PromiseView({ lang, settings, onExploreShop }: PromiseViewProps)
         </div>
       </section>
 
-      <div className="relative overflow-hidden py-14 sm:py-18">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-45 mural-edge-fade"
-        >
-          <img
-            src={ART_JOURNAL_WHISPER}
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 68% 84% at 50% 50%, rgba(251, 242, 234, 0.92) 0%, rgba(251, 242, 234, 0.65) 60%, rgba(251, 242, 234, 0.14) 100%)',
-            }}
-          />
-        </div>
+      <div className="relative overflow-hidden py-18 sm:py-18">
+        <SectionArtMural
+          src={ART_JOURNAL_WHISPER}
+          tone="champagne"
+          desktopOpacityClass="md:opacity-55"
+          mobileBottomRibbon={true}
+        />
         <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[

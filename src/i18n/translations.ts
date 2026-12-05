@@ -90,7 +90,7 @@ export const COPY = {
     heroShowcaseKicker: 'আজ রাতের সিগনেচার পছন্দ',
     heroViewDetails: 'বিস্তারিত',
     trustPlainBox: '১০০% প্লেইন গোপনীয় বক্স',
-    trustAuthentic: 'ল্যাব-টেস্টেড খাঁটি বোটানিক্যাল',
+    trustAuthentic: 'উৎপাদক-সার্টিফায়েড খাঁটি বোটানিক্যাল',
     trustFastDhaka: 'ঢাকায় ২৪ ঘণ্টায় ডিসপ্যাচ',
     trustWhatsapp: 'গোপন হোয়াটসঅ্যাপ ও বিকাশ সাপোর্ট',
     pathwaysKicker: 'অধ্যায় ০১ · আপনার আজ রাতের ইচ্ছা',

@@ -72,7 +72,7 @@ export function BrandLogo({
       width={360}
       height={91}
       decoding="async"
-      className={`h-9 sm:h-11 w-auto object-contain select-none ${className}`}
+      className={`h-7 sm:h-10 lg:h-11 w-auto object-contain select-none ${className}`}
     />
   );
 }

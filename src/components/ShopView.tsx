@@ -10,6 +10,7 @@ import {
   type SeoCollectionSlug,
 } from '../types/store';
 import { ProductCard } from './ProductCard';
+import { SectionArtMural } from './SectionArtMural';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'newest';
 
@@ -319,24 +320,13 @@ export function ShopView({
       </div>
 
       {/* Between-Section Silk Drape Mural — Upcoming Hubs & Intimacy Journal */}
-      <section className="relative overflow-hidden blush-silk-stage border-t border-[#E6CFC2] py-14 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-60 mural-edge-fade"
-        >
-          <img
-            src={ART_SILK_DRAPE}
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 68% 82% at 50% 50%, rgba(244, 227, 215, 0.9) 0%, rgba(244, 227, 215, 0.52) 60%, rgba(244, 227, 215, 0.14) 100%)',
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden blush-silk-stage border-t border-[#E6CFC2] py-18 sm:py-20">
+        <SectionArtMural
+          src={ART_SILK_DRAPE}
+          tone="blush"
+          desktopOpacityClass="md:opacity-65"
+          mobileBottomRibbon={true}
+        />
         <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 text-center">
           <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14]">
             {lang === 'bn' ? 'আসন্ন কালেকশন ও গাইড' : 'Upcoming Hubs & Editorial Guides'}

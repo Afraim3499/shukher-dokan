@@ -23,6 +23,7 @@ import type { Language, Product, ProductCategory, SeoCollectionSlug } from '../t
 import { BrandLogo } from './BrandLogo';
 import { ProductCard } from './ProductCard';
 import { ResilientImage } from './ResilientImage';
+import { SectionArtMural } from './SectionArtMural';
 
 interface HomeViewProps {
   lang: Language;
@@ -52,63 +53,63 @@ const DESIRE_PATHWAYS: Array<{
   descEn: string;
   descBn: string;
 }> = [
-  {
-    num: '01',
-    category: 'last-longer',
-    collectionSlug: 'shilajit-honey-bangladesh',
-    image: '/src/assets/images/ritual_endurance_elixir.webp',
-    tagEn: 'For Him',
-    tagBn: 'পুরুষদের জন্য',
-    titleEn: 'Last Longer',
-    titleBn: 'দীর্ঘস্থায়ী মিলন',
-    shortEn: 'Last Longer',
-    shortBn: 'দীর্ঘস্থায়ী',
-    descEn: 'Calm control and real stamina—stay in rhythm without numbing a single touch.',
-    descBn: 'অসাড় ভাব ছাড়াই দীর্ঘস্থায়ী ছন্দ, অটুট শক্তি ও প্রশান্ত আত্মবিশ্বাস।',
-  },
-  {
-    num: '02',
-    category: 'her-craving',
-    collectionSlug: 'mood-chocolate-her-craving',
-    image: '/src/assets/images/ritual_her_craving_drops.webp',
-    tagEn: 'For Her',
-    tagBn: 'নারীদের জন্য',
-    titleEn: 'Spark Her Craving',
-    titleBn: 'তার গভীর আকাঙ্ক্ষা',
-    shortEn: 'Her Craving',
-    shortBn: 'তার আকাঙ্ক্ষা',
-    descEn: 'Rose, damiana & dark cacao that melt exhaustion and make her crave closeness.',
-    descBn: 'সারাদিনের ক্লান্তি মুছে তার মনে ও শরীরে জাগিয়ে তুলুন উষ্ণ তৃষ্ণা।',
-  },
-  {
-    num: '03',
-    category: 'foreplay-touch',
-    collectionSlug: 'foreplay-massage-oils',
-    image: '/src/assets/images/ritual_jasmine_elixir_silk.webp',
-    tagEn: 'Slow Touch',
-    tagBn: 'ধীর ফোরপ্লে',
-    titleEn: 'Foreplay & Touch',
-    titleBn: 'ফোরপ্লে ও চুম্বন',
-    shortEn: 'Foreplay Oils',
-    shortBn: 'ফোরপ্লে অয়েল',
-    descEn: 'Warming massage oils, edible rose-honey silk & Bengal night-jasmine.',
-    descBn: 'স্পর্শে গরম হওয়া ফোরপ্লে অয়েল, এডিবল হানি সিল্ক ও বেলি-চন্দনের সুবাস।',
-  },
-  {
-    num: '04',
-    category: 'fantasy-nights',
-    collectionSlug: 'couples-fantasy-gift-sets',
-    image: '/src/assets/images/ritual_fantasy_silk_kit.webp',
-    tagEn: 'Play Together',
-    tagBn: 'দুজনের ফ্যান্টাসি',
-    titleEn: 'Fantasy Play Kits',
-    titleBn: 'ফ্যান্টাসি নাইট সেট',
-    shortEn: 'Fantasy Kits',
-    shortBn: 'ফ্যান্টাসি কিট',
-    descEn: 'Crimson silk blindfolds, 42 Bangla/EN dare cards & full celebration boxes.',
-    descBn: 'ক্রিমসন সিল্ক ব্লাইন্ডফোল্ড, ৪২টি বাংলা-ইংরেজি ফ্যান্টাসি কার্ড ও গিফট বক্স।',
-  },
-];
+    {
+      num: '01',
+      category: 'last-longer',
+      collectionSlug: 'shilajit-honey-bangladesh',
+      image: '/src/assets/images/ritual_endurance_elixir.webp',
+      tagEn: 'For Him',
+      tagBn: 'পুরুষদের জন্য',
+      titleEn: 'Last Longer',
+      titleBn: 'দীর্ঘস্থায়ী মিলন',
+      shortEn: 'Last Longer',
+      shortBn: 'দীর্ঘস্থায়ী',
+      descEn: 'Calm control and real stamina—stay in rhythm without numbing a single touch.',
+      descBn: 'অসাড় ভাব ছাড়াই দীর্ঘস্থায়ী ছন্দ, অটুট শক্তি ও প্রশান্ত আত্মবিশ্বাস।',
+    },
+    {
+      num: '02',
+      category: 'her-craving',
+      collectionSlug: 'mood-chocolate-her-craving',
+      image: '/src/assets/images/ritual_her_craving_drops.webp',
+      tagEn: 'For Her',
+      tagBn: 'নারীদের জন্য',
+      titleEn: 'Spark Her Craving',
+      titleBn: 'তার গভীর আকাঙ্ক্ষা',
+      shortEn: 'Her Craving',
+      shortBn: 'তার আকাঙ্ক্ষা',
+      descEn: 'Rose, damiana & dark cacao that melt exhaustion and make her crave closeness.',
+      descBn: 'সারাদিনের ক্লান্তি মুছে তার মনে ও শরীরে জাগিয়ে তুলুন উষ্ণ তৃষ্ণা।',
+    },
+    {
+      num: '03',
+      category: 'foreplay-touch',
+      collectionSlug: 'foreplay-massage-oils',
+      image: '/src/assets/images/ritual_jasmine_elixir_silk.webp',
+      tagEn: 'Slow Touch',
+      tagBn: 'ধীর ফোরপ্লে',
+      titleEn: 'Foreplay & Touch',
+      titleBn: 'ফোরপ্লে ও চুম্বন',
+      shortEn: 'Foreplay Oils',
+      shortBn: 'ফোরপ্লে অয়েল',
+      descEn: 'Warming massage oils, edible rose-honey silk & Bengal night-jasmine.',
+      descBn: 'স্পর্শে গরম হওয়া ফোরপ্লে অয়েল, এডিবল হানি সিল্ক ও বেলি-চন্দনের সুবাস।',
+    },
+    {
+      num: '04',
+      category: 'fantasy-nights',
+      collectionSlug: 'couples-fantasy-gift-sets',
+      image: '/src/assets/images/ritual_fantasy_silk_kit.webp',
+      tagEn: 'Play Together',
+      tagBn: 'দুজনের ফ্যান্টাসি',
+      titleEn: 'Fantasy Play Kits',
+      titleBn: 'ফ্যান্টাসি নাইট সেট',
+      shortEn: 'Fantasy Kits',
+      shortBn: 'ফ্যান্টাসি কিট',
+      descEn: 'Crimson silk blindfolds, 42 Bangla/EN dare cards & full celebration boxes.',
+      descBn: 'ক্রিমসন সিল্ক ব্লাইন্ডফোল্ড, ৪২টি বাংলা-ইংরেজি ফ্যান্টাসি কার্ড ও গিফট বক্স।',
+    },
+  ];
 
 export function HomeView({
   lang,
@@ -232,30 +233,13 @@ export function HomeView({
       </section>
 
       {/* BEAT 2: GALLERY-GRADE ABSTRACT LOVERS POSITIONS ART MANIFESTO */}
-      <section className="relative overflow-hidden py-20 sm:py-28 lg:py-36 bg-[#FBF2EA]">
-        {/* Bespoke Continuous-Line Lovers & Positions Mural seamlessly framing left & right */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none mural-edge-fade"
-        >
-          <img
-            src={ART_POSITIONS_MANIFESTO}
-            alt=""
-            width={1100}
-            height={614}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-center opacity-55 sm:opacity-75 lg:opacity-85"
-          />
-          {/* Soft luminous champagne halo in center so bold manifesto typography stays crystal sharp */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 56% 72% at 50% 50%, rgba(251, 242, 234, 0.92) 0%, rgba(251, 242, 234, 0.65) 55%, rgba(251, 242, 234, 0.12) 100%)',
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden py-24 sm:py-28 lg:py-36 bg-[#FBF2EA]">
+        <SectionArtMural
+          src={ART_POSITIONS_MANIFESTO}
+          tone="champagne"
+          desktopOpacityClass="md:opacity-85"
+          mobileBottomRibbon={false}
+        />
 
         <div className="relative z-10 max-w-[820px] mx-auto px-5 sm:px-8 text-center">
           <div className="flex flex-col items-center gap-3 mb-7">
@@ -283,46 +267,52 @@ export function HomeView({
               : 'Where he feels calm staying power, she feels deeply desired and alive, and every fantasy feels natural, playful, and completely yours.'}
           </p>
 
-          {/* Crisp 3-Pillar Pleasure Rhythm */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-semibold text-[#B31E43]">
-            <span>{lang === 'bn' ? 'আরও দীর্ঘক্ষণ' : 'Last Longer'}</span>
-            <span aria-hidden="true" className="text-[#8A4F14]">
+          {/* Crisp 3-Pillar Pleasure Rhythm (Clean pills on mobile, no dangling separator) */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5 sm:gap-x-7 sm:gap-y-3 text-[13.5px] sm:text-[15px] font-semibold text-[#B31E43]">
+            <span className="px-3.5 py-1.5 sm:p-0 rounded-full bg-[#FFF9F4]/85 sm:bg-transparent border border-[#E6CFC2] sm:border-0">
+              {lang === 'bn' ? 'আরও দীর্ঘক্ষণ' : 'Last Longer'}
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-[#8A4F14]">
               ✦
             </span>
-            <span>{lang === 'bn' ? 'আরও গভীর তৃষ্ণা' : 'Crave Deeper'}</span>
-            <span aria-hidden="true" className="text-[#8A4F14]">
+            <span className="px-3.5 py-1.5 sm:p-0 rounded-full bg-[#FFF9F4]/85 sm:bg-transparent border border-[#E6CFC2] sm:border-0">
+              {lang === 'bn' ? 'আরও গভীর তৃষ্ণা' : 'Crave Deeper'}
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-[#8A4F14]">
               ✦
             </span>
-            <span>{lang === 'bn' ? 'মন খুলে ফ্যান্টাসি' : 'Play Freely'}</span>
+            <span className="px-3.5 py-1.5 sm:p-0 rounded-full bg-[#FFF9F4]/85 sm:bg-transparent border border-[#E6CFC2] sm:border-0">
+              {lang === 'bn' ? 'মন খুলে ফ্যান্টাসি' : 'Play Freely'}
+            </span>
           </div>
         </div>
       </section>
 
       {/* BEAT 3: CHAPTER 01 — FOUR JOYFUL DESIRE PATHWAYS */}
-      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-12">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5 mb-8 sm:mb-12">
           <div className="max-w-2xl">
             <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#8A4F14] mb-2.5">
               {t.pathwaysKicker}
             </p>
-            <h2 className="font-editorial text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-[#421422]">
+            <h2 className="font-editorial text-[30px] sm:text-[42px] lg:text-[46px] font-bold text-[#421422]">
               {t.pathwaysHeading}
             </h2>
           </div>
-          <p className="text-[15.5px] font-medium text-[#683B49] max-w-md leading-relaxed">
+          <p className="text-[15px] sm:text-[15.5px] font-medium text-[#5D303E] max-w-md leading-relaxed">
             {t.pathwaysSub}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-7 lg:gap-8">
           {DESIRE_PATHWAYS.map((pathway) => (
             <button
               key={pathway.category}
               type="button"
               onClick={() => onNavigateCollection(pathway.collectionSlug)}
-              className="group text-left flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B31E43] rounded-[24px]"
+              className="group text-left flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B31E43] rounded-[20px] sm:rounded-[24px]"
             >
-              <div className="relative aspect-[3/4] w-full rounded-[24px] overflow-hidden bg-[#F4E3D7] border border-[#E6CFC2] shadow-[0_18px_40px_-24px_rgba(130,48,70,0.28)]">
+              <div className="relative aspect-[3/4] w-full rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#F4E3D7] border border-[#E6CFC2] shadow-[0_18px_40px_-24px_rgba(130,48,70,0.28)]">
                 <ResilientImage
                   src={pathway.image}
                   alt=""
@@ -332,22 +322,22 @@ export function HomeView({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#421422]/45 via-[#421422]/12 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#421422]/45 via-[#421422]/12 to-transparent"
                 />
-                <span className="absolute top-4 left-4 w-9 h-9 rounded-full bg-[#FFF9F4]/92 backdrop-blur-sm inline-flex items-center justify-center text-xs font-bold text-[#421422] tabular-nums">
+                <span className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F4]/92 backdrop-blur-sm inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#421422] tabular-nums">
                   {pathway.num}
                 </span>
-                <span className="absolute bottom-4 left-4 inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFF9F4]/95 backdrop-blur-sm text-[12.5px] font-bold text-[#B31E43]">
+                <span className="absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 inline-flex items-center px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#FFF9F4]/95 backdrop-blur-sm text-[11px] sm:text-[12.5px] font-bold text-[#B31E43]">
                   {lang === 'bn' ? pathway.tagBn : pathway.tagEn}
                 </span>
               </div>
 
-              <div className="pt-4 px-1">
-                <h3 className="font-editorial text-[24px] font-bold text-[#421422] group-hover:text-[#B31E43] transition-colors flex items-center justify-between gap-2">
-                  <span>{lang === 'bn' ? pathway.titleBn : pathway.titleEn}</span>
-                  <ArrowRight className="w-4 h-4 text-[#8A4F14] transition-transform group-hover:translate-x-1 shrink-0" />
+              <div className="pt-3 sm:pt-4 px-0.5 sm:px-1">
+                <h3 className="font-editorial text-[18px] sm:text-[24px] font-bold text-[#421422] group-hover:text-[#B31E43] transition-colors flex items-center justify-between gap-1.5">
+                  <span className="leading-snug">{lang === 'bn' ? pathway.titleBn : pathway.titleEn}</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8A4F14] transition-transform group-hover:translate-x-1 shrink-0" />
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#683B49]">
+                <p className="mt-1 sm:mt-2 text-[13px] sm:text-[15px] leading-relaxed text-[#5D303E] line-clamp-2 sm:line-clamp-none">
                   {lang === 'bn' ? pathway.descBn : pathway.descEn}
                 </p>
               </div>
@@ -556,22 +546,14 @@ export function HomeView({
       {/* BEAT 7: CHAPTER 04 — INTERACTIVE NIGHT STYLIST OVER BOTANICAL EMBRACE ART MURAL */}
       <section
         id="joy-matchmaker"
-        className="relative overflow-hidden bg-[#FBF2EA] py-16 sm:py-24"
+        className="relative overflow-hidden bg-[#FBF2EA] py-20 sm:py-24"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-60 mural-edge-fade"
-        >
-          <img
-            src={ART_BOTANICAL_EMBRACE}
-            alt=""
-            width={1100}
-            height={614}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
+        <SectionArtMural
+          src={ART_BOTANICAL_EMBRACE}
+          tone="champagne"
+          desktopOpacityClass="md:opacity-65"
+          mobileBottomRibbon={true}
+        />
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-10">
@@ -595,11 +577,10 @@ export function HomeView({
                     key={option.id}
                     type="button"
                     onClick={() => setSelectedMoodId(option.id)}
-                    className={`w-full text-left rounded-2xl p-5 border transition-all ${
-                      isActive
-                        ? 'bg-[#FFF9F4] border-[#B31E43]/55 shadow-[0_18px_40px_-22px_rgba(179,30,67,0.32)]'
-                        : 'bg-[#FFF9F4]/78 border-[#E6CFC2] hover:bg-[#FFF9F4] hover:border-[#D4AC98]'
-                    }`}
+                    className={`w-full text-left rounded-2xl p-5 border transition-all ${isActive
+                      ? 'bg-[#FFF9F4] border-[#B31E43]/55 shadow-[0_18px_40px_-22px_rgba(179,30,67,0.32)]'
+                      : 'bg-[#FFF9F4]/78 border-[#E6CFC2] hover:bg-[#FFF9F4] hover:border-[#D4AC98]'
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
@@ -625,92 +606,92 @@ export function HomeView({
                 key={activeMood.id}
                 className="satin-card rounded-[28px] p-6 sm:p-9 transition-opacity duration-200"
               >
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E6CFC2]">
-                    <div>
-                      <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
-                        {lang === 'bn' ? 'আপনাদের জন্য সেরা জুটি' : 'Recommended Tonight Pairing'}
-                      </p>
-                      <h3 className="font-editorial text-[26px] sm:text-[32px] font-bold text-[#421422] mt-1">
-                        {lang === 'bn' ? activeMood.titleBn : activeMood.titleEn}
-                      </h3>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onExploreShop(activeMood.category)}
-                      className="text-[14px] font-semibold text-[#B31E43] hover:underline inline-flex items-center gap-1"
-                    >
-                      <span>{getCategoryLabel(activeMood.category, lang)}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E6CFC2]">
+                  <div>
+                    <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
+                      {lang === 'bn' ? 'আপনাদের জন্য সেরা জুটি' : 'Recommended Tonight Pairing'}
+                    </p>
+                    <h3 className="font-editorial text-[26px] sm:text-[32px] font-bold text-[#421422] mt-1">
+                      {lang === 'bn' ? activeMood.titleBn : activeMood.titleEn}
+                    </h3>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onExploreShop(activeMood.category)}
+                    className="text-[14px] font-semibold text-[#B31E43] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>{getCategoryLabel(activeMood.category, lang)}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
 
-                  <p className="mt-4 text-[15.5px] leading-relaxed text-[#5D303E]">
-                    {lang === 'bn' ? activeMood.ritualNoteBn : activeMood.ritualNoteEn}
-                  </p>
+                <p className="mt-4 text-[15.5px] leading-relaxed text-[#5D303E]">
+                  {lang === 'bn' ? activeMood.ritualNoteBn : activeMood.ritualNoteEn}
+                </p>
 
-                  {matchedPair.length > 0 && (
-                    <>
-                      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {matchedPair.map((item) => (
-                          <div
-                            key={item.id}
-                            className="rounded-2xl bg-[#FBF2EA] border border-[#E6CFC2] p-4 flex gap-4 items-center hover:border-[#B9722A] transition-colors"
+                {matchedPair.length > 0 && (
+                  <>
+                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {matchedPair.map((item) => (
+                        <div
+                          key={item.id}
+                          className="rounded-2xl bg-[#FBF2EA] border border-[#E6CFC2] p-4 flex gap-4 items-center hover:border-[#B9722A] transition-colors"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onSelectProduct(item)}
+                            className="w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-[#E6CFC2] bg-[#F4E3D7]"
                           >
+                            <ResilientImage
+                              src={item.imageUrl}
+                              alt={item.name}
+                              className="sensual-media w-full h-full object-cover"
+                            />
+                          </button>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[12px] text-[#8A4F14] font-semibold truncate">
+                              {lang === 'bn' ? item.moodTagBn : item.moodTagEn}
+                            </p>
                             <button
                               type="button"
                               onClick={() => onSelectProduct(item)}
-                              className="w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-[#E6CFC2] bg-[#F4E3D7]"
+                              className="text-left block mt-0.5"
                             >
-                              <ResilientImage
-                                src={item.imageUrl}
-                                alt={item.name}
-                                className="sensual-media w-full h-full object-cover"
-                              />
+                              <h4 className="en-title text-[21px] text-[#421422] hover:text-[#B31E43] transition-colors">
+                                {item.name}
+                              </h4>
                             </button>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-[12px] text-[#8A4F14] font-semibold truncate">
-                                {lang === 'bn' ? item.moodTagBn : item.moodTagEn}
-                              </p>
-                              <button
-                                type="button"
-                                onClick={() => onSelectProduct(item)}
-                                className="text-left block mt-0.5"
-                              >
-                                <h4 className="en-title text-[21px] text-[#421422] hover:text-[#B31E43] transition-colors">
-                                  {item.name}
-                                </h4>
-                              </button>
-                              <p className="mt-1 text-[16px] font-bold text-[#B31E43] tabular-nums">
-                                {formatBDT(item.price)}
-                              </p>
-                            </div>
+                            <p className="mt-1 text-[16px] font-bold text-[#B31E43] tabular-nums">
+                              {formatBDT(item.price)}
+                            </p>
                           </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-7 pt-5 border-t border-[#E6CFC2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <p className="text-[13.5px] font-semibold text-[#236348]">
-                            {lang === 'bn'
-                              ? 'একসাথে নিলে সারাদেশে ফ্রি প্লেইন ডেলিভারি!'
-                              : 'Together they unlock FREE plain nationwide delivery!'}
-                          </p>
-                          <p className="text-[26px] font-bold text-[#B31E43] tabular-nums mt-0.5">
-                            {formatBDT(pairTotal)}
-                          </p>
                         </div>
+                      ))}
+                    </div>
 
-                        <button
-                          type="button"
-                          onClick={() => onAddPair(matchedPair)}
-                          className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#B31E43] hover:bg-[#921636] text-[#FFF9F4] text-[15px] font-semibold transition-colors min-h-[50px] whitespace-nowrap shadow-[0_12px_28px_-10px_rgba(179,30,67,0.5)]"
-                        >
-                          <Sparkles className="w-4 h-4 shrink-0" />
-                          <span>{t.matchmakerAddPair}</span>
-                        </button>
+                    <div className="mt-7 pt-5 border-t border-[#E6CFC2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <p className="text-[13.5px] font-semibold text-[#236348]">
+                          {lang === 'bn'
+                            ? 'একসাথে নিলে সারাদেশে ফ্রি প্লেইন ডেলিভারি!'
+                            : 'Together they unlock FREE plain nationwide delivery!'}
+                        </p>
+                        <p className="text-[26px] font-bold text-[#B31E43] tabular-nums mt-0.5">
+                          {formatBDT(pairTotal)}
+                        </p>
                       </div>
-                    </>
-                  )}
+
+                      <button
+                        type="button"
+                        onClick={() => onAddPair(matchedPair)}
+                        className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#B31E43] hover:bg-[#921636] text-[#FFF9F4] text-[15px] font-semibold transition-colors min-h-[50px] whitespace-nowrap shadow-[0_12px_28px_-10px_rgba(179,30,67,0.5)]"
+                      >
+                        <Sparkles className="w-4 h-4 shrink-0" />
+                        <span>{t.matchmakerAddPair}</span>
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -718,28 +699,13 @@ export function HomeView({
       </section>
 
       {/* BEAT 8: UPCOMING EXPANSION PREVIEW OVER SILK DRAPE ABSTRACT MURAL */}
-      <section className="relative overflow-hidden blush-silk-stage border-y border-[#E6CFC2] py-16 sm:py-22">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none opacity-65 mural-edge-fade"
-        >
-          <img
-            src={ART_SILK_DRAPE}
-            alt=""
-            width={1100}
-            height={614}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 68% 82% at 50% 50%, rgba(244, 227, 215, 0.88) 0%, rgba(244, 227, 215, 0.5) 60%, rgba(244, 227, 215, 0.12) 100%)',
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden blush-silk-stage border-y border-[#E6CFC2] py-20 sm:py-22">
+        <SectionArtMural
+          src={ART_SILK_DRAPE}
+          tone="blush"
+          desktopOpacityClass="md:opacity-70"
+          mobileBottomRibbon={true}
+        />
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-10">
