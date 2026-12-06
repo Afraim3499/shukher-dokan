@@ -55,7 +55,17 @@ export function Footer({
                 className="inline-flex items-center gap-2 rounded-full border border-[#D9B9A6] bg-[#FFF9F4] px-3.5 py-1.5 text-[13px] font-bold text-[#421422] transition-colors hover:border-[#B31E43] hover:text-[#B31E43]"
               >
                 <span aria-hidden="true">f</span>
-                <span>{lang === 'bn' ? 'অফিশিয়াল ফেসবুক পেজ' : 'Official Facebook (@shukherdokan)'}</span>
+                <span>{lang === 'bn' ? 'ফেসবুক' : 'Facebook'}</span>
+              </a>
+              <a
+                href="https://www.instagram.com/shukher_dokan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Shukher Dokan on Instagram"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D9B9A6] bg-[#FFF9F4] px-3.5 py-1.5 text-[13px] font-bold text-[#421422] transition-colors hover:border-[#B31E43] hover:text-[#B31E43]"
+              >
+                <span aria-hidden="true">◎</span>
+                <span>{lang === 'bn' ? 'ইনস্টাগ্রাম (@shukher_dokan)' : 'Instagram (@shukher_dokan)'}</span>
               </a>
             </div>
           </div>
