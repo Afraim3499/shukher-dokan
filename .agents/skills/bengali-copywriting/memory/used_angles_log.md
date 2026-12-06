@@ -20,6 +20,12 @@
   - `Cold feet under quilt in winter` (Used in Moment #6)
   - `Wedding/Basor-ghor plain box gift` (Used in Moment #7)
   - `Payday bills paid -> treat partner` (Used in Moment #8)
+  - `Bedside lamp turning on != day's stress over (FB Pinned Welcome Post)` (Used in FB Page Setup Kit)
+  - `Dhaka has shops for everything except private couple joy (Week 1 Post 01 Brand Arrival)`
+  - `December midnight debate: Fan aste vs bondho (Week 1 Post 02 Winter Couple Battle)`
+  - `Do Not Disturb 10pm-7am toggle vs partner eye contact (Week 1 Post 03 Digital Pause)`
+  - `Calling bell + Lifestyle Gift plain box outside vs crimson ribbon inside (Week 1 Post 04 Privacy Tease)`
+  - `7pm closing the laptop lid into slow evening warmth (Week 1 Post 05 Countdown)`
 
 ## Fresh Untapped Life Domains Ready Next
 - Tech/Phone micro-habits (*unread blue ticks, Do Not Disturb mode, charger cable tug-of-war, 6:30am snooze button*)

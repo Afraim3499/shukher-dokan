@@ -46,6 +46,18 @@ export function Footer({
             <p className="mt-4 text-[13.5px] font-bold text-[#8A4F14] tabular-nums">
               bKash / Nagad: {settings?.bkashNumber || '01711-000000'} · Dhaka, Bangladesh
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <a
+                href="https://www.facebook.com/shukherdokan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Shukher Dokan on Facebook"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D9B9A6] bg-[#FFF9F4] px-3.5 py-1.5 text-[13px] font-bold text-[#421422] transition-colors hover:border-[#B31E43] hover:text-[#B31E43]"
+              >
+                <span aria-hidden="true">f</span>
+                <span>{lang === 'bn' ? 'অফিশিয়াল ফেসবুক পেজ' : 'Official Facebook (@shukherdokan)'}</span>
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-3 space-y-3">

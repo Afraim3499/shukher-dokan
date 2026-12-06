@@ -307,9 +307,9 @@ export function renderSeoHtml(
   const catalog = products.length > 0 ? products : SEED_PRODUCTS;
 
   let title =
-    'Shukher Dokan (সুখের দোকান) — Pure Shilajit Honey, Mood Chocolates & Joyful Intimacy Boutique BD';
+    'Shukher Dokan (সুখের দোকান) — Pure Shilajit Resin, Couple Mood Chocolate & Edible Warming Oil BD';
   let description =
-    'সুখের দোকান (Shukher Dokan) — বাংলাদেশে খাঁটি হিমালয়ান শিলাজিৎ মধু, কাপল মুড চকলেট, নন-নাম্বিং দীর্ঘস্থায়ী ড্রপস, ওয়ার্মিং ফোরপ্লে অয়েল ও সিল্ক ফ্যান্টাসি বক্স। ১০০% প্লেইন বক্সে ক্যাশ অন ডেলিভারি।';
+    'সুখের দোকান (Shukher Dokan) — বাংলাদেশে খাঁটি ৩০ গ্রাম হিমালয়ান শিলাজিৎ রেজিন (৳১,৮৫০), ৭২% ডার্ক মুড চকলেট (৳১,৩৫০), ৫০ মিলি এডিবল ওয়ার্মিং অয়েল (৳১,৪৯০) ও ৪২টি বাংলা ডেয়ার কার্ড বক্স। ১০০% প্লেইন বক্সে ক্যাশ অন ডেলিভারি।';
   let canonicalPath = '/';
   let ogImage = `${baseUrl}/og-share.jpg`;
   let ogType = 'website';
@@ -322,6 +322,7 @@ export function renderSeoHtml(
       alternateName: 'সুখের দোকান',
       url: baseUrl,
       logo: `${baseUrl}/src/assets/brand/logo_full.webp`,
+      sameAs: ['https://www.facebook.com/shukherdokan/'],
       areaServed: { '@type': 'Country', name: 'Bangladesh' },
     },
     {
@@ -344,6 +345,7 @@ export function renderSeoHtml(
       alternateName: 'সুখের দোকান',
       url: baseUrl,
       image: `${baseUrl}/og-share.jpg`,
+      sameAs: ['https://www.facebook.com/shukherdokan/'],
       priceRange: '৳৳',
       currenciesAccepted: 'BDT',
       paymentAccepted: 'Cash on Delivery, bKash, Nagad',
