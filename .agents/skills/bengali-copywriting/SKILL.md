@@ -17,8 +17,10 @@ Every piece of copy written for **Shukher Dokan** must rival **Grey Dhaka, Asiat
 
 ---
 
-## Reference Library (Load On Demand Based on Task)
+## Reference Library & Freshness Memory (Load On Demand)
 
+- **ANTI-REPETITION LEDGER (READ FIRST ON EVERY TASK!):**
+  Read [`memory/used_angles_log.md`](./memory/used_angles_log.md) before drafting—and append newly shipped angles after—so we **never** recycle a hook, metaphor, or scenario.
 - **Word choice, natural Dhaka *Choltibhasha*, sensory metaphors & punctuation rhythm:**
   Read [`references/bengali_literary_and_sensory_lexicon.md`](./references/bengali_literary_and_sensory_lexicon.md)
 - **Exact templates from Durex, Wild Stone, Dairy Milk, Manforce, AXE + Schwartz/Sugarman/Ogilvy/Halbert books:**
@@ -49,6 +51,28 @@ Every piece of copy written for **Shukher Dokan** must rival **Grey Dhaka, Asiat
 5. **Lens 5 · The Schwartz / Ogilvy Skeptic-Killer:** Open with a blunt damaging admission (*"হ্যাঁ, অনলাইনে ৪৫০ টাকাতেও শিলাজিৎ পাওয়া যায়—কিন্তু..."*) followed by undeniable visual proof and sharp price anchoring.
 
 **Synthesis Rule:** Kill the predictable ideas. Fuse the **sharpest hook** from Lens 1/2/3 with the **conversion engine** of Lens 4/5.
+
+---
+
+## 2B. The Zero-Recycle Law & 10-Domain World-Collision Generator *(Infinite Freshness!)*
+
+**STRICT ANTI-REPETITION RULE:**
+- Every example line inside `SKILL.md` and `references/` is **ILLUSTRATIVE ONLY — RETIRED FROM PRODUCTION**. Never copy, slightly tweak, or recycle an example line or a previously logged hook from `memory/used_angles_log.md`.
+- Never reuse the same opening word, metaphor, or life setting across consecutive ads or posts.
+- Ban tired filler adjectives (`অসাধারণ, প্রিমিয়াম, দারুণ, সেরা, নিখুঁত`)—replace with a concrete visual or physical detail every single time.
+
+**How to Invent Brand-New Ideas Every Single Time (10-Domain Collision):**
+Pick **ONE untapped life domain** (rotating away from whatever was used last in `memory/used_angles_log.md`) and collide it with our product:
+1. **Couple Micro-Battles & Makeup** *(AC at 18°C vs 26°C, blanket theft, silent sulking turned into laughter)*
+2. **Phone & Digital Habits** *(Do Not Disturb switch, airplane mode, blue ticks, snoozing the 7am alarm)*
+3. **Dhaka Food & Midnight Cravings** *(last piece of dessert, rooftop midnight cha, skipping crowded restaurants)*
+4. **Work & Laptop Escape** *(closing the Zoom tab, Slack muted, shifting from "boss mode" to "husband/wife mode")*
+5. **Household & Stealth Reality** *(quiet tiptoeing, doorbell ringing, hiding the crimson box from nosy guests)*
+6. **Sensory Everyday Objects** *(warm ceramic mug, dim bedside lamp, soft rain on balcony grill, silk ribbon)*
+7. **Weather & Micro-Seasons** *(pre-storm Kalboishakhi breeze, December fog on terrace, humid afternoon shower)*
+8. **Bangla Music, Cinema & Literature Echoes** *(old melody hummed in the kitchen, monsoon poetry rhythm)*
+9. **Sports & Friendly Competition** *(overtime, extra innings, playful couple bets & scorekeeping)*
+10. **Weekend Getaways & Staycations** *(packed overnight bag, Cox's Bazar balcony, Sylhet tea-garden mist)*
 
 ---
 
@@ -115,3 +139,4 @@ Silently grade your draft before showing it to the user. **If total < 90/100, re
 3. **Creative Surprise / Metaphor (0–20):** Does it contain at least **2 Creativity Multipliers** (contrast, sensory synesthesia, unfinished wink, cultural hijack, or partner-DM trigger) instead of bland adjectives?
 4. **Proof, Privacy & Conversion Pull (0–20):** Does it soothe the *darowan*/family fear, show specific proof/value, and close with frictionless COD/bundle motivation?
 5. **Meta Zero-Ban & Legal Integrity (0–20):** 100% free of banned triggers and false store-certification claims?
+6. **Mandatory Freshness Deduction (`-25 pts` Penalty):** Immediately subtract 25 points (forcing a full rewrite!) if the opening hook, scenario, or metaphor repeats ANY retired item in `memory/used_angles_log.md` or `references/`. After delivering approved new copy, log its angle into `memory/used_angles_log.md`.

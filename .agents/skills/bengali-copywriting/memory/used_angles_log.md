@@ -1,0 +1,30 @@
+# Shukher Dokan — Used Angles & Phrases Freshness Ledger (DO NOT REPEAT!)
+
+> **MANDATORY RULE FOR THE AGENT:**
+> 1. **READ this log BEFORE writing any new Shukher Dokan copy.**
+> 2. **NEVER reuse** any hook, metaphor, scenario, or punchline logged below (or any illustrative example inside `references/`).
+> 3. **APPEND** every newly shipped campaign/post angle here right after generating it so Shukher Dokan stays 100% fresh forever.
+
+---
+
+## Already Used Angles & Retired Metaphors (From Launch Pack)
+- **Retired Hooks / Scenarios:**
+  - `Dhaka office + traffic exhaustion at 10pm on sofa` (Used in Ad 01 & Ad 02)
+  - `৳450 fake Daraz Shilajit sand/burnt-sugar comparison` (Used in Ad 01 — rotate mechanism proof next time instead of repeating the same opening line!)
+  - `Friday dinner + Netflix + two phones scrolling` (Used in Ad 04)
+  - `Sudden rain + traffic jam + 5% phone battery` (Used in Moment #1)
+  - `Load-shedding darkness` (Used in Moment #2)
+  - `Cricket T20 vs long innings ("লম্বা ইনিংস")` (Used in Moment #3)
+  - `Thursday night 9pm = best day of week` (Used in Moment #4)
+  - `2 hours stuck in traffic vs rushing romance` (Used in Moment #5)
+  - `Cold feet under quilt in winter` (Used in Moment #6)
+  - `Wedding/Basor-ghor plain box gift` (Used in Moment #7)
+  - `Payday bills paid -> treat partner` (Used in Moment #8)
+
+## Fresh Untapped Life Domains Ready Next
+- Tech/Phone micro-habits (*unread blue ticks, Do Not Disturb mode, charger cable tug-of-war, 6:30am snooze button*)
+- Dhaka food & tea rituals (*2am kacchi/tea craving, sharing last bite, evening rooftop cha*)
+- Couple micro-fights & sweet makeup (*stealing the blanket, AC temperature battle 18°C vs 26°C, "nothing is wrong" mood*)
+- Classic Bangla music/cinema echoes (*midnight radio, old Bangla romantic lyrics reimagined cleanly*)
+- Travel & staycation (*Cox's Bazar balcony, Sylhet resort rain, weekend road trip*)
+- Corporate/WFH comedy (*closing the laptop lid at 7pm, "one last email" vs real life*)
