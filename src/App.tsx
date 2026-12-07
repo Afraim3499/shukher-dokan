@@ -43,6 +43,7 @@ const WebsiteCrmView = lazy(() =>
 import { getJournalBySlug } from './data/journalArticles';
 import { isValidLegalSlug, LEGAL_PAGES, type LegalPageSlug } from './data/legalPolicies';
 import { isValidCollectionSlug, SEO_COLLECTIONS } from './data/seoCollections';
+import { captureInitialAttribution } from './lib/attribution';
 import {
   trackMetaAddToCart,
   trackMetaPageView,
@@ -166,7 +167,46 @@ export default function App() {
   const [trackPrefill, setTrackPrefill] = useState<{ code: string; phone: string } | null>(
     null
   );
+  const [restoredDraftToken, setRestoredDraftToken] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState('');
+
+  // Capture UTM/fbclid attribution, ?code= auto-coupon, and ?restore= abandoned bag token on boot
+  useEffect(() => {
+    const { autoCouponCode, restoreDraftToken } = captureInitialAttribution();
+    if (autoCouponCode) {
+      triggerToast(
+        lang === 'bn'
+          ? `প্রোমো কোড ${autoCouponCode} চেকআউটে প্রস্তুত আছে`
+          : `Promo code ${autoCouponCode} ready at checkout`
+      );
+    }
+    if (restoreDraftToken) {
+      fetch(`/api/checkout/draft/${encodeURIComponent(restoreDraftToken)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.cart && Array.isArray(data.cart) && data.cart.length > 0) {
+            setCart(
+              data.cart.map((c: { productId: number; quantity: number }) => ({
+                productId: Number(c.productId),
+                quantity: Math.max(1, Number(c.quantity || 1)),
+              }))
+            );
+            setRestoredDraftToken(data.draftToken || restoreDraftToken);
+            setDrawerInitialStep('checkout');
+            setDrawerOpen(true);
+            triggerToast(
+              lang === 'bn'
+                ? 'আপনার সংরক্ষিত ব্যাগটি প্রস্তুত আছে!'
+                : 'Your saved bag has been restored!'
+            );
+          }
+        })
+        .catch(() => {
+          // Ignore invalid restore token
+        });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Quick "/" keyboard shortcut to open global search
   useEffect(() => {
@@ -779,6 +819,7 @@ export default function App() {
             onExploreShop={() => navigateTo('shop', 'all')}
             onOrderCreated={handleOrderCreated}
             onTrackOrder={handleTrackFromConfirmation}
+            restoredDraftToken={restoredDraftToken}
           />
         </Suspense>
       )}

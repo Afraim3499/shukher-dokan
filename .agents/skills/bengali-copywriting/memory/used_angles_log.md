@@ -29,6 +29,7 @@
   - `Working wife 9am office + cooking family dinner -> 11:15 PM mental exhaustion -> quiet "sit down, tonight is yours" + Bite Me Slowly Mood Dark Chocolate (Reel 01A Symbolic Cinema & Reel 01B 2.5D Editorial Film)`
   - `Same Bed, Two Worlds ("একই বিছানা, দুই পৃথিবী"): Both modern Dhaka partners equally exhausted from work -> backs turned scrolling cold blue phones in bed -> phone flipped face-down + golden lamp + Bite Me Slowly Mood Chocolate bringing them back into one world (Story 1 Film)`
   - `December winter night 11:40 PM: too cold under blanket to turn off light ("পাশে শুয়েও মেসেজ দিচ্ছো কেন?" -> "তুমি লাইটটা অফ করে আসো না প্লিজ") -> "সমাধান একটাই… একটুখানি উষ্ণতা" -> "কীভাবে?" -> "ওহ আচ্ছা!! জানো না, তাই না???" + blushing hesitation typing vanished unsent -> 🙈❤️ pure-brand luxury chat Reel (Reel #05 — শীতের রাত ১১:৪০)`
+  - `Sensual Science Carousel #01 ("কাছে আসার বিজ্ঞান · ০১"): Lights off 20-second pre-sleep embrace ("আলো নিভে গেলে, ওকে ২০ সেকেন্ড বুকে টেনে নিন… ঠিক তখন শরীরে কী ঘটে, জানেন?") -> UNC Oxytocin ↑ + Nature Human Behaviour 2024 Cortisol ↓ + Dr. Wendy Troxel 20-60s safe-mode nuance -> "আজ আলো নিভলে, পিঠ ফিরিয়ে শোবেন না যেন…" pure-brand 4-slide 1080x1350 carousel`
 
 ## Fresh Untapped Life Domains Ready Next
 - Tech/Phone micro-habits (*unread blue ticks, Do Not Disturb mode, charger cable tug-of-war, 6:30am snooze button*)

@@ -7,6 +7,7 @@ import {
   UPCOMING_COLLECTION_SLUGS,
 } from '../data/seoCollections';
 import { formatBDT } from '../i18n/translations';
+import { trackMetaSearch } from '../lib/metaPixel';
 import type { Language, Product, SeoCollectionSlug } from '../types/store';
 import { ResilientImage } from './ResilientImage';
 
@@ -51,6 +52,14 @@ export function SearchOverlay({
   }, [open, onClose]);
 
   const q = query.trim().toLowerCase();
+
+  useEffect(() => {
+    if (!open || q.length < 2) return;
+    const timer = setTimeout(() => {
+      trackMetaSearch(q);
+    }, 750);
+    return () => clearTimeout(timer);
+  }, [open, q]);
 
   const matchedProducts = useMemo(() => {
     if (!q) return products.slice(0, 4);

@@ -28,6 +28,7 @@ import {
   parseHighlights,
   type Language,
   type Product,
+  type ProductReview,
 } from '../types/store';
 import { ProductCard } from './ProductCard';
 import { ResilientImage } from './ResilientImage';
@@ -91,6 +92,70 @@ export function ProductDetailView({
   const [activeTab, setActiveTab] = useState<'overview' | 'ingredients' | 'delivery'>('overview');
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [plainBoxOpen, setPlainBoxOpen] = useState(false);
+  const [liveReviews, setLiveReviews] = useState<ProductReview[]>([]);
+  const [reviewFormOpen, setReviewFormOpen] = useState(false);
+  const [revAlias, setRevAlias] = useState('');
+  const [revRating, setRevRating] = useState(5);
+  const [revBody, setRevBody] = useState('');
+  const [revOrderCode, setRevOrderCode] = useState('');
+  const [revPhone, setRevPhone] = useState('');
+  const [revSubmitting, setRevSubmitting] = useState(false);
+  const [revNotice, setRevNotice] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/products/${encodeURIComponent(product.slug)}/reviews`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data) => {
+        if (active && Array.isArray(data)) setLiveReviews(data);
+      })
+      .catch(() => {
+        // Ignore review fetch error
+      });
+    return () => {
+      active = false;
+    };
+  }, [product.slug]);
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (revBody.trim().length < 8) return;
+    setRevSubmitting(true);
+    setRevNotice('');
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: product.id,
+          displayAlias: revAlias.trim() || (lang === 'bn' ? 'দম্পতি · ঢাকা' : 'Verified Couple · Dhaka'),
+          rating: revRating,
+          body: revBody.trim(),
+          orderCode: revOrderCode.trim(),
+          customerPhone: revPhone.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setRevNotice(data.error || 'Could not submit review.');
+        return;
+      }
+      setRevBody('');
+      setRevAlias('');
+      setRevOrderCode('');
+      setRevPhone('');
+      setReviewFormOpen(false);
+      setRevNotice(
+        lang === 'bn'
+          ? 'ধন্যবাদ! আপনার গোপন রিভিউটি যাচাইয়ের জন্য গৃহীত হয়েছে।'
+          : 'Thank you! Your anonymous review has been submitted for approval.'
+      );
+    } catch {
+      setRevNotice('Network error submitting review.');
+    } finally {
+      setRevSubmitting(false);
+    }
+  };
 
   const sensory = getSensoryProfile(product.slug, product.imageUrl);
   const wellness = getProductWellnessProfile(product.slug);
@@ -703,14 +768,144 @@ export function ProductDetailView({
           </div>
 
           <div id="verified-reviews" className="lg:col-span-5 satin-card rounded-[28px] p-6 sm:p-8 scroll-mt-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A4F14]">
-              {lang === 'bn' ? 'সন্তুষ্ট দম্পতিদের মতামত' : 'Verified Couple Notes'}
-            </p>
-            <h3 className="font-editorial text-2xl font-semibold text-[#4A1826] mt-1">
-              {lang === 'bn' ? 'বাংলাদেশি দম্পতিদের অভিজ্ঞতা' : 'Shared Happiness'}
-            </h3>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A4F14]">
+                  {lang === 'bn' ? 'সন্তুষ্ট দম্পতিদের মতামত' : 'Verified Couple Notes'}
+                </p>
+                <h3 className="font-editorial text-2xl font-semibold text-[#4A1826] mt-1">
+                  {lang === 'bn' ? 'বাংলাদেশি দম্পতিদের অভিজ্ঞতা' : 'Shared Happiness'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setReviewFormOpen((v) => !v);
+                  setRevNotice('');
+                }}
+                className="px-3.5 py-1.5 rounded-full border border-[#E6CFC2] bg-[#FFF9F4] hover:bg-[#B31E43] text-[#4A1826] hover:text-[#FFF9F4] text-xs font-bold transition-colors shrink-0"
+              >
+                {reviewFormOpen
+                  ? lang === 'bn'
+                    ? 'বন্ধ করুন'
+                    : 'Close'
+                  : lang === 'bn'
+                  ? 'গোপন রিভিউ লিখুন'
+                  : 'Write Anonymous Note'}
+              </button>
+            </div>
+
+            {revNotice && (
+              <div className="mt-3 rounded-xl bg-[#EEF6F0] border border-[#CBE2D2] px-3.5 py-2.5 text-xs font-semibold text-[#236348]">
+                {revNotice}
+              </div>
+            )}
+
+            {reviewFormOpen && (
+              <form
+                onSubmit={handleReviewSubmit}
+                className="mt-4 rounded-2xl bg-[#FFF9F4] border border-[#E6CFC2] p-4 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#4A1826]">
+                    {lang === 'bn' ? 'রেটিং' : 'Rating'}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setRevRating(n)}
+                        className="p-0.5"
+                      >
+                        <Star
+                          className={`w-4 h-4 ${
+                            n <= revRating
+                              ? 'fill-[#B9722A] text-[#B9722A]'
+                              : 'text-[#E6CFC2]'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  value={revAlias}
+                  onChange={(e) => setRevAlias(e.target.value)}
+                  placeholder={
+                    lang === 'bn'
+                      ? 'ছদ্মনাম ও শহর (যেমন: দম্পতি · ধানমন্ডি)'
+                      : 'Anonymous alias & city (e.g. Couple · Dhanmondi)'
+                  }
+                  className="w-full px-3 py-2 rounded-xl border border-[#E6CFC2] bg-[#FBF2EA] text-xs text-[#4A1826]"
+                />
+                <textarea
+                  required
+                  rows={3}
+                  value={revBody}
+                  onChange={(e) => setRevBody(e.target.value)}
+                  placeholder={
+                    lang === 'bn'
+                      ? 'আপনার অভিজ্ঞতা লিখুন (আপনার আসল নাম কখনোই প্রকাশিত হবে না)...'
+                      : 'Share your honest experience (your real name is never shown)...'
+                  }
+                  className="w-full px-3 py-2 rounded-xl border border-[#E6CFC2] bg-[#FBF2EA] text-xs text-[#4A1826]"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={revOrderCode}
+                    onChange={(e) => setRevOrderCode(e.target.value)}
+                    placeholder={lang === 'bn' ? 'অর্ডার কোড (ঐচ্ছিক)' : 'Order code (optional)'}
+                    className="px-3 py-1.5 rounded-lg border border-[#E6CFC2] bg-[#FBF2EA] text-[11px] uppercase font-mono text-[#4A1826]"
+                  />
+                  <input
+                    type="tel"
+                    value={revPhone}
+                    onChange={(e) => setRevPhone(e.target.value)}
+                    placeholder={lang === 'bn' ? 'মোবাইল (যাচাইয়ের জন্য)' : 'Phone (for verified badge)'}
+                    className="px-3 py-1.5 rounded-lg border border-[#E6CFC2] bg-[#FBF2EA] text-[11px] text-[#4A1826]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={revSubmitting}
+                  className="w-full py-2 rounded-full bg-[#B31E43] hover:bg-[#921636] text-[#FFF9F4] text-xs font-bold disabled:opacity-50"
+                >
+                  {revSubmitting
+                    ? '...'
+                    : lang === 'bn'
+                    ? 'গোপন মতামত পাঠান'
+                    : 'Submit Anonymous Review'}
+                </button>
+              </form>
+            )}
 
             <div className="mt-5 space-y-4">
+              {liveReviews.map((rev) => (
+                <blockquote
+                  key={`db-${rev.id}`}
+                  className="rounded-2xl bg-[#FFF9F4] border border-[#CBE2D2] p-4"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <div className="flex items-center gap-0.5">
+                      {Array.from({ length: rev.rating }).map((_, idx) => (
+                        <Star key={idx} className="w-3.5 h-3.5 fill-[#B9722A] text-[#B9722A]" />
+                      ))}
+                    </div>
+                    {rev.isVerified && (
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#236348]">
+                        ✓ {lang === 'bn' ? 'যাচাইকৃত ক্রেতা' : 'Verified Buyer'}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#4A1826]">“{rev.body}”</p>
+                  <footer className="mt-2.5 text-xs font-semibold text-[#B31E43]">
+                    {rev.displayAlias}
+                  </footer>
+                </blockquote>
+              ))}
               {sensory.reviews.map((rev, i) => (
                 <blockquote
                   key={i}

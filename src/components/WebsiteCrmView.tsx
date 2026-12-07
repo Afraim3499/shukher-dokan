@@ -1,6 +1,8 @@
 import {
   ArrowLeft,
   Check,
+  Clock,
+  Download,
   Edit3,
   LayoutDashboard,
   Lock,
@@ -13,7 +15,10 @@ import {
   Search,
   Settings,
   ShoppingCart,
+  Star,
+  Tag,
   Trash2,
+  Users,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
@@ -21,12 +26,25 @@ import { formatBDT } from '../i18n/translations';
 import {
   normalizeCategory,
   parseHighlights,
+  type CheckoutDraft,
+  type Coupon,
+  type CrmAnalytics,
   type CrmMetrics,
+  type CustomerProfile,
   type Order,
   type Product,
+  type ProductReview,
   type StoreSettings,
 } from '../types/store';
 import { BrandLogo } from './BrandLogo';
+import {
+  CrmAnalyticsStrip,
+  CrmCouponsPanel,
+  CrmCustomersPanel,
+  CrmDraftsPanel,
+  CrmReviewsPanel,
+  OrderRiskAndActionBadges,
+} from './CrmSuperPanels';
 import { ResilientImage } from './ResilientImage';
 
 const CRM_TOKEN_KEY = 'sd_crm_admin_token';
@@ -42,7 +60,15 @@ interface WebsiteCrmViewProps {
   onStorefrontDataChanged: () => void;
 }
 
-type CrmTab = 'overview' | 'products' | 'orders' | 'settings';
+type CrmTab =
+  | 'overview'
+  | 'orders'
+  | 'drafts'
+  | 'customers'
+  | 'coupons'
+  | 'reviews'
+  | 'products'
+  | 'settings';
 
 const PRESET_IMAGES = [
   {
@@ -94,6 +120,8 @@ interface ProductFormState {
   category: 'last-longer' | 'her-craving' | 'foreplay-touch' | 'fantasy-nights';
   price: string;
   compareAtPrice: string;
+  costPrice: string;
+  refillCycleDays: string;
   stock: string;
   imageUrl: string;
   moodTagEn: string;
@@ -118,6 +146,8 @@ const EMPTY_FORM: ProductFormState = {
   category: 'last-longer',
   price: '1650',
   compareAtPrice: '',
+  costPrice: '0',
+  refillCycleDays: '35',
   stock: '20',
   imageUrl: PRESET_IMAGES[0].url,
   moodTagEn: 'Evening Ritual',
@@ -173,13 +203,20 @@ export function WebsiteCrmView({
   const [toast, setToast] = useState('');
 
   const [metrics, setMetrics] = useState<CrmMetrics | null>(null);
+  const [analytics, setAnalytics] = useState<CrmAnalytics | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [customers, setCustomers] = useState<CustomerProfile[]>([]);
+  const [drafts, setDrafts] = useState<CheckoutDraft[]>([]);
+  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [reviews, setReviews] = useState<ProductReview[]>([]);
   const [settings, setSettings] = useState<StoreSettings | null>(null);
 
   // Filters & modals
   const [productSearch, setProductSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('all');
+  const [orderRiskFilter, setOrderRiskFilter] = useState('all');
+  const [orderSearch, setOrderSearch] = useState('');
   const [editorOpen, setEditorOpen] = useState(false);
   const [formState, setFormState] = useState<ProductFormState>(EMPTY_FORM);
   const [savingProduct, setSavingProduct] = useState(false);
@@ -201,13 +238,9 @@ export function WebsiteCrmView({
       }
     })();
 
-    if (!savedToken) {
-      setAuthReady(true);
-      return;
-    }
-
     fetch('/api/crm/session', {
-      headers: { Authorization: `Bearer ${savedToken}` },
+      credentials: 'include',
+      headers: savedToken ? { Authorization: `Bearer ${savedToken}` } : {},
     })
       .then(async (res) => {
         if (!active) return;
@@ -222,7 +255,7 @@ export function WebsiteCrmView({
         }
         const data = await res.json();
         if (data?.user) {
-          setAuthToken(savedToken);
+          setAuthToken(savedToken || 'cookie-session');
           setAdminUser(data.user);
         }
         setAuthReady(true);
@@ -238,14 +271,19 @@ export function WebsiteCrmView({
 
   const authFetch = useCallback(
     async (url: string, init?: RequestInit) => {
-      if (!authToken) throw new Error('Not signed in');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (authToken && authToken !== 'cookie-session') {
+        headers.Authorization = `Bearer ${authToken}`;
+      }
+      if (init?.headers && !(init.headers instanceof Headers) && !Array.isArray(init.headers)) {
+        Object.assign(headers, init.headers);
+      }
       return fetch(url, {
         ...init,
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`,
-          ...(init?.headers || {}),
-        },
+        credentials: 'include',
+        headers,
       });
     },
     [authToken]
@@ -272,8 +310,13 @@ export function WebsiteCrmView({
         return;
       }
       setMetrics(data.metrics);
+      setAnalytics(data.analytics || null);
       setProducts(data.products || []);
       setOrders(data.orders || []);
+      setCustomers(data.customers || []);
+      setDrafts(data.drafts || []);
+      setCoupons(data.coupons || []);
+      setReviews(data.reviews || []);
       setSettings(data.settings || null);
     } catch {
       setCrmError('Unable to reach Website CRM server.');
@@ -295,6 +338,7 @@ export function WebsiteCrmView({
     try {
       const res = await fetch('/api/crm/login', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: loginEmail.trim(), password: loginPassword }),
       });
@@ -320,6 +364,7 @@ export function WebsiteCrmView({
 
   const handleSignOut = async () => {
     try {
+      await fetch('/api/crm/logout', { method: 'POST', credentials: 'include' });
       window.localStorage.removeItem(CRM_TOKEN_KEY);
     } catch {
       // ignore
@@ -327,8 +372,13 @@ export function WebsiteCrmView({
     setAuthToken(null);
     setAdminUser(null);
     setMetrics(null);
+    setAnalytics(null);
     setProducts([]);
     setOrders([]);
+    setCustomers([]);
+    setDrafts([]);
+    setCoupons([]);
+    setReviews([]);
   };
 
   const handleQuickStock = async (productId: number, delta: number) => {
@@ -369,6 +419,8 @@ export function WebsiteCrmView({
       category: normalizeCategory(product.category),
       price: String(product.price),
       compareAtPrice: product.compareAtPrice ? String(product.compareAtPrice) : '',
+      costPrice: String(product.costPrice ?? 0),
+      refillCycleDays: String(product.refillCycleDays ?? 35),
       stock: String(product.stock),
       imageUrl: product.imageUrl,
       moodTagEn: product.moodTagEn,
@@ -402,6 +454,8 @@ export function WebsiteCrmView({
         compareAtPrice: formState.compareAtPrice
           ? Number(formState.compareAtPrice)
           : null,
+        costPrice: Number(formState.costPrice || 0),
+        refillCycleDays: Number(formState.refillCycleDays || 35),
         stock: Number(formState.stock),
         imageUrl: formState.imageUrl,
         moodTagEn: formState.moodTagEn,
@@ -467,7 +521,13 @@ export function WebsiteCrmView({
 
   const handleUpdateOrder = async (
     orderId: number,
-    patch: { orderStatus?: string; paymentStatus?: string }
+    patch: {
+      orderStatus?: string;
+      paymentStatus?: string;
+      courierProvider?: string;
+      trackingCode?: string;
+      internalNotes?: string;
+    }
   ) => {
     try {
       const res = await authFetch(`/api/crm/orders/${orderId}`, {
@@ -477,10 +537,88 @@ export function WebsiteCrmView({
       if (!res.ok) return;
       await loadCrmData();
       onStorefrontDataChanged();
-      showToast('Order status updated.');
+      showToast('Order updated.');
     } catch {
       setCrmError('Failed to update order.');
     }
+  };
+
+  const handleUpdateCustomer = async (
+    id: number,
+    patch: { isBlocked?: boolean; notes?: string }
+  ) => {
+    try {
+      const res = await authFetch(`/api/crm/customers/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) return;
+      await loadCrmData();
+      showToast('Customer profile updated.');
+    } catch {
+      setCrmError('Failed to update customer.');
+    }
+  };
+
+  const handleUpdateDraft = async (id: number, recoveryStatus: string) => {
+    try {
+      const res = await authFetch(`/api/crm/drafts/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ recoveryStatus }),
+      });
+      if (!res.ok) return;
+      await loadCrmData();
+      showToast('Recovery draft status updated.');
+    } catch {
+      setCrmError('Failed to update draft.');
+    }
+  };
+
+  const handleCreateCoupon = async (payload: {
+    code: string;
+    type: 'percent' | 'fixed' | 'free_shipping';
+    value: number;
+    minSubtotal: number;
+    usageLimit: number;
+    perCustomerLimit: number;
+    campaignTag: string;
+  }) => {
+    const res = await authFetch('/api/crm/coupons', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setCrmError(data.error || 'Could not create coupon.');
+      return;
+    }
+    await loadCrmData();
+    showToast(`Promo code ${data.code} created.`);
+  };
+
+  const handleToggleCoupon = async (id: number, isActive: boolean) => {
+    await authFetch(`/api/crm/coupons/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isActive }),
+    });
+    await loadCrmData();
+    showToast(isActive ? 'Coupon activated.' : 'Coupon paused.');
+  };
+
+  const handleDeleteCoupon = async (id: number) => {
+    await authFetch(`/api/crm/coupons/${id}`, { method: 'DELETE' });
+    await loadCrmData();
+    showToast('Coupon removed.');
+  };
+
+  const handleModerateReview = async (id: number, isApproved: boolean) => {
+    await authFetch(`/api/crm/reviews/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isApproved }),
+    });
+    await loadCrmData();
+    onStorefrontDataChanged();
+    showToast(isApproved ? 'Review published to product page.' : 'Review hidden.');
   };
 
   const handleSaveSettings = async (e: FormEvent) => {
@@ -519,9 +657,21 @@ export function WebsiteCrmView({
   }, [products, productSearch]);
 
   const filteredOrders = useMemo(() => {
-    if (orderStatusFilter === 'all') return orders;
-    return orders.filter((o) => o.orderStatus === orderStatusFilter);
-  }, [orders, orderStatusFilter]);
+    return orders.filter((o) => {
+      if (orderStatusFilter !== 'all' && o.orderStatus !== orderStatusFilter) return false;
+      if (orderRiskFilter !== 'all' && (o.riskLevel || 'low') !== orderRiskFilter) return false;
+      if (orderSearch.trim()) {
+        const q = orderSearch.trim().toLowerCase();
+        return (
+          o.orderCode.toLowerCase().includes(q) ||
+          o.customerName.toLowerCase().includes(q) ||
+          o.customerPhone.includes(q) ||
+          (o.trackingCode || '').toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [orders, orderStatusFilter, orderRiskFilter, orderSearch]);
 
   if (!authReady) {
     return (
@@ -633,24 +783,39 @@ export function WebsiteCrmView({
         <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto">
           {(
             [
-              ['overview', 'Overview', LayoutDashboard],
-              ['products', 'Products & Stock', Package],
-              ['orders', 'Orders & MFS', ShoppingCart],
-              ['settings', 'Store & MFS Setup', Settings],
+              ['overview', 'Overview & Funnel', LayoutDashboard, 0],
+              ['orders', 'Orders & Risk', ShoppingCart, metrics?.pendingOrdersCount ?? 0],
+              ['drafts', 'Abandoned Carts', Clock, metrics?.openDraftsCount ?? 0],
+              ['customers', 'Customers 360°', Users, 0],
+              ['coupons', 'Promo Codes', Tag, 0],
+              ['reviews', 'Reviews', Star, metrics?.pendingReviewsCount ?? 0],
+              ['products', 'Catalog & COGS', Package, 0],
+              ['settings', 'Store Settings', Settings, 0],
             ] as const
-          ).map(([key, label, Icon]) => (
+          ).map(([key, label, Icon, badge]) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                 tab === key
                   ? 'bg-[#6D1D46] text-white'
                   : 'text-[#6C5761] hover:bg-[#FAF4EE] hover:text-[#2A1B22]'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span>{label}</span>
+              <span className="inline-flex items-center gap-2.5">
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{label}</span>
+              </span>
+              {badge > 0 && (
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10.5px] font-bold tabular-nums ${
+                    tab === key ? 'bg-white/20 text-white' : 'bg-[#FDF2F4] text-[#B4233C]'
+                  }`}
+                >
+                  {badge}
+                </span>
+              )}
             </button>
           ))}
         </nav>
@@ -729,32 +894,34 @@ export function WebsiteCrmView({
             <div className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white border border-[#EADCD9] rounded-2xl p-5">
-                  <p className="text-xs text-[#6C5761]">Gross Order Volume</p>
+                  <p className="text-xs text-[#6C5761]">Gross & Est. Net Profit</p>
                   <p className="mt-2 text-2xl font-semibold text-[#2A1B22] tabular-nums">
                     {formatBDT(metrics?.totalRevenue ?? 0)}
                   </p>
                   <p className="mt-1 text-xs text-[#2F6F4E] tabular-nums">
-                    Verified MFS: {formatBDT(metrics?.verifiedRevenue ?? 0)}
+                    Net (less COGS): {formatBDT(metrics?.estimatedNetProfit ?? 0)}
                   </p>
                 </div>
 
                 <div className="bg-white border border-[#EADCD9] rounded-2xl p-5">
-                  <p className="text-xs text-[#6C5761]">Total Orders</p>
+                  <p className="text-xs text-[#6C5761]">Orders & Risk Shield</p>
                   <p className="mt-2 text-2xl font-semibold text-[#2A1B22] tabular-nums">
                     {metrics?.totalOrders ?? 0}
                   </p>
                   <p className="mt-1 text-xs text-[#B4690E] tabular-nums">
-                    Pending confirmation: {metrics?.pendingOrdersCount ?? 0}
+                    Pending: {metrics?.pendingOrdersCount ?? 0} · High Risk:{' '}
+                    {metrics?.highRiskOrdersCount ?? 0}
                   </p>
                 </div>
 
                 <div className="bg-white border border-[#EADCD9] rounded-2xl p-5">
-                  <p className="text-xs text-[#6C5761]">Awaiting Manual MFS</p>
+                  <p className="text-xs text-[#6C5761]">Customers & Recovery</p>
                   <p className="mt-2 text-2xl font-semibold text-[#6D1D46] tabular-nums">
-                    {metrics?.awaitingMfsCount ?? 0}
+                    {metrics?.totalCustomers ?? 0} Buyers
                   </p>
-                  <p className="mt-1 text-xs text-[#6C5761]">
-                    Follow up via WhatsApp
+                  <p className="mt-1 text-xs text-[#6C5761] tabular-nums">
+                    Repeat: {metrics?.repeatCustomers ?? 0} · Open Carts:{' '}
+                    {metrics?.openDraftsCount ?? 0}
                   </p>
                 </div>
 
@@ -764,10 +931,13 @@ export function WebsiteCrmView({
                     {metrics?.totalProducts ?? products.length} SKUs
                   </p>
                   <p className="mt-1 text-xs text-[#B4233C] tabular-nums">
-                    Low stock (≤10): {metrics?.lowStockCount ?? 0}
+                    Low stock: {metrics?.lowStockCount ?? 0} · Pending Reviews:{' '}
+                    {metrics?.pendingReviewsCount ?? 0}
                   </p>
                 </div>
               </div>
+
+              <CrmAnalyticsStrip analytics={analytics} />
 
               <div className="bg-white border border-[#EADCD9] rounded-2xl overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#EADCD9] flex items-center justify-between">
@@ -1014,23 +1184,52 @@ export function WebsiteCrmView({
           {/* TAB 3: ORDERS & MANUAL MFS PIPELINE */}
           {tab === 'orders' && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-1.5 bg-white border border-[#EADCD9] p-1.5 rounded-xl w-fit">
-                {['all', 'pending', 'confirmed', 'packed', 'shipped', 'delivered', 'cancelled'].map(
-                  (st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      onClick={() => setOrderStatusFilter(st)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
-                        orderStatusFilter === st
-                          ? 'bg-[#6D1D46] text-white'
-                          : 'text-[#6C5761] hover:bg-[#FAF4EE]'
-                      }`}
-                    >
-                      {st}
-                    </button>
-                  )
-                )}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 bg-white border border-[#EADCD9] p-1.5 rounded-xl">
+                  {['all', 'pending', 'confirmed', 'packed', 'shipped', 'delivered', 'cancelled'].map(
+                    (st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => setOrderStatusFilter(st)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
+                          orderStatusFilter === st
+                            ? 'bg-[#6D1D46] text-white'
+                            : 'text-[#6C5761] hover:bg-[#FAF4EE]'
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    )
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={orderRiskFilter}
+                    onChange={(e) => setOrderRiskFilter(e.target.value)}
+                    className="px-3 py-2 rounded-xl border border-[#EADCD9] bg-white text-xs font-medium text-[#2A1B22]"
+                  >
+                    <option value="all">All Risk</option>
+                    <option value="low">Low Risk</option>
+                    <option value="medium">Medium Risk</option>
+                    <option value="high">High Risk</option>
+                  </select>
+                  <input
+                    type="search"
+                    value={orderSearch}
+                    onChange={(e) => setOrderSearch(e.target.value)}
+                    placeholder="Search code / phone / tracking..."
+                    className="px-3 py-2 rounded-xl border border-[#EADCD9] bg-white text-xs text-[#2A1B22] w-56"
+                  />
+                  <a
+                    href={`/api/crm/export/orders.csv?status=${encodeURIComponent(orderStatusFilter)}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EADCD9] bg-white hover:bg-[#FAF4EE] text-xs font-semibold text-[#2A1B22]"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export CSV</span>
+                  </a>
+                </div>
               </div>
 
               {filteredOrders.length === 0 ? (
@@ -1144,11 +1343,43 @@ export function WebsiteCrmView({
                           </a>
                         </div>
                       </div>
+
+                      <OrderRiskAndActionBadges
+                        order={order}
+                        onSaveTracking={(id, courierProvider, trackingCode) =>
+                          handleUpdateOrder(id, { courierProvider, trackingCode })
+                        }
+                      />
                     </div>
                   ))}
                 </div>
               )}
             </div>
+          )}
+
+          {/* SUPER CRM TABS: ABANDONED CARTS, CUSTOMERS 360, COUPONS, REVIEWS */}
+          {tab === 'drafts' && (
+            <CrmDraftsPanel drafts={drafts} onUpdateStatus={handleUpdateDraft} />
+          )}
+
+          {tab === 'customers' && (
+            <CrmCustomersPanel
+              customers={customers}
+              onUpdateCustomer={handleUpdateCustomer}
+            />
+          )}
+
+          {tab === 'coupons' && (
+            <CrmCouponsPanel
+              coupons={coupons}
+              onCreateCoupon={handleCreateCoupon}
+              onToggleCoupon={handleToggleCoupon}
+              onDeleteCoupon={handleDeleteCoupon}
+            />
+          )}
+
+          {tab === 'reviews' && (
+            <CrmReviewsPanel reviews={reviews} onModerate={handleModerateReview} />
           )}
 
           {/* TAB 4: STORE & MFS SETTINGS */}
@@ -1426,6 +1657,36 @@ export function WebsiteCrmView({
                     value={formState.compareAtPrice}
                     onChange={(e) =>
                       setFormState({ ...formState, compareAtPrice: e.target.value })
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#EADCD9] bg-white text-sm tabular-nums"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#2A1B22] mb-1">
+                    Unit Cost / COGS (BDT ৳ — for Net Profit)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={formState.costPrice}
+                    onChange={(e) =>
+                      setFormState({ ...formState, costPrice: e.target.value })
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#EADCD9] bg-white text-sm tabular-nums"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#2A1B22] mb-1">
+                    Refill Reminder Cycle (Days)
+                  </label>
+                  <input
+                    type="number"
+                    min={7}
+                    value={formState.refillCycleDays}
+                    onChange={(e) =>
+                      setFormState({ ...formState, refillCycleDays: e.target.value })
                     }
                     className="w-full px-3 py-2 rounded-lg border border-[#EADCD9] bg-white text-sm tabular-nums"
                   />

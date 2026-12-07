@@ -22,6 +22,11 @@ import {
   COPY,
   formatBDT,
 } from '../i18n/translations';
+import {
+  clearStoredAutoCoupon,
+  getStoredAttribution,
+  getStoredAutoCoupon,
+} from '../lib/attribution';
 import { trackMetaInitiateCheckout } from '../lib/metaPixel';
 import type {
   CartItem,
@@ -73,6 +78,7 @@ interface BagCheckoutDrawerProps {
   onExploreShop?: () => void;
   onOrderCreated: (order: Order) => void;
   onTrackOrder: (orderCode: string, phone: string) => void;
+  restoredDraftToken?: string | null;
 }
 
 export function BagCheckoutDrawer({
@@ -89,6 +95,7 @@ export function BagCheckoutDrawer({
   onExploreShop,
   onOrderCreated,
   onTrackOrder,
+  restoredDraftToken,
 }: BagCheckoutDrawerProps) {
   const t = COPY[lang];
   const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed'>(initialStep);
@@ -113,13 +120,33 @@ export function BagCheckoutDrawer({
   const [trxSaved, setTrxSaved] = useState(false);
   const [trxError, setTrxError] = useState('');
 
+  // Dynamic promo code + silent abandoned-checkout draft token
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    discountAmount: number;
+    freeShipping: boolean;
+  } | null>(null);
+  const [couponError, setCouponError] = useState('');
+  const [couponChecking, setCouponChecking] = useState(false);
+  const [draftToken, setDraftToken] = useState<string>(restoredDraftToken || '');
+
+  useEffect(() => {
+    if (restoredDraftToken) setDraftToken(restoredDraftToken);
+  }, [restoredDraftToken]);
+
   useEffect(() => {
     if (open) {
       setStep(initialStep);
       setConfirmedOrder(null);
       setErrorMsg('');
       setNetworkFallbackReady(false);
+      const autoCode = getStoredAutoCoupon();
+      if (autoCode && !couponInput && !appliedCoupon) {
+        setCouponInput(autoCode);
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initialStep]);
 
   useEffect(() => {
@@ -134,17 +161,6 @@ export function BagCheckoutDrawer({
     trackMetaInitiateCheckout(items, total);
   }, [open, step]);
 
-  const effectiveStep = step;
-
-  if (!open) return null;
-
-  const dhakaFee = settings?.dhakaDeliveryFee ?? 70;
-  const outsideFee = settings?.outsideDhakaDeliveryFee ?? 130;
-  const freeThreshold = settings?.freeDeliveryThreshold ?? 3000;
-  const bkashNumber = settings?.bkashNumber ?? '01711-000000';
-  const nagadNumber = settings?.nagadNumber ?? '01711-000000';
-  const whatsappNumber = settings?.whatsappNumber ?? '8801711000000';
-
   const resolvedItems = cart
     .map((ci) => {
       const product = products.find((p) => p.id === ci.productId);
@@ -156,12 +172,105 @@ export function BagCheckoutDrawer({
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
-  const qualifiesFree = subtotal >= freeThreshold && subtotal > 0;
+
+  // Silent partial checkout lead capture (debounced 1.2s once valid 11-digit BD phone is entered)
+  useEffect(() => {
+    if (!open || step !== 'checkout' || resolvedItems.length === 0) return;
+    const digits = customerPhone.replace(/\D/g, '');
+    const validBd = /^(?:88)?01[3-9]\d{8}$/.test(digits);
+    if (!validBd) return;
+
+    const timer = setTimeout(async () => {
+      try {
+        const attr = getStoredAttribution();
+        const res = await fetch('/api/checkout/draft', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            draftToken: draftToken || undefined,
+            sessionId: attr.sessionId,
+            customerPhone,
+            customerName,
+            deliveryZone,
+            deliveryAddress,
+            subtotal,
+            utmSource: attr.utmSource,
+            utmCampaign: attr.utmCampaign,
+            languageUsed: lang,
+            cart: resolvedItems.map((i) => ({
+              productId: i.productId,
+              quantity: i.quantity,
+              name: i.product.name,
+              price: i.product.price,
+            })),
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.draftToken) setDraftToken(data.draftToken);
+        }
+      } catch {
+        // Silent capture must never interrupt checkout
+      }
+    }, 1200);
+
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, step, customerPhone, customerName, deliveryZone, deliveryAddress, subtotal]);
+
+  const effectiveStep = step;
+
+  if (!open) return null;
+
+  const dhakaFee = settings?.dhakaDeliveryFee ?? 70;
+  const outsideFee = settings?.outsideDhakaDeliveryFee ?? 130;
+  const freeThreshold = settings?.freeDeliveryThreshold ?? 3000;
+  const bkashNumber = settings?.bkashNumber ?? '01711-000000';
+  const nagadNumber = settings?.nagadNumber ?? '01711-000000';
+  const whatsappNumber = settings?.whatsappNumber ?? '8801711000000';
+
+  const discountAmount = appliedCoupon ? Math.min(subtotal, appliedCoupon.discountAmount) : 0;
+  const qualifiesFree =
+    (subtotal >= freeThreshold && subtotal > 0) || Boolean(appliedCoupon?.freeShipping);
   const deliveryFee =
     subtotal === 0 ? 0 : qualifiesFree ? 0 : deliveryZone === 'dhaka' ? dhakaFee : outsideFee;
-  const totalAmount = subtotal + deliveryFee;
+  const totalAmount = Math.max(0, subtotal - discountAmount) + deliveryFee;
   const remainingForFree = Math.max(0, freeThreshold - subtotal);
   const freeProgressPct = Math.min(100, Math.round((subtotal / Math.max(1, freeThreshold)) * 100));
+
+  const handleApplyCoupon = async (overrideCode?: string) => {
+    const codeToCheck = (overrideCode ?? couponInput).trim().toUpperCase();
+    if (!codeToCheck) return;
+    setCouponError('');
+    setCouponChecking(true);
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: codeToCheck,
+          subtotal,
+          customerPhone: customerPhone || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        setAppliedCoupon(null);
+        setCouponError(data.error || 'Invalid promo code.');
+        return;
+      }
+      setAppliedCoupon({
+        code: data.code,
+        discountAmount: data.discountAmount || 0,
+        freeShipping: Boolean(data.freeShipping),
+      });
+      setCouponInput(data.code);
+    } catch {
+      setCouponError('Unable to verify promo code right now.');
+    } finally {
+      setCouponChecking(false);
+    }
+  };
 
   // Empty-bag rescue bestsellers
   const rescueProducts = [
@@ -228,6 +337,7 @@ export function BagCheckoutDrawer({
 
     setSubmitting(true);
     try {
+      const attr = getStoredAttribution();
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -239,6 +349,14 @@ export function BagCheckoutDrawer({
           discreetNote: buildCombinedNote(),
           paymentMethod: paymentChoice,
           languageUsed: lang,
+          couponCode: appliedCoupon?.code || '',
+          draftToken: draftToken || '',
+          utmSource: attr.utmSource,
+          utmMedium: attr.utmMedium,
+          utmCampaign: attr.utmCampaign,
+          utmContent: attr.utmContent,
+          fbclid: attr.fbclid,
+          landingPage: attr.landingPage,
           items: resolvedItems.map((i) => ({
             productId: i.productId,
             quantity: i.quantity,
@@ -252,6 +370,10 @@ export function BagCheckoutDrawer({
         return;
       }
       persistRecentOrder(data);
+      clearStoredAutoCoupon();
+      setAppliedCoupon(null);
+      setCouponInput('');
+      setDraftToken('');
       setConfirmedOrder(data);
       setTrxSaved(false);
       setTrxId('');
@@ -864,6 +986,53 @@ export function BagCheckoutDrawer({
                 />
               </div>
 
+              {/* Dynamic Promo Code Input */}
+              <div className="rounded-2xl bg-[#FFF9F4] border border-[#E6CFC2] p-3.5 space-y-2">
+                <label className="block text-[12.5px] font-bold uppercase tracking-wider text-[#8A4F14]">
+                  {lang === 'bn' ? 'প্রোমো কোড (যদি থাকে)' : 'Promo Code (Optional)'}
+                </label>
+                {appliedCoupon ? (
+                  <div className="flex items-center justify-between gap-2 rounded-xl bg-[#EEF6F0] border border-[#CBE2D2] px-3.5 py-2 text-[13px] text-[#236348] font-semibold">
+                    <span>
+                      ✓ {appliedCoupon.code}
+                      {appliedCoupon.discountAmount > 0
+                        ? ` (-${formatBDT(appliedCoupon.discountAmount)})`
+                        : ' (Free Delivery)'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAppliedCoupon(null);
+                        setCouponInput('');
+                        setCouponError('');
+                      }}
+                      className="text-xs underline hover:text-[#421422]"
+                    >
+                      {lang === 'bn' ? 'সরান' : 'Remove'}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                      placeholder={lang === 'bn' ? 'কোড লিখুন (যেমন: USHNOTA10)' : 'Enter code (e.g. USHNOTA10)'}
+                      className="flex-1 px-3.5 py-2 rounded-xl border border-[#E6CFC2] bg-[#FBF2EA] text-[13.5px] uppercase font-mono text-[#421422] focus:outline-none focus:border-[#B31E43]"
+                    />
+                    <button
+                      type="button"
+                      disabled={couponChecking || !couponInput.trim()}
+                      onClick={() => handleApplyCoupon()}
+                      className="px-4 py-2 rounded-xl bg-[#421422] hover:bg-[#B31E43] text-[#FFF9F4] text-xs font-bold disabled:opacity-45"
+                    >
+                      {couponChecking ? '...' : lang === 'bn' ? 'প্রয়োগ' : 'Apply'}
+                    </button>
+                  </div>
+                )}
+                {couponError && <p className="text-xs text-[#B31E43] font-medium">{couponError}</p>}
+              </div>
+
               {/* Compact Order Summary */}
               <div className="rounded-2xl bg-[#F4E3D7]/80 border border-[#E6CFC2] p-4 space-y-2 text-[14px]">
                 {resolvedItems.map(({ product, quantity }) => (
@@ -876,6 +1045,20 @@ export function BagCheckoutDrawer({
                     </span>
                   </div>
                 ))}
+                {discountAmount > 0 && (
+                  <div className="flex justify-between gap-2 text-[#236348] font-semibold">
+                    <span>
+                      {lang === 'bn' ? 'প্রোমো ছাড়' : 'Promo Savings'} ({appliedCoupon?.code})
+                    </span>
+                    <span className="tabular-nums">-{formatBDT(discountAmount)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between gap-2 text-[#5D303E]">
+                  <span>{t.bagDelivery}</span>
+                  <span className="tabular-nums font-semibold text-[#421422]">
+                    {qualifiesFree ? t.bagFreeDelivery : formatBDT(deliveryFee)}
+                  </span>
+                </div>
                 <div className="pt-2 border-t border-[#E6CFC2] flex justify-between font-bold text-[#421422]">
                   <span>{t.bagTotal}</span>
                   <span className="tabular-nums text-[#B31E43]">{formatBDT(totalAmount)}</span>

@@ -28,6 +28,11 @@ export function TrackOrderView({ lang, settings, prefill }: TrackOrderViewProps)
   const [recentOrders, setRecentOrders] = useState<SavedRecentOrder[]>([]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = (params.get('c') || params.get('code') || '').trim().toUpperCase();
+    if (urlCode && !code) {
+      setCode(urlCode);
+    }
     try {
       const raw = window.localStorage.getItem(RECENT_ORDERS_KEY);
       if (raw) {
@@ -37,6 +42,7 @@ export function TrackOrderView({ lang, settings, prefill }: TrackOrderViewProps)
     } catch {
       // Ignore storage errors
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const performLookup = async (orderCode: string, mobile: string) => {
@@ -245,6 +251,14 @@ export function TrackOrderView({ lang, settings, prefill }: TrackOrderViewProps)
             )}
 
             <div className="pt-4 border-t border-[#E8D2C5] space-y-2 text-sm">
+              {order.trackingCode && (
+                <div className="mb-3 rounded-xl bg-[#FBF2EA] border border-[#E8D2C5] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#8A4F14]">
+                    {order.courierProvider ? `${order.courierProvider} Tracking` : 'Courier Tracking'}
+                  </span>
+                  <span className="font-mono font-bold text-[#4A1826]">{order.trackingCode}</span>
+                </div>
+              )}
               {order.items.map((item) => (
                 <div key={item.id} className="flex justify-between gap-2 text-[#4A1826]">
                   <span>
@@ -255,7 +269,37 @@ export function TrackOrderView({ lang, settings, prefill }: TrackOrderViewProps)
                   </span>
                 </div>
               ))}
+              {Boolean(order.discountAmount && order.discountAmount > 0) && (
+                <div className="flex justify-between gap-2 text-[#236348] font-medium">
+                  <span>
+                    {lang === 'bn' ? 'প্রোমো ডিসকাউন্ট' : 'Promo Discount'}
+                    {order.couponCode ? ` (${order.couponCode})` : ''}
+                  </span>
+                  <span className="tabular-nums">-{formatBDT(order.discountAmount || 0)}</span>
+                </div>
+              )}
             </div>
+
+            {order.events && order.events.length > 0 && (
+              <div className="pt-4 border-t border-[#E8D2C5] space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#8A4F14]">
+                  {lang === 'bn' ? 'অর্ডার আপডেট টাইমলাইন' : 'Live Order Timeline'}
+                </p>
+                <div className="space-y-2">
+                  {order.events.slice(0, 6).map((ev) => (
+                    <div
+                      key={ev.id}
+                      className="flex items-start justify-between gap-3 text-xs text-[#5D303E]"
+                    >
+                      <span className="font-medium text-[#4A1826]">{ev.note}</span>
+                      <span className="tabular-nums shrink-0 opacity-75">
+                        {new Date(ev.createdAt).toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="pt-2">
               <a
