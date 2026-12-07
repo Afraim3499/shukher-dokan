@@ -22,6 +22,7 @@ import {
 } from '../db/repository.ts';
 import { SEED_PRODUCTS } from '../db/seedData.ts';
 import { issueAdminToken, verifyAdminCredentials } from '../lib/adminAuth.ts';
+import { sendMetaCapiPurchase } from '../lib/metaCapi.ts';
 import {
   buildLlmsFullTxt,
   buildLlmsTxt,
@@ -232,6 +233,18 @@ export function createApp(options: CreateAppOptions = {}): Express {
       });
 
       invalidateProductCache();
+      await sendMetaCapiPurchase(req, getBaseUrl(req), {
+        orderCode: order.orderCode,
+        totalAmount: order.totalAmount,
+        customerName: order.customerName,
+        customerPhone: order.customerPhone,
+        deliveryZone: order.deliveryZone,
+        items: order.items.map((i) => ({
+          productId: i.productId ?? 0,
+          quantity: i.quantity,
+          unitPrice: i.unitPrice,
+        })),
+      });
       res.setHeader('Cache-Control', 'no-store');
       res.status(201).json(order);
     } catch (error: unknown) {
