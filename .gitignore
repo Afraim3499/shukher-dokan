@@ -10,7 +10,9 @@ coverage/
 *.local
 .aistudio/
 
-# Never commit local Supabase credentials or private notes
+# Never commit local Supabase credentials, Meta tokens, or private notes
 supabase*.md
+META*.MD
+META*.md
 *no index file*
 *do not send to web*
