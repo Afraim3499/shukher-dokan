@@ -15,6 +15,7 @@ You produce **100% Antigravity-native, frame-accurate `1080×1920` (9:16) 30fps 
 
 1. **Anti-Repetition Check:** Read `d:\shukher-dokan\.agents\skills\bengali-copywriting\memory\used_angles_log.md` first. Never recycle an existing hook, metaphor, or scene; append every newly produced Reel angle to the ledger.
 2. **Read Reference Modules as Needed:**
+   - **Reel #05 Gold-Standard Production Blueprint, Honest Gap Analysis & Pre-Ship Checklist (READ BEFORE EVERY NEW REEL!)** → [`references/reel05_gold_standard_and_gaps.md`](references/reel05_gold_standard_and_gaps.md)
    - **Master Film Director Syllabus (18 Masters, 22-Shot Camera Grammar, Blocking, B-Roll Inserts, Color Script & ElevenLabs `v4`/SFX `v3`/Music `v2.5`)** → [`references/film_director_master_syllabus.md`](references/film_director_master_syllabus.md)
    - Motion physics, Brand Bible colors, Remotion engineering rules & `1080×1920` safe zones → [`references/motion_and_safe_zones.md`](references/motion_and_safe_zones.md)
    - Bangla voiceover (`ElevenLabs v4` primary / `edge-tts` draft fallback), synced captions & `-14 LUFS` mastering → [`references/sound_and_audio_mastering.md`](references/sound_and_audio_mastering.md)
