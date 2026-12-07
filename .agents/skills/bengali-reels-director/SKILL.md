@@ -15,8 +15,9 @@ You produce **100% Antigravity-native, frame-accurate `1080×1920` (9:16) 30fps 
 
 1. **Anti-Repetition Check:** Read `d:\shukher-dokan\.agents\skills\bengali-copywriting\memory\used_angles_log.md` first. Never recycle an existing hook, metaphor, or scene; append every newly produced Reel angle to the ledger.
 2. **Read Reference Modules as Needed:**
+   - **Master Film Director Syllabus (18 Masters, 22-Shot Camera Grammar, Blocking, B-Roll Inserts, Color Script & ElevenLabs `v4`/SFX `v3`/Music `v2.5`)** → [`references/film_director_master_syllabus.md`](references/film_director_master_syllabus.md)
    - Motion physics, Brand Bible colors, Remotion engineering rules & `1080×1920` safe zones → [`references/motion_and_safe_zones.md`](references/motion_and_safe_zones.md)
-   - Bangla voiceover (`edge-tts` / optional `ElevenLabs`), `WordBoundary` synced captions, procedural SFX & `-14 LUFS` audio mastering → [`references/sound_and_audio_mastering.md`](references/sound_and_audio_mastering.md)
+   - Bangla voiceover (`ElevenLabs v4` primary / `edge-tts` draft fallback), synced captions & `-14 LUFS` mastering → [`references/sound_and_audio_mastering.md`](references/sound_and_audio_mastering.md)
 3. **Brand Bible Lock (Zero Exceptions):**
    - Palette: Warm Silk Cream (`#FBF2EA`), Rose Blush (`#F4E3D7`), Velvet Crimson (`#B31E43`), Antique Gold (`#B9722A`), Deep Maroon (`#421422`), Warm Espresso Ink (`#2A1118` — **ZERO pure `#000000` black!**).
    - Fonts: `Noto Serif Bengali` + `Hind Siliguri` (Bangla), `Cormorant Garamond` + `Plus Jakarta Sans` (English) via `@remotion/google-fonts`.
