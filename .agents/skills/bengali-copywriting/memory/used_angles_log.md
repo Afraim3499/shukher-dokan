@@ -26,6 +26,7 @@
   - `Do Not Disturb 10pm-7am toggle vs partner eye contact (Week 1 Post 03 Digital Pause)`
   - `Calling bell + Lifestyle Gift plain box outside vs crimson ribbon inside (Week 1 Post 04 Privacy Tease)`
   - `7pm closing the laptop lid into slow evening warmth (Week 1 Post 05 Countdown)`
+  - `Working wife 9am office + cooking family dinner -> 11:15 PM mental exhaustion -> quiet "sit down, tonight is yours" + Bite Me Slowly Mood Dark Chocolate (Reel 01A Symbolic Cinema & Reel 01B 2.5D Editorial Film)`
 
 ## Fresh Untapped Life Domains Ready Next
 - Tech/Phone micro-habits (*unread blue ticks, Do Not Disturb mode, charger cable tug-of-war, 6:30am snooze button*)

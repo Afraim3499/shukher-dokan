@@ -16,3 +16,7 @@ META*.MD
 META*.md
 *no index file*
 *do not send to web*
+
+# Local video studio and large rendered marketing assets (keep local, do not bloat Vercel)
+video-studio/
+marketing/
