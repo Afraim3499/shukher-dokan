@@ -46,6 +46,14 @@ export function Footer({
             <p className="mt-4 text-[13.5px] font-bold text-[#8A4F14] tabular-nums">
               bKash / Nagad: {settings?.bkashNumber || '01711-000000'} · Dhaka, Bangladesh
             </p>
+            <p className="mt-1.5 text-[13.5px] font-semibold text-[#5D303E]">
+              <a
+                href="mailto:team@shukherdokan.com"
+                className="hover:text-[#B31E43] transition-colors underline decoration-[#D9B9A6] underline-offset-4"
+              >
+                team@shukherdokan.com
+              </a>
+            </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href="https://www.facebook.com/shukherdokan/"

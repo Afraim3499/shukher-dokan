@@ -322,6 +322,7 @@ export function renderSeoHtml(
       alternateName: 'সুখের দোকান',
       url: baseUrl,
       logo: `${baseUrl}/src/assets/brand/logo_full.webp`,
+      email: 'team@shukherdokan.com',
       sameAs: [
         'https://www.facebook.com/shukherdokan/',
         'https://www.instagram.com/shukher_dokan/',
@@ -348,6 +349,7 @@ export function renderSeoHtml(
       alternateName: 'সুখের দোকান',
       url: baseUrl,
       image: `${baseUrl}/og-share.jpg`,
+      email: 'team@shukherdokan.com',
       sameAs: [
         'https://www.facebook.com/shukherdokan/',
         'https://www.instagram.com/shukher_dokan/',
