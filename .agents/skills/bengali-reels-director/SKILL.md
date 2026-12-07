@@ -48,13 +48,20 @@ You produce **100% Antigravity-native, frame-accurate `1080×1920` (9:16) 30fps 
 
 ---
 
-## 3. Signature Shukher Dokan Reel Archetypes
+## 3. Signature Shukher Dokan Reel Archetypes (CODE-DRIVEN 2D CHARACTER ANIMATION FIRST!)
 
-1. **Type A — Symbolic Object Cinema (POV Macro Film, `18–24s`):** Tells an emotional couple story purely through atmospheric macro objects & warm Dhaka lighting (laptop → dinner table → 11 PM lamp → real **Bite Me Slowly / Royal Rise / Kiss Everywhere** reveal). Ultra-luxury TVC polish, zero uncanny AI faces.
-2. **Type B — 2.5D Illustrated Editorial Short Film (`18–26s`):** Cohesive painterly Bengali cinema keyframes (warm Wong Kar-wai / Satyajit Ray tungsten look) animated with 2.5D Ken Burns parallax, warm floating dust, cinema letterbox bars, layered Dhaka evening soundscape, and Bangla VO + word-synced captions.
-3. **Type C — "স্ক্রিনশট চ্যালেঞ্জ" 3D Dare Card Flip (`8–11s`):** High-rewatch, high-DM-share interactive shuffle of our 42 Bangla Couple Dare Cards in CSS 3D perspective.
-4. **Type D — "রাত ১১টার ঢাকা" Kinetic Confession (`12–16s`):** Minimalist warm silk/maroon editorial typography + monsoon rain SFX + poetic Humayun-Ahmed-style romantic banter.
-5. **Type E — "স্বামী-স্ত্রীর চ্যাট" Banter Reel (`11–15s`):** Tactile animated Bangla chat bubbles with pop SFX ending in a warm Date Night Box reveal.
+> [!IMPORTANT]
+> **NEVER default to lazy static Ken Burns photo slideshows when a story involves people or couple scenarios!**
+> Always build **100% Code-Driven 2D Rigged Character Animations (SVG / HTML5 Canvas + React/Remotion)** — the exact technique behind viral code-animated South Asian films (`Claude Fable 5.2` / `oO9b-utbgMs`, `Claude Familia` / `Uh1v5crejMU`, `Hello Chikki` / `GrKbMS9hzQw`).
+
+1. **Type 1 (DEFAULT FOR STORIES) — 100% Code-Driven 2D Rigged Character Film (`20–32s`):**
+   - Full vector Bangladeshi couple character rigs (`BanglaWife`, `BanglaHusband`) with `3.5px` ink outlines, cel shading, periodic natural eye blinks, dynamic pupil glances, eyebrow acting, lip-synced phoneme mouth swaps, articulated 2-segment arms/hands (typing, stirring, wiping sweat, handing gift box), walk cycles, sweat drops, blush blooms, and sparkling eyes.
+   - Code-drawn animated environments (falling Dhaka raindrops, spinning clocks, volumetric glowing lamp/laptop light cones, stove flames, curling steam, rotating comic sunburst punchlines, confetti/hearts) + floating Bengali comic SFX (`"টাক টাক!"`, `"উফ..."`, `"চমক!"`).
+   - Transitions seamlessly into real branded product packshot (`branded_*.webp`) only on the final luxury offer end card!
+2. **Type 2 — "স্ক্রিনশট চ্যালেঞ্জ" 3D Dare Card Flip (`8–11s`):** High-rewatch, high-DM-share interactive shuffle of our 42 Bangla Couple Dare Cards in CSS 3D perspective.
+3. **Type 3 — "স্বামী-স্ত্রীর চ্যাট" Animated Couple Reaction + Chat Banter (`11–16s`):** Chibi/rigged couple reacting live (sweat drops, wide eyes, blushing, eyebrow raises) underneath animated Bangla chat bubbles or meme headers.
+4. **Type 4 — "রাত ১১টার ঢাকা" Kinetic Editorial Confession (`12–16s`):** Pure poetic typography + monsoon rain + warm animated lamp glow for short quote Reels.
+5. **Type 5 — Pure Product Macro Packshot Ad (`10–15s`):** Only for direct retargeting ads showcasing real product packaging + price + COD offer.
 
 ---
 
