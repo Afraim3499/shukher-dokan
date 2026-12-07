@@ -22,6 +22,7 @@ import {
   COPY,
   formatBDT,
 } from '../i18n/translations';
+import { trackMetaInitiateCheckout } from '../lib/metaPixel';
 import type {
   CartItem,
   Language,
@@ -120,6 +121,18 @@ export function BagCheckoutDrawer({
       setNetworkFallbackReady(false);
     }
   }, [open, initialStep]);
+
+  useEffect(() => {
+    if (!open || step !== 'checkout') return;
+    const items = cart
+      .map((ci) => {
+        const product = products.find((p) => p.id === ci.productId);
+        return product ? { product, quantity: ci.quantity } : null;
+      })
+      .filter((x): x is { product: Product; quantity: number } => x !== null);
+    const total = items.reduce((sum, i) => sum + i.product.price * i.quantity, 0);
+    trackMetaInitiateCheckout(items, total);
+  }, [open, step]);
 
   const effectiveStep = step;
 

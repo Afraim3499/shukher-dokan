@@ -43,6 +43,12 @@ const WebsiteCrmView = lazy(() =>
 import { getJournalBySlug } from './data/journalArticles';
 import { isValidLegalSlug, LEGAL_PAGES, type LegalPageSlug } from './data/legalPolicies';
 import { isValidCollectionSlug, SEO_COLLECTIONS } from './data/seoCollections';
+import {
+  trackMetaAddToCart,
+  trackMetaPageView,
+  trackMetaPurchase,
+  trackMetaViewContent,
+} from './lib/metaPixel';
 import { DEFAULT_STORE_SETTINGS, SEED_PRODUCTS } from './db/seedData';
 import { detectInitialLanguage, formatBDT } from './i18n/translations';
 import {
@@ -473,9 +479,12 @@ export default function App() {
     setRoute('product');
     window.history.pushState({}, '', `/product/${encodeURIComponent(product.slug)}`);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    trackMetaPageView();
+    trackMetaViewContent(product);
   };
 
   const addItemToCart = (product: Product, qty = 1) => {
+    trackMetaAddToCart(product, qty);
     setCart((prev) => {
       const existing = prev.find((i) => i.productId === product.id);
       if (existing) {
@@ -531,7 +540,8 @@ export default function App() {
     setCart((prev) => prev.filter((i) => i.productId !== productId));
   };
 
-  const handleOrderCreated = (_order: Order) => {
+  const handleOrderCreated = (order: Order) => {
+    trackMetaPurchase(order);
     setCart([]);
     fetchBootstrap();
   };
